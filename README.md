@@ -25,13 +25,13 @@ Created by AI: code, models, training text and manual.
 
 There are two versions:
 
-- **DREAM STATE 16** (2027.2.0.2) fills a 16 MB REU with **twenty** of those networks. Seventeen are awake
+- **DREAM STATE 16** (2027.2.1.0) fills a 16 MB REU with **twenty** of those networks. Seventeen are awake
   during the day, each with its own subject: the C64, code, games, music, the demo scene, old computers,
   AI, space, nature, animals, food, feelings, daily life, sums, science, the world, and itself. A
   *network picker* reads your line and chooses who answers. A *spelling help* fixes your typing mistakes
   first. A *diary* in the REU keeps your name, what you like, your last 256 lines and its last 256 dreams.
-  At night three other networks dream, drawn by lot: calm dreams, small nightmares, and poems. And now and then a
-  sheep jumps over the dotted line.
+  At night three other networks dream, drawn by lot: calm dreams, small nightmares, and poems, made up from
+  hundreds of parts and from the words you typed that day. And now and then a sheep jumps over the dotted line.
 - **DREAM STATE** (2027.0.0.2) is the original: one network in 1 MB, on one disk that loads itself. It
   knows a bit about itself, old computers and dreams.
 
@@ -39,10 +39,11 @@ Both think equally fast: seven to eight word pieces per second on an Ultimate 64
 
 ![Asleep, with a sheep in mid-jump](docs/16mb-dream.png)
 
-*DREAM STATE 16 asleep, in the emulator. The name at the left of the dotted line is the network that is
-dreaming, drawn by lot for every dream: drift, glitch or verse. This is the moment glitch takes over from drift:
-its line is still empty, and at the right end of the brainwave at the top, drift's slow waves turn into
-glitch's stumbling square wave. The sheep is counted at the top of its jump.*
+*DREAM STATE 16 asleep, in the emulator, after a short talk about the sid chip and a friend who likes cats.
+The dreams borrow from it: drift tries to remember what "chip" means, and a bear made of pixels says "cats" and
+swims away. In between, verse rhymes "night and day" with "in the grey". The name at the left of the dotted
+line is the network that is dreaming, drawn by lot for every dream: now glitch, stuck in a loop. The sheep is
+counted at the top of its jump.*
 
 ## Start
 
@@ -260,7 +261,8 @@ stands on its own, so they start afresh with every line. In a test, three word p
 **Can it keep the diary when I switch off?**
 Not by itself, because the REU forgets everything without power. But the Ultimate can save the whole REU to a
 file: *C64 Machine > Save REU Memory*. Load that file next time instead of the original. It keeps working
-with newer versions of the program, as long as they use the same REU image. The
+with newer versions of the program, as long as they use the same REU image, and
+[`16mb/tools/diary.py`](16mb/tools/diary.py) carries it over to one that doesn't. The
 [manual](MANUAL.md#the-diary-16-mb) shows how.
 
 **Does it learn from what I say?**
@@ -282,6 +284,16 @@ No, it talks on the screen. What you do hear is the SID: it breathes, beeps and 
 They are made up on the spot, word by word. In the 1 MB version by the same network that talks to you; in
 DREAM STATE 16 by three networks that only dream: drift, glitch and verse, one of them drawn by lot for every dream. DREAM
 STATE 16 writes every dream into its diary afterwards.
+
+**Does it dream the same things over and over?**
+It used to. Up to version 2027.2.0.2 the night networks learned from about thirty sentences each, and recited
+them: of 200 poems, 55 were a poem it had written before. Since 2027.2.1.0 their texts are built from parts,
+hundreds of places, things, animals and colours with sentences to put them in, so they make new combinations.
+Pieces of sentences from the last twenty dreams now come back 9% of the time instead of 36%, counted by how
+often each network dreams. Dreams also borrow your
+words: the last eight names and things you typed are kept in the diary, and a night network can say `<word>` to
+have one of them printed. After a talk about the sid chip and your friend fred, it may dream *balloons spelled
+sid in the sky*. [How it works](HOW-IT-WORKS.md#23-the-night-and-the-sheep) has the numbers.
 
 **Does it really remember its dreams?**
 The 1 MB version remembers the beginning of the last one: the program writes down the first 60 characters, and
@@ -364,10 +376,12 @@ the same time if you have the cores:
 
 ```bash
 16mb/tools/pipeline.sh 01-self work                 # text, word pieces, training, 8 bits: work/01-self/model
+CHARS=16000000 16mb/tools/pipeline.sh 18-drift work 48   # the night networks: more text, more training
 python3 16mb/tools/lex.py build 16mb/lex            # the spelling help and the network picker
 ```
 
-Copy each `work/NN-name/model` to `16mb/model/NN-name/model` and build again.
+Copy each `work/NN-name/model` to `16mb/model/NN-name/model` and build again, with `--new-image`: new networks
+make a new REU image, and the build only accepts one that [`16mb/IMAGE`](16mb/IMAGE) names.
 
 ## What is where
 
@@ -383,7 +397,7 @@ Copy each `work/NN-name/model` to `16mb/model/NN-name/model` and build again.
 | `16mb/model/` | the twenty trained networks |
 | `16mb/lex/` | the dictionary, the spelling tables and the network picker |
 | `16mb/texts/` | what each of the twenty networks learned from, in a small template language |
-| `16mb/tools/` | text generator, training, picker and spelling help, REU image, test checker, pictures |
+| `16mb/tools/` | text generator, training, picker and spelling help, REU image, test checker, pictures, moving a diary to a new image, counting repeated dreams |
 | `corpus/` | the generator of the training text (1 MB) |
 | `tools/` | training, packing, disk image, tests, and `u64.py` to start programs over the network |
 | `tests/` | the programs that measured the turbo mode and the REU |

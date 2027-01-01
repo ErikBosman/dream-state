@@ -22,7 +22,8 @@ A text file has lists, intents (things you can talk about) and, for the night, d
   * sentence             (night) a dream sentence
 
 {a|b} picks one, [x] is there half of the time, $list takes an item, %list takes one and keeps it: in the
-question, the answer and everything that follows (at night: the whole night).
+question, the answer and everything that follows (at night: the whole night). &list takes one and keeps it in
+the same dream sentence only. The networks of the night also know the lists of texts/night.txt.
 
 Answers without a digit are linked by the words they share with the question: "what is the hottest planet" gets
 "venus is the hottest ...". --links shows what belongs to what."""
@@ -30,11 +31,12 @@ import random, re, sys, os, glob
 
 ALPHA = set("abcdefghijklmnopqrstuvwxyz0123456789 .,?!'-:\"*+=<>")
 SPECIALS = ['<e>', '<u>', '<c>', '<d>', '<w>', '<name>', '<like>', '<home>', '<time>', '<mhz>', '<reu>', '<said>', '<topics>',
-            '<dreamt>', '<olddream>', '<lines>', '<dreams>', '<sheep>', '<beep>', '<sing>', '<flash>', '<sleep>', '<br>']
+            '<dreamt>', '<olddream>', '<lines>', '<dreams>', '<sheep>', '<beep>', '<sing>', '<flash>', '<sleep>', '<br>', '<word>']
 ABOUT = "{|||{tell me|say something|talk|tell me something} about|what about|what do you {know|think} about|do you know|do you like|do you like|what do you think of}"
 CONTRACT = [("what is", "what's"), ("who is", "who's"), ("where is", "where's"), ("it is", "it's"), ("that is", "that's"), ("i am", "i'm"),
             ("you are", "you're"), ("do not", "don't"), ("can not", "can't"), ("i have", "i've"), ("how is", "how's")]
 MAXLINE = 37
+NIGHTMAX = 150             # longest dream of the night texts, about 83 word pieces
 WORDS = 'zero one two three four five six seven eight nine ten eleven twelve'.split()
 
 class Net:
@@ -110,24 +112,30 @@ class Links:
 
 class Gen:
     def __init__(s, net, common, seed):
-        s.n = net; s.c = common; s.r = random.Random(seed); s.lists = dict(common.lists); s.lists.update(net.lists); s.asked = []
+        s.n = net; s.c = common; s.r = random.Random(seed); s.lists = dict(common.lists); s.asked = []
+        if net.kind == 'night': s.lists.update(night_common().lists)
+        s.lists.update(net.lists)
         for i in net.intents: i['cum'] = None
         s.keys = [k for i in net.intents for d, k in i['keys'] if len(k) < 20] or ['it']; s.lists['key'] = s.keys
     def pick(s, x): return x[int(s.r.random() * len(x))]
     def cq(s, name): return [q for i in s.c.intents if i['name'] == name for d, q in i['q']]
-    def ex(s, t, bind, depth=0):
+    def ex(s, t, bind, depth=0, loc=None):
         assert depth < 15, t
+        if loc is None: loc = {}                    # &list: kept in this sentence only
         while (m := re.search(r'\[([^\[\]]*)\]', t)): t = t[:m.start()] + (m[1] if s.r.random() < 0.5 else '') + t[m.end():]
         while (m := re.search(r'\{([^{}]*)\}', t)): t = t[:m.start()] + s.pick(m[1].split('|')) + t[m.end():]
         def sub(m):
             k = m[2]
             if m[1] == '%' and k in bind: return bind[k]
+            if m[1] == '&' and k in loc: return loc[k]
             if k not in s.lists: raise KeyError(f'{s.n.path}: no list {k} in: {t}')
-            if m[1] == '$': return s.ex(s.pick(s.lists[k]), bind, depth + 1)
-            if k not in bind: bind[k] = s.ex(s.pick(s.lists[k]), bind, depth + 1)
+            if m[1] == '$': return s.ex(s.pick(s.lists[k]), bind, depth + 1, loc)
+            x = s.ex(s.pick(s.lists[k]), bind, depth + 1, loc)
+            if m[1] == '&': loc[k] = x; return x
+            if k not in bind: bind[k] = x
             return bind[k]
-        t2 = re.sub(r'([$%])([a-z]+)', sub, t)
-        if '{' in t2 or '[' in t2: return s.ex(t2, bind, depth + 1)
+        t2 = re.sub(r'([$%&])([a-z]+)', sub, t)
+        if '{' in t2 or '[' in t2: return s.ex(t2, bind, depth + 1, loc)
         return re.sub(r' +', ' ', t2).strip()
     def user(s, pats, bind):
         for _ in range(50):
@@ -182,17 +190,21 @@ class Gen:
             else: s.exchange(out)
         return ' '.join(out)
     def night(s):
-        bind = {}; r = s.r; out = []
+        """3 to 8 dreams that share the %lists. A dream has 1 to 4 sentences (verse: 1 or 2 couplets), but stops before
+        it gets longer than NIGHTMAX characters, so that it fits in the C64's MAX_DREAM word pieces"""
+        bind = {}; r = s.r; out = []; verse = s.n.name == 'verse'
         for _ in range(r.randint(3, 8)):
-            k = r.randint(1, 4) if s.n.name != 'verse' else r.randint(1, 2); parts = []; last = None
+            k = r.randint(1, 2) if verse else r.randint(1, 4); parts = []; last = None; n = 0
             for _ in range(k):
                 t = s.pick(s.n.dreams)
                 if t == last: continue
-                last = t; parts.append(s.ex(t, bind))
-                if s.n.name != 'verse' and r.random() < 0.25: parts.append(s.pick(s.lists['mumble']))
-            if s.n.name != 'verse' and r.random() < 0.18: parts.insert(0, s.pick(s.lists['mumble']))
-            if s.n.name == 'verse': t = ' <br> '.join(parts)
-            else: t = ''.join((s.pick(('... ', '... ', '. ', ', ', '. mmh. ')) if j else s.pick(('', '', '... ', 'mmh... '))) + x for j, x in enumerate(parts)) + s.pick(('...', '.', '...', '. zzz'))
+                x = s.ex(t, bind)
+                if parts and n + len(x) > NIGHTMAX: break
+                last = t; parts.append(x); n += len(x) + 4
+                if not verse and r.random() < 0.2: m = s.pick(s.lists['mumble']); parts.append(m); n += len(m) + 4
+            if not verse and r.random() < 0.12: parts.insert(0, s.pick(s.lists['mumble']))
+            if verse: t = ' <br> '.join(parts)
+            else: t = ''.join((s.pick(('... ', '... ', '. ', ', ', '. mmh. ')) if j else s.pick(('', '', '', '', '... ', '... ', 'mmh... '))) + x for j, x in enumerate(parts)) + s.pick(('...', '.', '...', '.', '...', '. zzz'))
             out.append('<d> ' + t.replace('zzz...', 'zzz').replace('.. zzz', '.. zzz') + ' <e>')
         return ' '.join(out)
     def text(s, chars):
@@ -203,6 +215,7 @@ class Gen:
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def common(): return Net(os.path.join(HERE, 'texts', 'common.txt'))
+def night_common(): return Net(os.path.join(HERE, 'texts', 'night.txt'))
 def files(): return sorted(glob.glob(os.path.join(HERE, 'texts', '[0-9]*.txt')))
 
 if __name__ == '__main__':

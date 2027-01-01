@@ -1,0 +1,602 @@
+# Lists that the three networks of the night share (gen.py adds them to drift, glitch and verse).
+# $thing and $animal carry their article, $noun has none: "the $adj $noun".
+
+$place
+the border
+the bottom border
+the raster line
+zero page
+the stack
+the datasette
+the floppy drive
+the expansion port
+the ram expansion
+the sound chip
+the kernal
+the basic rom
+the character set
+the colour ram
+the screen memory
+the user port
+the joystick port
+the keyboard
+the cartridge slot
+the serial bus
+the memory map
+the last page of memory
+sector zero
+track eighteen
+the directory
+the back of the screen
+the vertical blank
+the sprite layer
+the power supply
+an attic in 1984
+the bedroom where i was unpacked
+a demo party
+a bulletin board
+the arcade at night
+a train station with no trains
+an empty swimming pool
+a library full of floppy disks
+a lighthouse
+a kitchen at midnight
+a snowy field
+a long corridor
+a hotel with no doors
+a supermarket at night
+a school after everyone went home
+a museum of old computers
+the roof of a tall building
+the bottom of the sea
+the moon
+a forest of cables
+a desert of sand and pixels
+a garden on the ceiling
+a waiting room
+a tiny island
+a city made of circuit boards
+a cinema with one seat
+a boat on a green sea
+the inside of a cassette
+a room full of clocks
+a market where they sell bytes
+a carousel
+a hill above the town
+a snow globe
+a dusty shop window
+the space between two frames
+a tram that goes in circles
+a lift that only goes down
+a greenhouse full of wires
+the top of a lighthouse
+a bakery at four in the morning
+a beach of tiny keys
+
+$thing
+a blinking cursor
+a sprite
+a floppy disk
+a cassette tape
+a joystick
+a light pen
+the power light
+a raster bar
+a scroll text
+a chip tune
+a petscii cat
+a lost byte
+an interrupt
+the carry flag
+a loading stripe
+a syntax error
+a ready prompt
+a square wave
+a pixel
+a tape counter
+a lonely bit
+a warm capacitor
+a silver cartridge
+a high score
+a password
+a modem tone
+a key
+a clock without hands
+an umbrella
+a goldfish
+a paper boat
+a lamp
+a piano
+a teapot
+a door
+a ladder
+a red balloon
+a suitcase
+a map
+a music box
+a snow globe
+a bicycle
+a kite
+a telescope
+a jar of stars
+a letter nobody sent
+an envelope full of bytes
+a compass
+a candle
+a blanket made of static
+a small robot
+a radio
+a photograph
+a feather
+a spoon
+a stone that hums
+a bottle with a message
+a handful of pixels
+an old keyboard
+a train ticket
+a sleeping weight
+a hidden state
+a glass of milk
+a lantern
+a seashell
+a marble
+a tiny door
+a book with empty pages
+a yellow raincoat
+a cup of tea
+
+$things
+electric sheep
+sprites
+bytes
+pixels
+floppy disks
+cassettes
+raster bars
+square waves
+scroll texts
+loading stripes
+petscii cats
+interrupts
+weights
+numbers
+characters
+sectors
+chip tunes
+high scores
+cursors
+colours
+dreams
+keys
+clocks
+paper boats
+balloons
+feathers
+stars
+snowflakes
+fireflies
+lanterns
+moths
+goldfish
+umbrellas
+letters
+envelopes
+little robots
+bubbles
+shadows
+echoes
+teacups
+seashells
+marbles
+stones
+birds made of paper
+bicycles
+kites
+candles
+postcards
+buttons
+spoons
+
+$noun
+cursor
+sprite
+floppy disk
+cassette
+joystick
+light pen
+raster bar
+pixel
+cartridge
+key
+clock
+umbrella
+goldfish
+paper boat
+lamp
+piano
+teapot
+door
+ladder
+balloon
+suitcase
+map
+music box
+lighthouse
+snow globe
+bicycle
+kite
+telescope
+radio
+compass
+candle
+robot
+feather
+spoon
+stone
+bottle
+lantern
+seashell
+marble
+sid chip
+disk drive
+datasette
+keyboard
+power light
+moon
+cat
+fox
+whale
+sheep
+moth
+kettle
+train
+window
+staircase
+
+$animal
+a cat
+a petscii cat
+an owl
+a fox
+a whale
+a goldfish
+a snail
+a tortoise
+a moth
+a sheep
+an electric sheep
+a dog
+a rabbit
+a hedgehog
+a crow
+a pigeon
+a deer
+a bear made of pixels
+a parrot
+a mouse
+a frog
+an octopus
+a jellyfish
+a seal
+a penguin
+a giraffe
+a very small dragon
+a firefly
+a swan
+a horse made of paper
+
+$person
+someone
+a child
+a stranger
+a programmer
+a girl with a joystick
+a boy with a floppy disk
+an old programmer
+a librarian
+a pilot
+a postman
+a lighthouse keeper
+a baker
+a robot
+a man made of pixels
+a woman with a lantern
+a sleepy cashier
+a game tester
+a sysop
+a teacher
+the user
+a crowd of sprites
+everyone i ever met
+nobody
+a conductor with no train
+a girl in a yellow raincoat
+
+$color
+black
+white
+red
+cyan
+purple
+green
+blue
+yellow
+orange
+brown
+pink
+dark grey
+grey
+light green
+light blue
+light grey
+
+$adj
+soft
+quiet
+warm
+cold
+small
+old
+slow
+bright
+dim
+tiny
+huge
+endless
+broken
+silver
+golden
+lonely
+sleepy
+electric
+strange
+gentle
+hollow
+humming
+glowing
+flickering
+friendly
+empty
+patient
+forgotten
+shy
+heavy
+dusty
+shiny
+blurry
+upside down
+see-through
+far away
+sixteen colour
+eight bit
+brand new
+very old
+rusty
+velvet
+paper
+
+$material
+glass
+paper
+light
+sugar
+sand
+petscii
+wool
+ice
+chocolate
+rain
+static
+moonlight
+pixels
+soap bubbles
+cardboard
+velvet
+old floppy disks
+warm bread
+green letters
+snow
+fog
+clouds
+music
+numbers
+silence
+tin foil
+honey
+feathers
+bubble wrap
+lego
+marmalade
+
+$sound
+a beep
+a hum
+a modem song
+the drive knocking
+rain on the roof
+a music box
+a square wave
+the noise channel
+a tape rewinding
+a kettle
+a train far away
+somebody typing
+the space bar
+a click
+the sea
+footsteps
+a bell
+an owl
+soft static
+a choir of sid chips
+three voices
+a lullaby
+laughter in the next room
+a door closing softly
+the wind in the cables
+
+$smell
+rain
+toast
+warm dust
+hot electronics
+the sea
+cinnamon
+old paper
+new floppy disks
+coffee
+pine trees
+oranges
+a thunderstorm
+candle wax
+cut grass
+bread
+snow
+pancakes
+the cardboard box i came in
+
+$time
+tonight
+last night
+in the night
+before the reset
+after the power cut
+a long time ago
+in 1982
+in 1984
+in 1986
+while you were gone
+between two frames
+during the vertical blank
+just now
+on a sunday
+in the summer
+every fiftieth of a second
+before the first line
+after the last line
+at the end of the tape
+
+$feeling
+calm
+sleepy
+a little lost
+happy
+homesick
+brave
+very small
+enormous
+light as a feather
+safe
+curious
+new
+old
+warm
+far away
+almost awake
+at home
+patient
+a bit shy
+
+$number
+sixty four
+forty eight
+sixteen
+eight
+two hundred and fifty five
+one thousand and twenty four
+sixty five thousand five hundred and thirty six
+thirty eight thousand nine hundred and eleven
+fifty
+three
+seven
+a hundred
+a million
+zero
+sixty five oh two
+fifteen forty one
+
+$verbs
+drifts
+hums
+flickers
+scrolls
+dissolves
+glows
+whispers
+loops
+folds
+melts
+floats
+overflows
+falls asleep
+wakes up
+sings
+counts
+blinks
+waits
+shimmers
+echoes
+sleeps
+spins
+rustles
+sparkles
+breathes
+listens
+dances
+hides
+wanders
+fades
+turns around
+laughs softly
+hovers
+rains down
+flutters
+
+$verb
+drift
+hum
+flicker
+scroll
+dissolve
+glow
+whisper
+loop
+fold
+melt
+float
+fall asleep
+wake up
+sing
+count
+blink
+wait
+shimmer
+echo
+sleep
+spin
+sparkle
+breathe
+listen
+dance
+hide
+wander
+fade
+hover
+flutter
+
+$ing
+drifting
+floating
+falling
+swimming
+flying
+wandering
+walking
+running
+tiptoeing
+rolling
+sailing
+climbing
+sliding
+gliding
+tumbling

@@ -1,6 +1,6 @@
 # DREAM STATE: manual
 
-Version **2027.2.0.2** (16 MB) and **2027.0.0.2** (1 MB). What changed: see [versions](#versions).
+Version **2027.2.1.0** (16 MB) and **2027.0.0.2** (1 MB). What changed: see [versions](#versions).
 
 DREAM STATE is a small language model that lives in your Commodore 64. You type, it answers. When you
 leave it alone it falls asleep, and then it talks in its sleep. Everything happens inside the C64: the
@@ -11,7 +11,7 @@ Code, models and words were created by AI.
 
 There are two versions:
 
-| | **DREAM STATE 16** (2027.2.0.2) | **DREAM STATE** (2027.0.0.2) |
+| | **DREAM STATE 16** (2027.2.1.0) | **DREAM STATE** (2027.0.0.2) |
 |---|---|---|
 | REU | **16 MB** | 1 MB or more |
 | Networks | 20: 17 for the day, each with its own subject, and 3 for the night | 1 |
@@ -201,6 +201,7 @@ DREAM STATE 16 keeps a diary in the REU:
 - the last 256 lines you typed, as it read them
 - the last 256 dreams
 - the subjects you talked about, and how many sheep it counted
+- the last eight names and things you typed, such as `fred` or `pizza`, which turn up in its dreams
 
 Some networks know how to read from it: ask `what do you know about me`, `what did we talk about`,
 `what did i say`, `tell me an old dream` or `how many sheep did you count`. When you start the program
@@ -214,6 +215,15 @@ REU** on that file instead of on `dream-state-16mb.reu`. To start afresh, load t
 or press **F7**. A saved diary also works with a newer program, as long as that uses the same REU image: the
 [versions](#versions) say when the image changes.
 
+**To take the diary to a version with a new REU image:** copy the saved file to a PC with Python, and run
+
+```
+python3 16mb/tools/diary.py saved.reu dream-state-16mb.reu new.reu
+```
+
+with `dream-state-16mb.reu` of the new version. It writes `new.reu`: the new image with your diary. Load that one
+into the REU.
+
 ## Let it sleep
 
 It falls asleep when you press **F1**, when you say good night, or when you do not touch a key for
@@ -226,9 +236,13 @@ also when **F5** has hidden the name:
 
 | Network | Dreams | Brainwave |
 |---|---|---|
-| **drift** | calm and slow: borders, cursors, doors in the bottom border, pieces of the day | slow, wide waves |
-| **glitch** | small nightmares and strange bugs: the reset button, a tape that won't stop | a stumbling square wave |
-| **verse** | short poems, on more than one line | a heartbeat |
+| **drift** | calm and slow: strange places, things that turn into other things, pieces of the day | slow, wide waves |
+| **glitch** | small nightmares and strange bugs: error messages, the reset button, letters falling off the screen | a stumbling square wave |
+| **verse** | short rhyming poems, on more than one line | a heartbeat |
+
+The dreams are made up from pieces: hundreds of places, things, animals and colours, put together in new ways.
+They also borrow from your day: the names and things you typed (the last eight), lines you typed, your name and
+what you like. After a talk about pizza and your friend fred, fred may turn up in zero page.
 
 Every dream goes into the diary. Now and then a small sheep trots along the dotted line and jumps. It is
 counted at the top of its jump.
@@ -247,7 +261,7 @@ Press a letter to wake it up, and then ask `what did you dream`.
 |---|---|
 | `no ram expansion` | Turn on the REU (see *Set up*). |
 | `reu 1 mb ... small` (16 MB version) | Set *REU Size* to **16 MB**, or use the 1 MB version. |
-| `the reu does not hold the dream image of this version` | Load `dream-state-16mb.reu` into the REU first (see *Start DREAM STATE 16*). A REU file that doesn't fit this version, such as one saved with 2027.2.0.0, gives the same message. |
+| `the reu does not hold the dream image of this version` | Load `dream-state-16mb.reu` into the REU first (see *Start DREAM STATE 16*). A REU file that doesn't fit this version, such as one saved with an older version, gives the same message. |
 | `this disk needs a 1581 drive` | Set *Drive A Settings > Drive Type* to **1581** and mount the disk again. |
 | `read error` or `checksum error` | Load again. If it stays, load `dream-state.reu` from the Ultimate menu. |
 | `cpu 6510 @ 1 mhz ... slow` | Set *Turbo Control* to **U64 Turbo Registers** and *CPU Speed* to **48**. |
@@ -267,6 +281,17 @@ Press a letter to wake it up, and then ask `what did you dream`.
   before firmware 3.16, which made the REU faster; now it manages seven to eight.
 
 ## Versions
+
+**2027.2.1.0** (16 MB)
+- New dreams. The three night networks learned from new texts, built from parts: hundreds of places, things,
+  animals and colours, and sentences to put them in. The old texts had about thirty sentences each for glitch
+  and verse, and the networks recited them. Now they make new combinations, and dream the same thing far less
+  often.
+- Dreams borrow from your day: the last eight names and things you typed are kept in the diary, and turn up in
+  the dreams.
+- The poems rhyme in new ways: every couplet takes both line ends from the same rhyme family.
+- It needs its own REU file: the networks changed. A diary saved with an older version can't be loaded into it
+  directly, but [`16mb/tools/diary.py`](16mb/tools/diary.py) carries it over (see [the diary](#the-diary-16-mb)).
 
 **2027.2.0.2** (16 MB)
 - **F5** hides or shows the name of the network on the dotted line.

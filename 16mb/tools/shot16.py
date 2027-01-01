@@ -13,7 +13,7 @@ import subprocess, build, build16, render, test
 
 CHAT = ['hi there', 'my name is alex', 'tell me about the sid chip', 'what is 7 plus 5', 'i like cats',
         'do you like pizza', 'what do you know about me', 'what did we talk about']
-NIGHT = ['hello', 1]
+NIGHT = ['hello', 'tell me about the sid chip', 'my friend fred likes cats', 1]   # day words for the dreams: sid, chip, friend, fred, cats
 
 def picture(ram, scale=2):
     d = bytearray(ram[0xC000:0x10000])

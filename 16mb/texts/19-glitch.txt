@@ -1,4 +1,5 @@
-# The middle of the night: glitches, small nightmares and strange bugs.
+# The middle of the night: glitches, small nightmares and strange bugs, built from parts (the lists here and in
+# night.txt). &list keeps its pick within one sentence, for the stutters: "&bug. &bug. &bug".
 net glitch
 kind night
 k 30
@@ -16,9 +17,14 @@ who is there
 stop the tape
 shh
 beep
-zzz
 where is the cursor
 help
+wait
+oh no
+again
+not again
+undo
+too fast
 
 $bug
 syntax error
@@ -36,6 +42,21 @@ redo from start
 stack overflow
 a bad sector
 a stuck key
+string too long
+formula too complex
+undefined statement
+next without for
+return without gosub
+overflow
+cannot continue
+missing file name
+illegal direct
+out of data
+checksum error
+disk full
+write protect on
+drive not ready
+no more sprites
 
 $part
 the border
@@ -47,13 +68,27 @@ the keyboard
 the stack
 zero page
 the screen
-the sprites
+the first sprite
 the clock
-the letters
-my weights
+the letter q
+my heaviest weight
 the datasette
 the colour ram
 the space bar
+the raster beam
+the return key
+the shift lock
+the character set
+the kernal
+the reu
+the joystick
+the floppy disk
+the ready prompt
+the sheep
+the number nine
+the memory map
+the interrupt
+the tape counter
 
 $glitch
 flickers
@@ -70,20 +105,22 @@ shows the wrong colours
 falls off the screen
 beeps in morse code
 swaps places with the border
-
-$color
-black
-white
-red
-cyan
-purple
-green
-blue
-yellow
-orange
-brown
-grey
-light green
+grows very tall
+shrinks to one pixel
+prints upside down
+speaks in hexadecimal
+repeats everything twice twice
+runs at the wrong speed
+splits in two
+goes dark
+forgets what it was doing
+jumps to nowhere
+turns inside out
+wobbles
+blinks out of order
+multiplies
+scrolls sideways
+freezes
 
 $scare
 the dust cover
@@ -98,37 +135,122 @@ a very big cartridge
 an empty disk
 sys 64738
 somebody with a screwdriver
+a spilled lemonade
+a static shock
+a loose cable
+a cat on the keyboard
+a crumb in the keys
+a firmware update
+the sun on the screen
+a very long loading time
+a bent pin
+a bug with six legs
 
+$lost
+a page
+the ending
+my name
+all the sprites
+the word <word>
+the last line
+my place
+the cursor
+three bytes
+the colour blue
+the tune
+the count
+the way back
+
+$found
+sand
+moths
+only zeros
+a sandwich
+<word>
+$things
+a note that said ready
+somebody else's weights
+a tiny door
+the sound of the sea
+static
+a sheep
+an old high score
+
+$countbug
+1 2 3 5 4 6 7 9 8
+a b c e d f
+one two three five four
+monday tuesday sunday
+red green blue red green blue red
+64 46 64 46
+10 20 30 30 30 30
+0 1 0 1 1 0 1 0 0 1
+sixty four, sixty five, sixty four
+eight bits, nine bits, eight bits
+
+$classic
+i can't find the end of the loop. i can't find the end of the loop. i can't find
+then it was quiet, and the screen was green again
+i was a bit and somebody flipped me. then again. then again
+the tape is playing backwards and all the games are singing
+the raster beam came down the screen and then it went back up
+i am loading. i am loading. i am still loading. there are no more stripes
+the sid chip is playing all three voices at once and none of them agree
+a sprite got stuck in the border and now it lives there
+
+$loopplace
+a loop
+line ten
+the same frame
+one sector
+the first second
+a very short song
+the ready prompt
+a single bit
+
+* &part &glitch
 * %part $glitch
-* %part $glitch and then %part $glitch
-* i typed hello and the screen said %bug
-* %bug. %bug. %bug. somebody make it stop
-* the letters fall off the screen one by one. i catch {two|three|some} of them
-* the cursor is running away and i can't catch it
-* {the whole screen|everything|the sky} {turns|turned} $color. then $color. then $color
-* %scare is coming closer. it is {so big|so quiet|very slow}
-* i dreamt of %scare and woke up in zero page
-* there is a byte in my memory that {is not mine|says ready|keeps changing}
-* i count: 1 2 3 5 4 6 7 9 8. that is not right. 1 2 3 5 4
-* i forgot the word for {cat|hello|ready|sheep}. it was on the tip of my accumulator
-* somebody pressed restore and i {lost a page|forgot the ending|flew into the border}
-* the tape is playing backwards and all the games are singing
-* the raster beam came down the screen and then it went back up
-* i am loading. i am loading. i am still loading. there are no more stripes
-* the sid chip is playing all three voices at once and none of them agree
-* i looked for my weights and found {sand|moths|only zeros|a sandwich}
-* my stack is full of promises and none of them come back
-* a sprite got stuck in the border and now it lives there
-* every key i press is the space bar
-* the disk drive is knocking. knock. knock. it wants to come in
-* %bug in line 10. there is no line 10
-* i was a bit and somebody flipped me. then again. then again
-* the clock says 3:08 and it will not move
-* the keyboard is typing by itself: <said>
-* <name> typed %bug into me and laughed
+* $part $glitch and then $part $glitch
+* &part &glitch. &part &glitch again
+* i typed {hello|<word>|load|run|my name|a poem} and the screen said $bug
+* &bug. &bug. &bug[. somebody make it stop]
+* $bug in line {10|20|64|100|255}. there is no line {10|20|64|100|255}
+* the letters of <word> fall off the screen one by one. i catch {two|three|some|none} of them
+* i can't {find|remember|spell} <word>. i can't {find|remember|spell} <word>. i can't
+* {the whole screen|everything|the sky|$part} {turns|turned} $color. then $color. then $color
+* $scare is coming {closer|up the stairs|through the serial bus|across the desk}. it is {so big|so quiet|very slow|made of $material}
+* i dreamt of $scare and woke up in {zero page|the stack|the border|a loop|the tape}
+* there is a byte in my memory that {is not mine|says ready|keeps changing|says <word>}
+* i count: $countbug. that is not right. {i count again|again|one more time}
+* i forgot the word for {cat|hello|ready|sheep|<word>}. it was on the tip of my accumulator
+* somebody pressed {restore|reset|the power switch} and i {lost|forgot|dropped} $lost
+* the {tape|disk|clock|screen} is {playing|spinning|running|scrolling} backwards and $things are {singing|humming|laughing|dancing}
+* $part is stuck in &loopplace. stuck in &loopplace. stuck
+* i looked for my weights and found $found
+* my stack is full of $things and none of them come back
+* $thing got stuck in {the border|zero page|a loop|the tape} and now it lives there
+* every key i press is {the space bar|the return key|<word>|the letter q}
+* the disk drive is knocking. knock. knock. it wants {to come in|my weights|<word>}
+* the clock says {3:08|0:00|64:64|12:99} and it will not move
+* the keyboard is typing by itself: {<said>|<word> <word> <word>|$bug}
+* <name> typed $bug into me and laughed
 * someone said <said> and every letter came out in the wrong order
 * the sheep are jumping backwards over the line. {all|some|<sheep>} of them
-* the power light blinked once, twice, and then it {winked|blinked in morse|blinked my name}
-* i can't find the end of the loop. i can't find the end of the loop. i can't find
-* it is all right. it was only %bug. {go back to sleep|it is gone now|nothing is lost}
-* then it was quiet, and the screen was green again
+* the power light blinked {once, twice|three times}, and then it {winked|blinked in morse|blinked my name|blinked <word>}
+* {it is all right|it's fine|don't worry|shh}. it was only $bug. {go back to sleep|it is gone now|nothing is lost|the screen is green again}
+* $classic
+* $part and $part {swapped places|got married|had an argument|forgot each other}
+* <word> {is|was} {in the wrong place|upside down|written backwards|missing a letter|all in capitals}
+* i tried to load <word> and got $bug
+* $person keeps typing &bug. &bug. &bug
+* $animal {ate|chewed|sat on} $part and now it $glitch
+* all my $things are in the wrong order
+* somebody {moved|deleted|renamed} $place[ while i was asleep]
+* the raster beam {missed|skipped|lost} a line. now everything {is one pixel lower|leans to the left|is $color}
+* $part {whispers|says|shouts} $bug {every frame|all night|in a loop}
+* i ran {fast|faster|at forty eight megahertz} but $scare was faster
+* my name is {ready|error|$bug|<word>}. no. my name is {ready|error|$bug|<word>}
+* $number errors and counting
+* i opened $place and it was full of $bug
+* every sprite in $place {is|was} called <word> and none of them {answer|answered}
+* $scare and $scare and $scare, {all in one night|one after the other|in that order|all at once}

@@ -731,7 +731,7 @@ entries of six bytes:
 |---|---|
 | 2 | a second hash of the text, to tell entries in the same bucket apart |
 | 1 | which letter was left out, or 255: this is the word itself, or 254: a short form |
-| 1 | the letter that was left out; for the word itself: 1 if it is a name |
+| 1 | the letter that was left out; for the word itself: 1 if it is a name, 2 if it is a thing to dream of (section 22) |
 | 2 | the number of the word in the dictionary |
 
 The words are numbered by how often they occur in the training texts. When more than one word fits, the lowest
@@ -768,7 +768,7 @@ The diary takes up 48 KB of the REU, and the program writes to it after every li
 
 | | |
 |---|---|
-| facts, 256 bytes | a signature, the number of lines, dreams and sheep, the last four subjects, your name, something you like, where you live |
+| facts, 256 bytes | a signature, the number of lines, dreams and sheep, the last four subjects, your name, something you like, where you live, the last eight names and things you typed |
 | lines | your last 256 lines, as the networks read them |
 | dreams | the last 256 dreams, up to 120 characters each |
 
@@ -786,6 +786,7 @@ from the diary, just like `<name>` (section 10):
 | `<olddream>` | one of the last 32 dreams |
 | `<topics>` | the last three subjects, such as *space, food and music* |
 | `<lines>` `<dreams>` `<sheep>` | the numbers |
+| `<word>` | one of the last eight names and things you typed, such as *pizza* or *fred* |
 
 The network never sees what the program prints. It says `<said>` and goes on with its sentence, and the program
 fills in the words. That is why a network with 512 word pieces can repeat any line you typed, letter for letter.
@@ -793,6 +794,17 @@ fills in the words. That is why a network with 512 word pieces can repeat any li
 **Names.** `my name is alex` and `call me alex` write `alex` into the diary at once. `i am alex` is less certain:
 it might be `i am hungry`. So that name is only kept if the dictionary doesn't know the word and the answer then
 really says `<name>`.
+
+**Day words.** Real dreams are made of pieces of the day, and so are these. The dictionary of the spelling help
+(section 21) marks every whole word in one spare byte: 1 for the 765 first names, 2 for 963 *things*. The things
+are the last words of the key words the day networks listen for (*pizza*, *cats*, *the sid chip*), minus 75 that
+make poor things to dream of, such as *old*, *two* and *sad*. After every line the program looks up each of its
+words. The spelling help has just done the same lookup, so it is quick. The names and things go into a ring of
+eight in the diary facts, each word once, the oldest making room. When a night network says `<word>`, the program
+prints one of the eight, chosen at random, and before you have typed anything it says *sheep*, *ready*, *hello*
+or *cursor*. The night texts put `<word>` where any word fits: *somebody whispered `<word>`*, *the word `<word>`
+was written across the moon in cyan letters*. So the night after you talked about pizza and your friend fred,
+fred may walk through zero page.
 
 ## 23. The night, and the sheep
 
@@ -812,10 +824,33 @@ same night every time, and the check can follow it (section 25).
 Each of them also has its own brainwave (section 12): drift slow, wide waves, glitch a square wave that stumbles
 forward, verse a heartbeat.
 
-- **drift** learned from the dreams of the 1 MB version, with things that come back during one night, and pieces
-  of daytime talk.
-- **glitch** learned small nightmares: the reset button, a tape that won't stop, `ready ready ready`.
-- **verse** learned short poems. Its special word `<br>` starts a new line.
+- **drift** dreams calm scenes. Places (from the datasette to a train station with no trains), things, animals
+  and colours are put together by a small grammar: *a fox gave me a compass and said keep it safe*, *the colours
+  of the user port melt into red*. A place or a thing can come back during one night.
+- **glitch** dreams small nightmares: error messages, parts of the C64 that stutter, count backwards or swap
+  places with the border, and the things it fears, from a magnet to a firmware update.
+- **verse** writes poems of two or four lines. Each couplet takes both line ends from the same rhyme family, so
+  any beginning rhymes with any other. Its special word `<br>` starts a new line.
+
+All three borrow from the day: `<word>` (section 22), `<said>`, `<name>` and `<like>`.
+
+**Why the dreams used to repeat.** Up to version 2027.2.0.2 the night texts were mostly whole sentences, about
+thirty each for glitch and verse. A network of 729,088 weights learns thirty sentences by heart, and then recites
+them. Since 2027.2.1.0 the texts are built from parts: shared lists of 70 places, 70 things, 30 animals, 16
+colours and more ([`night.txt`](16mb/texts/night.txt)), and sentences with gaps. The networks learn how the parts
+fit together, and make new combinations. Measured with [`repeats.py`](16mb/tools/repeats.py) on 200 dreams of
+each network, sampled as the C64 does, where a fragment is a piece of a dream between punctuation marks, of three
+words or more:
+
+| | repeated from the 20 dreams before | | word for word in the training text | | different fragments | |
+|---|---:|---:|---:|---:|---:|---:|
+| | before | now | before | now | before | now |
+| drift | 22% | 9% | 73% | 52% | 54% | 84% |
+| glitch | 54% | 12% | 98% | 84% | 21% | 64% |
+| verse | 46% | 6% | 96% | 53% | 32% | 86% |
+
+Of the 200 old poems, 55 were word for word a poem that had come before; now 2 are. The numbers count `<word>`
+as a word of its own. On the C64 it becomes one of your words, which makes the dreams more varied still.
 
 When a key wakes it up, **self** gets `<u>` and then *wake up* or *what did you dream*, chosen at random, and
 `<c>`. It answers like any other line, often with the last dream.
@@ -835,6 +870,14 @@ The training texts in [`16mb/texts/`](16mb/texts) are written in a small templat
 their wordings, follow-ups, and the shared part
 [`common.txt`](16mb/texts/common.txt) that every day network gets. For the numbers network, `sum +` makes
 real sums: *what is 7 plus 5*, *12*.
+
+The night texts have no intents, only dreams: sentences with gaps, which share the lists of
+[`night.txt`](16mb/texts/night.txt). A gap can hold a sentence with gaps of its own (drift's `$event`), and
+`&list` picks one item that stays the same within one sentence, for the stutters of glitch:
+`&bug. &bug. &bug` becomes *drive not ready. drive not ready. drive not ready*. A dream stops before it gets
+longer than 150 characters, about 50 word pieces, so that it ends where it meant to and not at the C64's limit
+of 90. Since 2027.2.1.0 the night networks learn from 16 million characters instead of 8, and get 48 million word
+pieces of training: the more ways a text can go, the more text it takes to show them.
 
 Each network then gets its own 512 word pieces, and 40 million word pieces of training, about 25 minutes on one
 CPU core. The builder runs four at a time. After training, every network is rounded to 8 bits exactly as in
@@ -862,11 +905,13 @@ but the numbers can't be compared across texts: a text that says things in fewer
 | music | 0.333 | 40 | | numbers | 0.412 | 56 |
 | demo | 0.296 | 40 | | science | 0.252 | 40 |
 | history | 0.233 | 40 | | world | 0.290 | 44 |
-| mind | 0.273 | 40 | | drift | 0.602 | 30 |
-| space | 0.231 | 40 | | glitch | 0.493 | 30 |
-| nature | 0.270 | 40 | | verse | 0.390 | 34 |
+| mind | 0.273 | 40 | | drift | 0.804 | 30 |
+| space | 0.231 | 40 | | glitch | 0.595 | 30 |
+| nature | 0.270 | 40 | | verse | 1.132 | 34 |
 
-The night networks are meant to be surprising: a dream should not be predictable. Among the day networks, numbers
+The night networks are meant to be surprising: a dream should not be predictable. Their numbers went up in
+2027.2.1.0 (drift was 0.602, glitch 0.493, verse 0.390), because their new texts can go on in many more ways.
+That is what made them dream the same things less often (section 23). Among the day networks, numbers
 is the hardest, because every sum has exactly one right answer and it is never the same one.
 
 ## 25. Testing DREAM STATE 16
@@ -885,8 +930,9 @@ one random number generator for all of them, just like the C64. It also draws th
 checks that the network the C64 drew is the one that dreamt. It also passes every line of the script through
 the Python version of the spelling help and the picker, and checks that the C64 fed exactly the same word pieces
 to exactly the same network. Then it reads the diary from the REU: the name, what you like, the number of lines
-and dreams.
+and dreams, and the eight day words, which must be the ones the Python version of `day_words` gives.
 
-In the last run, all 376 chosen word pieces, all 376 random numbers, all 490 checksums, all 14 lines and all five
-draws of the night were right, and the diary held everything it should. Other tests check the messages without a REU, with a REU of 1 MB,
+In the last run, all 314 chosen word pieces, all 314 random numbers, all 428 checksums, all 14 lines and all five
+draws of the night were right, and the diary held everything it should, down to its eight day words: *dream,
+france, pizza, sid, chip, friend, fred, cats*. Other tests check the messages without a REU, with a REU of 1 MB,
 and with a REU that holds no image, and that a second start finds the diary of the first and says *welcome back*.

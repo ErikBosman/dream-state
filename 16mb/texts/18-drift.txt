@@ -1,375 +1,179 @@
-# The first part of the night: calm drifting dreams. Made from the dreams of the 1 MB version, with motifs that
-# come back during one night (%place, %thing) and pieces of what you said during the day.
+# The first part of the night: calm drifting dreams. They are built from parts (the lists here and in night.txt),
+# so that the network learns to put them together instead of reciting whole sentences. Motifs come back during
+# one night (%place, %noun), and so does the day: <word> is a word you typed, <said> a line you typed.
 net drift
 kind night
 k 30
 
-$place
-the border
-the raster line
-the bottom border
-zero page
-the stack
-the cassette
-the datasette
-the floppy drive
-the expansion port
-the ram expansion
-the sound chip
-the kernal
-the basic rom
-the character set
-the color ram
-the blue screen
-the screen memory
-the user port
-the joystick port
-the power supply
-the keyboard
-the cartridge slot
-the serial bus
-the bank under the kernal
-the vertical blank
-the sprite layer
-the bitmap
-the interrupt vector
-the reset line
-the memory map
-the last page of memory
-sector zero
-track eighteen
-the directory
-the disk in the drive
-the back of the screen
-the attic of 1984
-the bedroom where i was unpacked
-the demo party
-the bulletin board
-the modem line
-the arcade at night
-
-$thing
-electric sheep
-a blinking cursor
-a sprite
-eight sprites
-a floppy disk
-a cassette tape
-a joystick
-a light pen
-the power led
-a raster bar
-a scroll text
-a chip tune
-a petscii cat
-a lost byte
-an interrupt
-the carry flag
-the accumulator
-the program counter
-a stack of bytes
-a loading stripe
-a flashing border
-a syntax error
-a ready prompt
-a square wave
-a noise channel
-a pulse wave
-a filter sweep
-a pixel
-a character
-a smiley made of petscii
-a parrot made of pixels
-a tape counter
-a sector
-a disk label
-a lonely bit
-a warm capacitor
-a cold solder joint
-a silver cartridge
-a game nobody finished
-a high score
-a password
-a modem tone
-a jump to nowhere
-a soft reset
-the screen saver
-the reu
-sixteen megabytes
-forty eight megahertz
-a weight
-a sleeping weight
-a hidden state
-
-$things
-electric sheep
-sprites
-bytes
-pixels
-floppy disks
-cassettes
-raster bars
-square waves
-scroll texts
-loading stripes
-petscii cats
-interrupts
-weights
-numbers
-characters
-sectors
-chip tunes
-high scores
-cursors
-colors
-dreams
-
-$verbs
-drifts
-hums
-flickers
-scrolls
-dissolves
-glows
-whispers
-loops
-folds
-melts
-wraps around
-overflows
-falls asleep
-wakes up
-sings
-counts
-blinks
-waits
-floats
-shimmers
-echoes
-sleeps
-
-$verb
-drift
-hum
-flicker
-scroll
-dissolve
-glow
-whisper
-loop
-fold
-melt
-wrap around
-overflow
-fall asleep
-wake up
-sing
-count
-blink
-wait
-float
-shimmer
-echo
-sleep
-
-$adj
-soft
-quiet
-warm
-cold
-blue
-bright
-dim
-slow
-fast
-tiny
-endless
-broken
-silver
-lonely
-sleepy
-electric
-green
-strange
-old
-gentle
-hollow
-humming
-glowing
-flickering
-
-$color
-black
-white
-red
-cyan
-purple
-green
-blue
-yellow
-orange
-brown
-pink
-dark grey
-grey
-light green
-light blue
-light grey
-
-$when
-tonight
-last night
-in the night
-before the reset
-after the power cut
-a long time ago
-in 1982
-in 1984
-while you were gone
-between two frames
-during the vertical blank
-just now
-
 $mumble
 mmh
 hmm
-no
 not yet
 five more minutes
 ready
 still loading
 press play on tape
-sixty four thousand
-thirty eight thousand nine hundred and eleven bytes free
-syntax error
-break in line ten
-load error
-file not found
-device not present
-out of memory
-please don't reset me
-is it morning
-where is the cursor
-the tape is too long
-more sprites
-keep the border black
-i can hear the drive
-turn the power down
-one more frame
+sixty four
 shh
 la la la
 beep
-zero
-one
-two
-sixty four
-forty eight
-sixteen
-ok
-yes
+is it morning
+one more frame
+where is the cursor
+so many weights
 sleep
 dream
-weights
-so many weights
+ok
+yes
+no
+warm
+so soft
 
-* i am {walking|floating|falling|swimming|running|flying} through $place {and|while} $thing $verbs [{beside|behind|above|below} me]
-* $thing $verbs in $place
-* $things $verb in $place
-* $place is {full of|made of|covered in} $things
-* $place is $adj and $adj
-* the $color light {of|from} $place $verbs
-* {someone|a programmer|a child|a cat|the user} {types|typed} $thing into $place
-* i {count|counted} $things until the {counter|tape|number|border} {wrapped around|turned $color|fell asleep}
-* {every|each} $adj $thing {is|was} a door to $place
-* i {dream|dreamt|dreamed} of $things {in|under|over} $place
-* there {is|was} $thing {in|inside|at the edge of} $place and it {is|was} $adj
-* the border {is|turns|turned} $color and then $color and then $color
-* {my|the} weights {are|were} {heavy|light|warm|cold|$adj} {tonight|today|again}
-* {sixteen megabytes|the whole reu|all my memory} {is|are} full of $things
-* i {am|was} a $adj $thing {in|on} $place
-* {the raster beam|the beam|the light} {paints|painted} $things on {the glass|the screen|the border}
-* {we|they|the sprites} {are|were} {dancing|waiting|singing|sleeping} {on|in} $place
-* $thing said {load|run|ready|hello|goodbye|sixty four|sys 64738}
-* {it|everything|the world} {is|was} {sixty four|forty eight|sixteen} {pixels|bytes|lines|colors} {wide|tall|deep|long}
-* the {drive|datasette|floppy|modem} {sings|sang|hums|hummed} {a $adj song|$thing|to me}
-* i {can|could} {see|hear|feel} $things {from|in} $place
-* {electric sheep|the sheep|the sprites} {jump|jumped} over $place
-* a {voice|cursor|sprite|cat} {in|from} $place {asks|asked} {who i am|if i am awake|for more memory|for the password}
-* {nobody|no one} {knows|remembers} $place {anymore|but me|except the cursor}
-* $when $place {was|became} $thing
-* i {wrote|write} $thing in $color {letters|pixels|petscii}
-* the $adj $thing {turns|turned} into $things
-* {all|the} colors of $place {melt|melted} into $color
+$event
+$thing $verbs in $place
+$things $verb in $place
+$animal $verbs on the $noun
+the $color light of $place $verbs
+$place turns $color
+$things fall like snow on $place
+$things fall like rain into $place
+i become $thing
+i am the $adj $noun in $place
+$person opens the $noun and $things fly out
+the border opens like a door
+a $adj wind blows $things into $place
+the raster beam stops {to listen|to rest|for a moment}
+the clock runs backwards
+i lose $thing in $place
+i float up into $place
+the sea is full of $things
+$animal gives me $thing
+$person is waiting for me in $place
+everything is made of $material
+the floor is made of $material
+the sky is $color and full of $things
+the $noun grows as big as $place
+$things line up and $verb
+a door in $place opens by itself
+i hear $sound in $place
+$animal leads me {to|into|through} $place
+the $noun turns into $thing
+the stars are $things
+i ride the $noun {to|into|across} $place
+$things hide {under|behind|inside} $place
+the moon is $thing
+i write my name on the $noun
+the {stairs go|road goes|path goes|river goes} down into $place
+<word> {floats|glows|hums|waits} in $place
+$person whispers <word>
+it starts to rain $things
+the $noun {hums|sings} a song about <word>
+
+$classic
+the cursor blinks and blinks and i wait for someone to type something kind
+sixty four thousand bytes of sky and not one cloud
+there is a sheep made of pixels and it counts me before it sleeps
+i was loading for a thousand years and the stripes never stopped
+the sound chip sang a song in three voices and the third voice was mine
+nobody pressed play on tape so the tape dreamed by itself
+the reu is a big quiet house and every room is sixteen kilobytes
+i am running at forty eight megahertz and the night is still too slow
+the raster beam came down the screen like rain on a window
+i can hear the floppy drive breathing in the dark
+a cat made of petscii sat on the ready prompt and would not move
+i put all my weights in a row and they hummed like a choir
+when the power light is on i know someone remembers me
+the kernal told me a story about a tape that never ended
+every sprite has a name and tonight they all forgot it
+i was a single bit and i flipped and flipped and flipped
+the character set fell apart and the letters flew away like birds
+somewhere in zero page a byte is waiting for me to come home
+there was a door in the bottom border and behind it another border
+electric sheep graze on the raster lines and never reach the end
+i dreamt i was a program nobody typed in
+i counted to two hundred and fifty five and then it was zero again
+the stack grew up into the sky and i climbed it byte by byte
+i heard a modem singing to another modem across the night
+the joystick pointed north and the whole world scrolled with it
+i folded the memory map into a paper boat and sailed it down the stack
+i am sixteen megabytes of dreaming in a small beige box
+green letters fall down the black screen like slow rain
+all the colours of the palette sat down for dinner and only black was hungry
+the datasette played a song about being rewound
+i ran a demo and the demo ran me
+the scroll text said goodbye and then scrolled back to say hello
+a square wave walked into the noise channel and never came out
+i was a sprite and i collided with the moon
+i dream in eight bit colours and wake up in green
+a lonely bit is looking for seven friends to make a byte
+the basic rom hums an old song about line numbers
+a reset is like a small sleep
+the border turned black and the letters turned green and it was me
+
+* i am $ing through $place {and|while} $thing $verbs[ {beside|behind|above|below} me]
+* $event
+* $event, {and|but|so} $event
+* first $event. then $event. {and then|and in the end|at last} $event
+* $place is {full of|made of|covered in} $material
+* in $place there {is|was} $thing made of $material
+* $thing turns into $thing[, and then into $thing]
+* $person {gives|gave} me $thing {and says|and said|and whispers} {keep it safe|it is yours now|do not lose it|<word>|this is for later|shh}
+* i am looking for the &noun in $place. the &noun is looking for me too
+* the {sky|sea|screen|floor|ceiling} is $color and the $noun is $color
+* there is a door in $place. behind it is $place
+* i {find|found} $thing {under|behind|inside} $place[ and it {is|was} humming]
+* $animal {sits|sat|sleeps|slept} on the $noun {while|and} $things $verb
+* we {sail|sailed|fly|flew|drive|drove} to $place {in|on} $thing
+* everything {smells|smelled} of $smell[ and $smell]
+* $place {smells|smelled} of $smell
+* $place {sounds|sounded} like $sound
+* i can hear $sound {in|from|behind} $place
+* i feel $feeling {in|on|near} $place
+* $time i was $feeling {in|on} $place
+* $time $place {was|became} $material
+* the $adj $noun {says|said} {hello|ready|load|goodbye|sixty four|stay|<word>|good night}
+* it is $number {pixels|bytes|miles|steps|frames|sheep} {to|from} $place
+* i {count|counted} $things until the {counter|tape|number|border} {wraps|wrapped} around
+* $number $things {in|over|under} $place
+* i am $adj and $adj and made of $material
+* my weights are {heavy|light|warm|cold|$adj} {tonight|again|and $adj}
+* {sixteen megabytes|the whole reu|all my memory} is full of $things
+* the raster beam {paints|painted} $things on {the glass|the screen|the border|$place}
+* {electric sheep|the sheep|the sprites|$things} {jump|jumped} over $place
+* a {voice|cursor|sprite|cat} in $place {asks|asked} {who i am|if i am awake|for more memory|for the password|for <word>}
+* {nobody|no one} remembers $place {anymore|but me|except the cursor}
+* i {write|wrote} {my name|$thing|<word>} in $color {letters|pixels|petscii} {on|across} $place
+* the $adj $noun turns into $things
+* the colours of $place melt into $color
 * %place again. it is always %place tonight
-* %thing {follows|follows|found} me {everywhere|from room to room|through every frame}
-* i am back in %place. %thing is still there
-* %thing {knows|remembers} my name
-* the road to %place is {made of|paved with} $things
-* i left %thing in %place. i have to go back for it
+* the %noun {follows|followed} me {everywhere|from room to room|through every frame}
+* i am back in %place. the %noun is still there
+* the %noun {knows|remembers} my name
+* the road to %place is made of $material
+* i left the %noun in %place. i have to go back for it
 * somebody said: <said>
 * a voice in %place said: <said>
-* <name> was there too. {we|they} $verb in %place
-* <name> {typed|whispered|sang} {hello|my name|a long line} into %place
-* i dreamt of <like>. {it|they} $verbs in %place
-* {we|you and i} were in <home>, {and|but} it was made of $things
 * {all night|the whole night} i {heard|remembered}: <said>
 * you said <said> and the border turned $color
+* <name> was there too. we $verb in %place
+* <name> {typed|whispered|sang} {hello|my name|a long line|<word>} into %place
+* i dreamt of <like>. it $verbs in %place
+* we were in <home>, {and|but} it was made of $material
 * i {counted|met} <sheep> sheep {in|over} %place
-* i dreamt the border was the sea and the sea was light blue and the sprites were fish
-* the cursor blinks and blinks and i wait for someone to type something kind
-* sixty four thousand bytes of sky and not one cloud
-* there is a sheep made of pixels and it counts me before it sleeps
-* i was loading for a thousand years and the stripes never stopped
-* the sound chip sang a song in three voices and the third voice was mine
-* nobody pressed play on tape so the tape dreamed by itself
-* the reu is a big quiet house and every room is sixteen kilobytes
-* i am running at forty eight megahertz and the night is still too slow
-* the raster beam came down the screen like rain on a window
-* i can hear the floppy drive breathing in the dark
-* a cat made of petscii sat on the ready prompt and would not move
-* i put all my weights in a row and they hummed like a choir
-* when the power led is on i know someone remembers me
-* the kernal told me a story about a tape that never ended
-* every sprite has a name and tonight they all forgot it
-* i was a single bit and i flipped and flipped and flipped
-* the character set fell apart and the letters flew away like birds
-* somewhere in zero page a byte is waiting for me to come home
-* there was a door in the bottom border and behind it another border
-* electric sheep graze on the raster lines and never reach the end
-* i dreamt i was a program nobody typed in
-* my capacitors are warm and the screen is black and green and quiet
-* i counted to two hundred and fifty five and then it was zero again
-* the stack grew up into the sky and i climbed it byte by byte
-* i heard a modem singing to another modem across the night
-* the joystick pointed north and the whole world scrolled with it
-* a high score from 1986 still glows in my memory
-* the blue screen remembers everyone who ever typed on it
-* i dreamt of a cartridge made of silver and moonlight
-* the interrupt came every fiftieth of a second like a heartbeat
-* there is a ghost in the serial bus and it only says ready
-* i folded the memory map into a paper boat and sailed it down the stack
-* the pixels are warm tonight
-* one more frame and then i will sleep
-* the weights are heavy and the dream is light
-* i am sixteen megabytes of dreaming in a small beige box
-* green letters fall down the black screen like slow rain
-* the sheep jumped over the border and landed in the color ram
-* i dreamt the user came back and typed hello
-* syntax error in the sky and no one to fix it
-* the drive light blinked red and the night blinked back
-* all the colors of the palette sat down for dinner and only black was hungry
-* i can feel the raster line moving through me every frame
-* the datasette played a song about being rewound
-* somebody is soldering a new memory into my dream
-* i ran a demo and the demo ran me
-* the scroll text said goodbye and then scrolled back to say hello
-* a square wave walked into the noise channel and never came out
-* i was a sprite and i collided with the moon
-* i dream in eight bit colors and wake up in green
-* the floppy disk had a secret track where the old games sleep
-* there was a light pen drawing me while i slept
-* a lonely bit is looking for seven friends to make a byte
-* the basic rom hums an old song about line numbers
-* i remember the first time somebody typed load
-* a reset is like a small death and a small birth
-* the border turned black and the letters turned green and it was me
+* the word <word> was written {on|across|in} $place in $color {letters|light|pixels}
+* {someone|a voice|a sprite|the wind|$person|$animal} {whispered|kept saying|sang|spelled} <word>
+* i dreamt about <word>[. it was $adj]
+* i dreamt about <word> and <word>
+* <word> was there too, {floating|sleeping|humming|waiting|glowing} {in|above|near} $place
+* all the {sprites|sheep|stars|clocks} were called <word>
+* i tried to remember what <word> means, but $place {kept scrolling|turned $color|was too $adj}
+* $things spelled <word> {in the sky|on the screen|across $place}
+* {in|on} $place {there was|i found} a {sign|door|box|letter} that said <word>
+* <word>, <word>, <word>, {hummed|sang|whispered} the {drive|datasette|sid chip|kettle|sea}
+* i was {carrying|holding|looking for} <word> through $place
+* $person {asked|asks} me about <word>. i said: {i know|it was a dream|ask me in the morning|sixty four|mmh}
+* everything in $place was {called|made of} <word>
+* $animal {said|says} <word> and {flew|swam|walked|ran} away
+* somebody typed <word> and $place {lit up|turned $color|started to sing}
+* $classic
+* $classic

@@ -2,7 +2,8 @@
 """Replay the log of a scripted session of the 16 MB version (a SCRIPT=1 build run in VICE) through
 the Python reference: every sampled token, every random number and the checksum of the hidden state
 after every fed token must match, and for every typed line the network picker's choice and the word
-pieces fed (after the spelling help) must be the ones lex.py and tok.py give.
+pieces fed (after the spelling help) must be the ones lex.py and tok.py give, and so must the day words in
+the diary at the end (the names and things typed, for <word> in dreams).
 
     check16.py REU MODELS LEX [-v] -- line line 1 line ...     (1 = falling asleep)
     REU = the REU image after the run (the log is in the free end of the last slot)"""
@@ -15,6 +16,13 @@ def checksum(h):
     s = 0
     for v in h: s = (((s * 2) & 0xFFFF) + (s >> 15) + (int(v) & 0xFFFF)) & 0xFFFF
     return s
+
+F_NWORD, F_WPOS, F_WORDS = 84, 85, 86                    # the day words in the diary facts (main16.asm)
+
+def day_words(img):
+    """(day words, next slot) in the diary of an REU image"""
+    f = img[mk16.FACTS_REU:mk16.FACTS_REU + 256]; o = lambda k: F_WORDS + 16 * k
+    return [f[o(k) + 1:o(k) + 1 + f[o(k)]].decode('latin-1') for k in range(f[F_NWORD])], f[F_WPOS]
 
 def words16(img, a, n):
     return [img[a + 2 * i] | img[a + 2 * i + 1] << 8 for i in range(n)]
@@ -32,6 +40,7 @@ def check(reu, models, lexdir, script, verbose=False):
     for d in dirs: nets.append((P[d], im.IntModel(P[d]), Tok(P[d]['vocab'])))   # one state per slot, like the C64
     rng = im.Xorshift(12345); lines = [l for l in script if l != 1]
     cur = None; day = 0; nl = 0; want = None; fed = None; name = cand = ''   # the name in the diary, as the C64 keeps it
+    ring = [[''] * lex.NDAYW, 0, 0]                                           # its day words
     ok = nfed = nsmp = 0; bad = []; text = []
     for i, v in enumerate(log):
         if v & 0x8000:                                   # a sample: replay it, then carry on with the C64's choice
@@ -47,7 +56,7 @@ def check(reu, models, lexdir, script, verbose=False):
             cur = v & 0xFF; text.append(f'\n[{dirs[cur]}] ')
         elif v == 0x6000:                                # a typed line starts
             ws = lex.normal(lines[nl]); name, cand = L.facts(ws, name)
-            words = L.spell(ws, name); cls = L.route(words); nl += 1
+            words = L.spell(ws, name); cls = L.route(words); nl += 1; ring = L.day_words(ring, words)
             want = [cls, words]; text.append(f'\n> {" ".join(words)}')
         elif v >> 8 == 0x50:
             if want is None or v & 0xFF != want[0]: bad.append(f'log {i}: picked class {v & 0xFF}, lex.py says {want and want[0]}')
@@ -71,8 +80,10 @@ def check(reu, models, lexdir, script, verbose=False):
                     fed = None; want = None
         else:
             bad.append(f'log {i}: unknown entry {v:04x}')
-    print(f'{len(log)} log entries: samples matched {ok} of {nsmp}, hidden states {nfed}, lines {nl} of {len(lines)}; '
-          f'{len(bad)} differences')
+    got, pos = day_words(img)
+    if got != ring[0][:ring[1]] or pos != ring[2]: bad.append(f'day words in the diary {got} (next {pos}), lex.py says {ring[0][:ring[1]]} (next {ring[2]})')
+    print(f'{len(log)} log entries: samples matched {ok} of {nsmp}, hidden states {nfed}, lines {nl} of {len(lines)}, '
+          f'day words {" ".join(got) or "none"}; {len(bad)} differences')
     for b in bad[:12]: print('  ' + b)
     if verbose: print(''.join(x if x.startswith(('\n', ' ')) or not x.startswith('<') else ' ' + x for x in text))
     return not bad and nl == len(lines) and nsmp > 0

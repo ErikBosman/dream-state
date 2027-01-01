@@ -45,6 +45,10 @@ F_TOP   = 15                    ; 4  the last day networks (not self), newest fi
 F_NAME  = 20                    ; 16 length + the user's name
 F_LIKE  = 36                    ; 24 length + something the user likes
 F_HOME  = 60                    ; 24 length + where the user lives
+F_NWORD = 84                    ; 1  day words kept (0-8): names and things the user typed, for <word> in dreams
+F_WPOS  = 85                    ; 1  where the next day word goes (0-7)
+F_WORDS = 86                    ; 128 the day words: 8 x (length + 15 letters)
+NDAYW   = 8
 
 ; ---------------------------------------------------------------- zero page (UI $50-$9f)
 col     = $50
@@ -534,6 +538,7 @@ chat    jsr cur_off
         jsr name_keep           ; the name in the diary stays as it is, wherever it stands
         jsr spell_line
         jsr find_like
+        jsr day_words           ; names and things in it: words for the dreams
         lda #4                  ; prompt glyph, then the line as the networks read it
         jsr print_char
         ldx #0
@@ -785,6 +790,8 @@ gt_reu    lda #' '
         jmp gt_fed
 gt_dreamt jsr print_dreamt
         jmp gt_fed
+gt_word   jsr print_word
+        jmp gt_fed
 gt_beep   lda #12
         sta beepc
         jmp gt_fed
@@ -847,10 +854,10 @@ gt_stop ldx #K_E                ; end the turn properly
         jsr feed_k
         clc
         rts
-spec_tab = [gt_stop, gt_stop, gt_stop, gt_stop, gt_stop, gt_time, gt_mhz, gt_reu, gt_name, gt_dreamt, gt_beep, gt_sing, gt_sleepf, gt_flash, gt_like, gt_home, gt_said, gt_topics, gt_old, gt_lines, gt_dreams, gt_sheep, gt_br]
+spec_tab = [gt_stop, gt_stop, gt_stop, gt_stop, gt_stop, gt_time, gt_mhz, gt_reu, gt_name, gt_dreamt, gt_beep, gt_sing, gt_sleepf, gt_flash, gt_like, gt_home, gt_said, gt_topics, gt_old, gt_lines, gt_dreams, gt_sheep, gt_br, gt_word]
 spec_jl .byte <spec_tab
 spec_jh .byte >spec_tab
-        .cerror len(spec_tab) != NSPEC || K_TIME != 5 || K_LIKE != 14 || K_BR != 22, "specials out of order"
+        .cerror len(spec_tab) != NSPEC || K_TIME != 5 || K_LIKE != 14 || K_BR != 22 || K_WORD != 23, "specials out of order"
 
 ; spec_index: X = the special that 'res' is in the network in use (K_...), or $ff
 spec_index
@@ -2402,6 +2409,30 @@ facts_load
         lda FACTS+F_NTOP
         cmp #5
         bcs facts_clear
+        ; the day words (a diary of 2027.2.0.1 has none): a ring that makes no sense is emptied
+        lda FACTS+F_NWORD
+        cmp #NDAYW+1
+        bcs _ring
+        lda FACTS+F_WPOS
+        cmp #NDAYW
+        bcs _ring
+        ldx #F_WORDS
+        ldy FACTS+F_NWORD
+        beq _ok
+-       lda FACTS,x
+        beq _ring
+        cmp #16
+        bcs _ring
+        txa
+        clc
+        adc #16
+        tax
+        dey
+        bne -
+_ok     rts
+_ring   lda #0
+        sta FACTS+F_NWORD
+        sta FACTS+F_WPOS
         rts
 facts_clear
         ldx #0
@@ -2710,6 +2741,139 @@ print_name
         rts
 +       ldx #F_NAME
         jmp print_fact
+; print_word: <word> in a dream: one of the day words of the diary, by chance; none yet: one of four
+print_word
+        lda FACTS+F_NWORD
+        beq _fb
+        sta rt+1
+        lda rng8
+-       cmp rt+1
+        bcc +
+        sbc rt+1
+        jmp -
++       asl
+        asl
+        asl
+        asl
+        adc #F_WORDS            ; C=0: A was below 8
+        tax
+        jmp print_fact
+_fb     lda rng8
+        and #3
+        tax
+        lda wfb_l,x
+        pha
+        lda wfb_h,x
+        tax
+        pla
+        jmp print_str
+wfb     = [s_wfb0, s_wfb1, s_wfb2, s_wfb3]
+wfb_l   .byte <wfb
+wfb_h   .byte >wfb
+s_wfb0  .null " sheep"
+s_wfb1  .null " ready"
+s_wfb2  .null " hello"
+s_wfb3  .null " cursor"
+
+; day_words: the names and things of the spelled line (1 or 2 in the spare byte of the dictionary's
+; whole-word entry) go into the diary's ring of the last NDAYW, once each (as lex.Lex.day_words)
+day_words
+        lda #0
+        sta wk
+_w      lda wk
+        cmp nw
+        bcs _r
+        tax
+        jsr word_ptr
+        lda wl
+        cmp #3
+        bcc _next
+        cmp #16
+        bcs _next
+        jsr all_letters
+        bcc _next
+        lda wp
+        sta sptr
+        lda wp+1
+        sta sptr+1
+        ldy wl
+        jsr lookup
+        ldx #0
+-       jsr entry_match
+        bcc +
+        lda SPB+2,x
+        cmp #255
+        bne +
+        lda SPB+3,x
+        bne _take
++       txa
+        clc
+        adc #6
+        tax
+        cpx #30
+        bcc -
+        bcs _next
+_take   jsr ring_find
+        bcs _next
+        lda FACTS+F_WPOS
+        asl
+        asl
+        asl
+        asl
+        adc #F_WORDS
+        tax
+        lda wl
+        sta FACTS,x
+        ldy #0
+-       lda (wp),y
+        sta FACTS+1,x
+        inx
+        iny
+        cpy wl
+        bne -
+        lda FACTS+F_WPOS
+        clc
+        adc #1
+        and #NDAYW-1
+        sta FACTS+F_WPOS
+        lda FACTS+F_NWORD
+        cmp #NDAYW
+        bcs +
+        inc FACTS+F_NWORD
++       jsr facts_save
+_next   inc wk
+        jmp _w
+_r      rts
+; ring_find: C=1 if the wl letters at (wp) are one of the day words already
+ring_find
+        ldx #F_WORDS
+        lda FACTS+F_NWORD
+        beq _no
+        sta rt
+_s      lda FACTS,x
+        cmp wl
+        bne _nx
+        stx rt+1
+        ldy #0
+-       lda (wp),y
+        cmp FACTS+1,x
+        bne _ne
+        inx
+        iny
+        cpy wl
+        bne -
+        sec
+        rts
+_ne     ldx rt+1
+_nx     txa
+        clc
+        adc #16
+        tax
+        dec rt
+        bne _s
+_no     clc
+        rts
+
 print_like
         ldx #F_LIKE
         .byte $2c
@@ -3413,7 +3577,8 @@ facts_find
         lda SPB+2,x
         cmp #255
         bne +
-        lda SPB+3,x             ; 0: a known word is no name; 1: one of the names (lex.first_names)
+        lda SPB+3,x             ; 0 (a word) or 2 (a thing): a known word is no name; 1: one of the names
+        and #1
         beq _home
 +       txa
         clc

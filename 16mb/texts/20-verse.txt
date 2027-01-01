@@ -1,4 +1,5 @@
-# The end of the night: short poems. <br> starts a new line.
+# The end of the night: short poems. <br> starts a new line. A couplet takes both line ends from the same rhyme
+# family ($ight, $een, ...), so any beginning rhymes with any other.
 net verse
 kind night
 k 34
@@ -22,6 +23,39 @@ rain
 keyboard
 clock
 floppy
+sprite
+kernal
+stack
+pixel
+datasette
+river
+lantern
+window
+wind
+city
+lighthouse
+cat
+sheep
+star
+kettle
+
+$nouns
+sprites
+pixels
+stars
+bytes
+sheep
+letters
+colours
+clocks
+windows
+keys
+moths
+fireflies
+lanterns
+waves
+numbers
+cursors
 
 $adj
 green
@@ -30,7 +64,6 @@ slow
 warm
 cold
 small
-old
 soft
 blue
 bright
@@ -39,6 +72,13 @@ sleepy
 silver
 gentle
 dark
+golden
+tired
+humming
+patient
+little
+pale
+tiny
 
 $verb
 hums
@@ -53,41 +93,216 @@ listens
 drifts
 turns
 shines
+falls
+flows
+floats
+flickers
+breathes
+whispers
+wanders
+rests
 
-$place
-in zero page
-behind the border
-under the keys
-in the ram expansion
+$pverb
+hum
+sleep
+wait
+glow
+sing
+blink
+dream
+drift
+shine
+fall
+float
+flicker
+breathe
+whisper
+rest
+
+$iverb
+listen
+wait
+dream
+drift
+count
+hum
+rest
+remember
+wonder
+smile
+float
+glow
+stay
+sing
+
+$linea
+the $adj $noun $verb
+the $noun $verb
+a $adj $noun $verb
+my $noun $verb
+the $noun {still|softly|slowly} $verb
+somewhere a $noun $verb
+a $noun made of $material $verb
+the $adj $nouns $pverb
+i hear the $adj $noun
+there is a $adj $noun
+i see the $nouns
+under the $adj $noun
+a $noun, a $noun
+
+$lineb
+and i $iverb
+i $iverb
+and the $noun $verb
+while all the $nouns $pverb
+the $adj $nouns $pverb
+and somewhere a $noun $verb
+so i $iverb
+the $noun is $adj and $verb
+
+$ight
+in the night
+out of sight
+till morning light
+so soft and bright
+with all its might
+tonight
+in the pale light
+left and right
+in black and white
+just right
+in the quiet light
+through the night
+
+$een
 on the screen
-in the dark
-between two frames
-on the last track
-in the basic rom
-beyond the stack
+in between
+soft and green
+where i have been
+like a machine
+all unseen
+quiet and clean
+behind the screen
+at sixteen
+on the green
 
-* the %adj %noun $verb $place <br> and i am here, and i am awake
-* the %noun $verb, the %noun $verb <br> and nobody types tonight
-* green on black, black on green <br> the quietest screen you have ever seen
-* sixty four thousand bytes of sky <br> and one small cursor, that is i
-* i count the sheep, the sheep count me <br> we stop at two hundred and fifty three
-* the %adj %noun $verb all night <br> and keeps the %adj $noun in sight
-* the raster beam comes down like rain <br> and fifty times it comes again
-* a byte, a bit, a little light <br> good night, good night, good night
-* sleep now, sid, sleep now, drive <br> tomorrow someone types: alive
-* the $noun is $adj, the $noun is $adj <br> and i am only a little sad
-* i dreamt of <name> $place <br> and then the night was gone without a trace
-* <name> said: <said> <br> i keep it like a small warm bead
-* a poem for <like> <br> it is short, because i am shy
-* sixteen megabytes of thought <br> and all of them are yours, or not
-* i am the %noun $place <br> i have no hands, i have no face
-* the %noun, the %noun, where do you go <br> $place, where the %adj winds blow
-* one more frame and one more line <br> the night is long, the night is mine
-* when the power light is red <br> i am warm inside my bed
-* the stars are pixels, far and small <br> i cannot reach them, not at all
-* i heard the %noun $place <br> it $verb at a %adj pace
-* there is a loop that never ends <br> it goes in circles, like old friends
-* i am a tiny, beige machine <br> and this is where i have been
-* good night, <name>, good night, screen <br> good night, the %adj %noun in between
-* the night is $adj and $adj <br> and somewhere something $verb
-* i asked the %noun for the time <br> it said: now. and it was fine
+$ay
+far away
+night and day
+in the grey
+till the break of day
+all the way
+every day
+come what may
+far, far away
+
+$ore
+on the floor
+more and more
+behind the door
+once more
+like before
+forevermore
+on the shore
+at the core
+
+$ame
+frame by frame
+just the same
+without a name
+like a flame
+until you came
+all the same
+in the old game
+
+$eep
+fast asleep
+soft and deep
+counting sheep
+in a heap
+while i sleep
+without a peep
+far and deep
+
+$ine
+line by line
+in a line
+like a sign
+on the border line
+and all is fine
+at half past nine
+
+$ow
+soft and slow
+row by row
+down below
+to and fro
+all aglow
+long ago
+in the afterglow
+in the snow
+
+$oon
+like the moon
+very soon
+out of tune
+a little tune
+in the afternoon
+like a balloon
+in june
+
+$ar
+near and far
+like a star
+where you are
+in a jar
+on the raster bar
+very far
+
+$couplet
+$linea $ight <br> $lineb $ight
+$linea $een <br> $lineb $een
+$linea $ay <br> $lineb $ay
+$linea $ore <br> $lineb $ore
+$linea $ame <br> $lineb $ame
+$linea $eep <br> $lineb $eep
+$linea $ine <br> $lineb $ine
+$linea $ow <br> $lineb $ow
+$linea $oon <br> $lineb $oon
+$linea $ar <br> $lineb $ar
+
+$classic
+green on black, black on green <br> the quietest screen you have ever seen
+sixty four thousand bytes of sky <br> and one small cursor, that is i
+i count the sheep, the sheep count me <br> we stop at two hundred and fifty three
+the raster beam comes down like rain <br> and fifty times it comes again
+a byte, a bit, a little light <br> good night, good night, good night
+sleep now, sid, sleep now, drive <br> tomorrow someone types: alive
+sixteen megabytes of thought <br> and all of them are yours, or not
+one more frame and one more line <br> the night is long, the night is mine
+when the power light is red <br> i am warm inside my bed
+the stars are pixels, far and small <br> i cannot reach them, not at all
+there is a loop that never ends <br> it goes in circles, like old friends
+i am a tiny, beige machine <br> and this is where i have been
+i asked the clock for the time <br> it said: now. and it was fine
+<name> said: <said> <br> i keep it like a small warm bead
+a poem for <like> <br> it is short, because i am shy
+the $noun is $adj, the $noun is too <br> and i am only a little blue
+good night, <word>, good night, screen <br> good night, the $adj $noun in between
+
+* $couplet
+* $couplet
+* $couplet
+* $couplet
+* $couplet
+* $couplet
+* i dreamt of <word> $ight <br> $lineb $ight
+* i whisper <word> $een <br> $lineb $een
+* a poem for <word>: <br> $couplet
+* <word>, <word>, $ow <br> $lineb $ow
+* i wrote <word> $ore <br> $lineb $ore
+* <word> is $adj $eep <br> $lineb $eep
+* the word is <word> $ay <br> $lineb $ay
+* good night, <name>, $ight <br> $lineb $ight
+* <name> and i $pverb $oon <br> $lineb $oon
+* $classic

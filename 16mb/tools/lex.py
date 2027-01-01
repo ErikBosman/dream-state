@@ -4,12 +4,15 @@ and the exact Python reference of what the C64 does with a typed line before a n
 
     python3 16mb/tools/lex.py build OUTDIR          router.bin, spell.bin, words.bin, lex.json
     python3 16mb/tools/lex.py try OUTDIR "line" ... what the C64 makes of these lines
+    python3 16mb/tools/lex.py things OUTDIR         mark the things to dream of in spell.bin of a build
 
 A typed line goes through three steps, on the C64 exactly as here:
   normal()  lower case words: runs of letters and ', runs of digits, and - + * = on their own
   spell()   a word that is not in the dictionary becomes the most common word one typing mistake away;
             names (texts/names.txt), the name in the diary and the name after "my name is" stay as typed
-  route()   a linear classifier over the words and word pairs picks the network (or "stay")"""
+  route()   a linear classifier over the words and word pairs picks the network (or "stay")
+and one more thing the C64 does with a line, for the night:
+  day_words() the names and things in it go into the diary, for <word> in dreams"""
 import sys, os, re, json, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen
@@ -20,6 +23,12 @@ NS, SB, SE = 16384, 32, 5   # spelling: buckets, bytes per bucket, entries per b
 NW, WB = 8192, 16           # words: most words, bytes per word (length + 15 characters)
 EXACT, ALIAS = 255, 254
 RARE = 1500                 # a whole name may push out the variant of a word from here on (the dictionary is by frequency)
+NDAYW = 8                   # day words in the diary (FACTS+F_WORDS on the C64)
+DREAM_STOP = set("""the my c v st old will nice up afraid sad two seven thirteen thinking all happy alive smart angry dark nothing over
+someone alone bored way quiet late tired ill cold rich waiting minor major burning yourself weird dying death crying chance change
+cheating ups god heaven religion soul blood stupidity anger fear fight loneliness sadness stress burnout headache boredom failure
+crush dating emptiness insomnia black blue red green cyan purple pink white brown yellow chinese dutch french german spanish english
+latin dividing freezing believing forth current end chatgpt""".split())   # key words that make no thing to dream of
 ALIASES = {'u': 'you', 'r': 'are', 'ur': 'your', 'pls': 'please', 'plz': 'please', 'thx': 'thanks', 'im': "i'm", 'dont': "don't",
            'cant': "can't", 'whats': "what's", 'wat': 'what', 'wut': 'what', 'y': 'why', 'luv': 'love', 'cuz': 'because', 'coz': 'because',
            'hoi': 'hello', 'hallo': 'hello', 'gday': 'hello', 'ya': 'you', 'yeh': 'yeah', 'ok': 'ok', 'k': 'ok', 'kk': 'ok', 'lol': 'lol'}
@@ -104,8 +113,19 @@ class Lex:
                         best = i if best is None else min(best, i)       # one letter too many, one wrong, two swapped
         return (s.word(best), True) if best is not None else (w, False)
     def known_word(s, w):
-        """a dictionary word that is not a name (its whole-word entry has 0 in the spare byte)"""
-        return any(p == EXACT and c == 0 for p, c, i in s.lookup(w))
+        """a dictionary word that is not a name (its whole-word entry has 0 or 2 in the spare byte)"""
+        return any(p == EXACT and c & 1 == 0 for p, c, i in s.lookup(w))
+    def dream_word(s, w):
+        """a name or a thing of the dictionary (1 or 2 in the spare byte), as the C64's day_words checks it"""
+        return 3 <= len(w) <= 15 and all('a' <= ch <= 'z' or ch == "'" for ch in w) and any(p == EXACT and c != 0 for p, c, i in s.lookup(w))
+    def day_words(s, ring, words):
+        """the C64's day_words: the dream words of a spelled line go into the diary's ring of the last NDAYW, once
+        each. ring = [slots, number kept, next slot]; returns the new ring"""
+        slots, n, pos = list(ring[0]), ring[1], ring[2]
+        for w in words:
+            if s.dream_word(w) and w not in slots[:n]:
+                slots[pos] = w; pos = (pos + 1) % NDAYW; n = min(n + 1, NDAYW)
+        return [slots, n, pos]
     def facts(s, words, name):
         """the C64's facts_find on the names in a line: (the name in the diary, a name candidate).
         "my name is x", "call me x": x is the name at once. "i'm x", "i am x": x is a candidate, unless it is a
@@ -166,9 +186,22 @@ def first_names():
     assert all(2 <= len(w) <= 15 and w.isalpha() and w.isascii() and w.islower() for w in out) and len(set(out)) == len(out)
     return out
 
-def tables(words, nameset, n0=None):
+def things(words):
+    """the words of the dictionary that are things to dream of: the last word of every key word of the day networks'
+    intents and of their lists of cities, dishes, pets, places and tools (nearly all of them nouns), but not DREAM_STOP"""
+    day, _ = nets(); heads = set()
+    for n in day + [gen.common()]:
+        pats = [k for i in n.intents for d, k in i['keys']] + [x for nm in ('city', 'dish', 'pet', 'places', 'tool') for x in n.lists.get(nm, [])]
+        for k in pats:
+            for a in gen.alternatives(k):
+                ws = re.findall(r"[a-z']+", re.sub(r'[$%&][a-z]+|<[a-z]+>', ' ', a))
+                if ws: heads.add(ws[-1])
+    return {w for w in words if w in heads and w not in DREAM_STOP and 3 <= len(w) <= 15}
+
+def tables(words, nameset, n0=None, thingset=frozenset()):
     """words.bin and spell.bin for a dictionary (the id of a word is its place in the list). The entry of a
-    whole word has 0 in its spare byte, or 1 for a name: 'i am x' takes a name, but not another known word."""
+    whole word has 0 in its spare byte, 1 for a name, 2 for a thing to dream of: 'i am x' takes a name, but not
+    another known word; a name or a thing that the user types goes into the diary for the dreams (day_words)."""
     wid = {w: i for i, w in enumerate(words)}
     W = bytearray(NW * WB)
     for i, w in enumerate(words): W[i * WB] = len(w); W[i * WB + 1:i * WB + 1 + len(w)] = w.encode()
@@ -177,7 +210,7 @@ def tables(words, nameset, n0=None):
         k = (key, pos, c)
         if k not in ent or ent[k] > i: ent[k] = i
     for w, i in wid.items():
-        put(w, EXACT, 1 if w in nameset else 0, i)
+        put(w, EXACT, 1 if w in nameset else 2 if w in thingset else 0, i)
         if len(w) >= 3 and all('a' <= ch <= 'z' or ch == "'" for ch in w):
             for j in range(len(w)): put(w[:j] + w[j + 1:], j, ord(w[j]), i)
     for a, t in ALIASES.items():
@@ -197,6 +230,14 @@ def tables(words, nameset, n0=None):
             continue
         o += 6 * fill[bk]; S[o:o + 6] = bytes([k & 255, k >> 8, pos, c, i & 255, i >> 8]); fill[bk] += 1
     return W, S, f'{len(ent)} keys, {lost} lost in full buckets, fullest bucket {max(fill)}'
+
+def mark_things(d):
+    """mark the things to dream of in the spelling table of an existing build (the words and the router stay)"""
+    j = json.load(open(os.path.join(d, 'lex.json'))); L = Lex(d); words = [L.word(i) for i in range(j['words'])]
+    W, S, info = tables(words, set(first_names()), j.get('names0', j['words']), things(words))
+    assert W == L.W, 'the dictionary changed'
+    open(os.path.join(d, 'spell.bin'), 'wb').write(S)
+    print(f'{len(things(words))} things to dream of marked, {info}')
 
 def add_names(d):
     """the names of names.txt into the dictionary of an existing build (after its words; the router stays)"""
@@ -222,7 +263,7 @@ def build(d):
     for a, t in ALIASES.items():
         if t not in words: words.append(t)
     words = words[:NW]; n0 = len(words); nm = first_names(); words += [w for w in nm if w not in set(words)][:NW - len(words)]
-    W, S, info = tables(words, set(nm), n0)
+    W, S, info = tables(words, set(nm), n0, things(words))
     print(f'dictionary {len(words)} words ({len(nm)} names), {info}')
     # router
     def feats(u):
@@ -257,6 +298,7 @@ def build(d):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'build': build(sys.argv[2])
+    elif sys.argv[1] == 'things': mark_things(sys.argv[2])
     elif sys.argv[1] == 'try':
         L = Lex(sys.argv[2])
         for t in sys.argv[3:]:

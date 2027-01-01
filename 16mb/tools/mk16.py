@@ -27,7 +27,7 @@ import intmodel as im, mkdata, gen
 
 NIGHT_DRAW = [0, 0, 0, 0, 1, 1, 2, 2]   # the night network of a dream, by 3 random bits: drift 4 in 8, glitch 2, verse 2
 SPECIALS = ['<e>', '<u>', '<c>', '<d>', '<w>', '<time>', '<mhz>', '<reu>', '<name>', '<dreamt>', '<beep>', '<sing>', '<sleep>',
-            '<flash>', '<like>', '<home>', '<said>', '<topics>', '<olddream>', '<lines>', '<dreams>', '<sheep>', '<br>']
+            '<flash>', '<like>', '<home>', '<said>', '<topics>', '<olddream>', '<lines>', '<dreams>', '<sheep>', '<br>', '<word>']
 SHARED_RAM, SHARED_LEN, SHARED_REU = 0x4000, 0x4E00, 0x000100
 NET_RAM, NET_LEN, SPID = 0x8E00, 0x2200, 0x93C0
 FACTS_REU, LINES_REU, DREAMS_REU, WORDS_REU, ROUTER_REU, SPELL_REU = 0x008000, 0x010000, 0x014000, 0x020000, 0x040000, 0x080000
