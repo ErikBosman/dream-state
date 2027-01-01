@@ -590,7 +590,7 @@ to know about food uses all of its weights for food.
 
 | REU | |
 |---|---|
-| `$000000` | header: `DRMST16M`, the version, the number of networks |
+| `$000000` | header: `DRMST16M`, the image version, the number of networks |
 | `$000100` | the tables all networks share, 19.5 KB (C64 `$4000`-`$8DFF`) |
 | `$008000` | the diary: facts, 256 bytes |
 | `$010000` | the diary: your last 256 lines, 64 bytes each |
@@ -602,6 +602,12 @@ to know about food uses all of its weights for food.
 | `$1C0000` | network 2, **machine** |
 | ... | one every 768 KB |
 | `$F40000` | network 20, **verse**, up to `$FFFFFF` |
+
+The program only starts when the header holds the *image version* it was built for: the version that last
+changed anything in the REU image. A version that only changes the program, like 2027.2.0.2, keeps the image
+version of the one before (2027.2.0.1), so its REU file, and a diary saved with it, keep working. The builder
+makes sure the image really stayed the same: [`16mb/IMAGE`](16mb/IMAGE) holds the image version and a checksum
+of everything in the image but its header, and the build stops when they no longer match.
 
 Every network has the same 768 KB layout:
 

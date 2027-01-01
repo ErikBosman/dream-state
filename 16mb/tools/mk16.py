@@ -8,7 +8,7 @@ REU image of the 16 MB version, and write the layout for the assembler.
   LEX     router.bin, spell.bin, words.bin and lex.json from lex.py build
 
 REU image:
-  $000000  header: "DRMST16M", the version, the number of networks
+  $000000  header: "DRMST16M", the image version (16mb/IMAGE), the number of networks
   $000100  shared tables: a copy of C64 RAM $4000-$8dff (products, sigmoid, tanh, exp, levels, squares)
   $008000  diary facts (the program writes them; empty here)
   $010000  diary: 256 typed lines of 64 bytes, then 256 dreams of 128 bytes

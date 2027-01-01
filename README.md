@@ -25,7 +25,7 @@ Created by AI: code, models, training text and manual.
 
 There are two versions:
 
-- **DREAM STATE 16** (2027.2.0.1) fills a 16 MB REU with **twenty** of those networks. Seventeen are awake
+- **DREAM STATE 16** (2027.2.0.2) fills a 16 MB REU with **twenty** of those networks. Seventeen are awake
   during the day, each with its own subject: the C64, code, games, music, the demo scene, old computers,
   AI, space, nature, animals, food, feelings, daily life, sums, science, the world, and itself. A
   *network picker* reads your line and chooses who answers. A *spelling help* fixes your typing mistakes
@@ -259,7 +259,8 @@ stands on its own, so they start afresh with every line. In a test, three word p
 
 **Can it keep the diary when I switch off?**
 Not by itself, because the REU forgets everything without power. But the Ultimate can save the whole REU to a
-file: *C64 Machine > Save REU Memory*. Load that file next time instead of the original. The
+file: *C64 Machine > Save REU Memory*. Load that file next time instead of the original. It keeps working
+with newer versions of the program, as long as they use the same REU image. The
 [manual](MANUAL.md#the-diary-16-mb) shows how.
 
 **Does it learn from what I say?**

@@ -319,7 +319,7 @@ boot    lda #C_DIM
         #pstr s_need16
         jmp halt
 +       jsr ok_line
-        ; the image: "DRMST16M" and the version at REU $000000
+        ; the image: "DRMST16M" and the image version at REU $000000
         lda #<W
         sta rg_c64
         lda #>W
@@ -381,6 +381,9 @@ boot    lda #C_DIM
         jsr seed_rng
         #pstr s_keys
         jsr newline
+        lda #7                  ; the second line of keys under the first (print_char drops spaces at the start)
+        sta col
+        sta wstart
         #pstr s_keys2
         jsr newline
         lda mhz
@@ -2072,7 +2075,7 @@ st_awake .text "AWAKE   "
 st_think .text "THINKING"
 st_dream .text "DREAMING"
 st_waking .text "WAKING  "
-s_magic  .text "DRMST16M", VERSION
+s_magic  .text "DRMST16M", IMAGE      ; the image version (16mb/IMAGE), not the program version
 s_magic_end
 s_boot1  .null "DREAM STATE ", VERSION
 s_boot2  .null "neural resident for the c64 ultimate"
@@ -3635,7 +3638,7 @@ s_diary  .null "diary  "
 s_lines  .null " lines, "
 s_dreams .null " dreams "
 s_keys   .null "keys   f1 sleep   f3 breath"
-s_keys2  .null "       f5 names   f7 forget"
+s_keys2  .null "f5 names   f7 forget"
 s_nomodel .null "the reu does not hold the dream image of this version. load dream-state-16mb.reu into the reu (ultimate menu: load into reu) and start this again."
 s_forget .null "memory and diary cleared. who are you?"
 s_welcome .null "welcome back,"

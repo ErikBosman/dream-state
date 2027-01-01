@@ -1,6 +1,6 @@
 # DREAM STATE: manual
 
-Version **2027.2.0.1** (16 MB) and **2027.0.0.2** (1 MB). What changed: see [versions](#versions).
+Version **2027.2.0.2** (16 MB) and **2027.0.0.2** (1 MB). What changed: see [versions](#versions).
 
 DREAM STATE is a small language model that lives in your Commodore 64. You type, it answers. When you
 leave it alone it falls asleep, and then it talks in its sleep. Everything happens inside the C64: the
@@ -11,7 +11,7 @@ Code, models and words were created by AI.
 
 There are two versions:
 
-| | **DREAM STATE 16** (2027.2.0.1) | **DREAM STATE** (2027.0.0.2) |
+| | **DREAM STATE 16** (2027.2.0.2) | **DREAM STATE** (2027.0.0.2) |
 |---|---|---|
 | REU | **16 MB** | 1 MB or more |
 | Networks | 20: 17 for the day, each with its own subject, and 3 for the night | 1 |
@@ -211,7 +211,8 @@ The diary lives as long as the REU keeps its contents: a reset is fine, switchin
 **To keep the diary:** before you switch off, open the Ultimate menu and choose **C64 Machine > Save REU
 Memory**. This writes the whole REU, all 16 MB, to a file on your USB stick. Next time, choose **Load into
 REU** on that file instead of on `dream-state-16mb.reu`. To start afresh, load the original file again,
-or press **F7**.
+or press **F7**. A saved diary also works with a newer program, as long as that uses the same REU image: the
+[versions](#versions) say when the image changes.
 
 ## Let it sleep
 
@@ -246,7 +247,7 @@ Press a letter to wake it up, and then ask `what did you dream`.
 |---|---|
 | `no ram expansion` | Turn on the REU (see *Set up*). |
 | `reu 1 mb ... small` (16 MB version) | Set *REU Size* to **16 MB**, or use the 1 MB version. |
-| `the reu does not hold the dream image of this version` | Load `dream-state-16mb.reu` into the REU first (see *Start DREAM STATE 16*). A REU file of another version doesn't fit either. |
+| `the reu does not hold the dream image of this version` | Load `dream-state-16mb.reu` into the REU first (see *Start DREAM STATE 16*). A REU file that doesn't fit this version, such as one saved with 2027.2.0.0, gives the same message. |
 | `this disk needs a 1581 drive` | Set *Drive A Settings > Drive Type* to **1581** and mount the disk again. |
 | `read error` or `checksum error` | Load again. If it stays, load `dream-state.reu` from the Ultimate menu. |
 | `cpu 6510 @ 1 mhz ... slow` | Set *Turbo Control* to **U64 Turbo Registers** and *CPU Speed* to **48**. |
@@ -267,7 +268,7 @@ Press a letter to wake it up, and then ask `what did you dream`.
 
 ## Versions
 
-**2027.2.0.1** (16 MB)
+**2027.2.0.2** (16 MB)
 - **F5** hides or shows the name of the network on the dotted line.
 - Names stay as you type them: 765 first names in the dictionary, and the name in the diary wherever it
   stands. `my friend fred` no longer becomes `my friend red`.
@@ -277,7 +278,11 @@ Press a letter to wake it up, and then ask `what did you dream`.
 - A dream line starts with its first word: the small `z` in front of it is gone.
 - At night the dreaming network is drawn by lot for every dream, instead of a fixed order.
 - The brainwave has a shape of its own for each night network: slow waves, a stumbling square wave, a heartbeat.
-- It needs its own REU file: a diary saved with 2027.2.0.0 can't be loaded into it.
+- It uses the REU file of 2027.2.0.1, which didn't change: a diary saved with 2027.2.0.1 works with it. One
+  saved with 2027.2.0.0 doesn't: the REU image changed then (new dictionary).
+
+**2027.2.0.1** (16 MB): the same, except that the second line of keys on the start screen began at the left
+edge.
 
 **2027.0.0.2** (1 MB)
 - `what time is it` asks the Ultimate at that moment, not at the start.
