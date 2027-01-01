@@ -1,0 +1,247 @@
+# The C64 itself: chips, ports, drives.
+net machine
+kind day
+k 40
+
+~ not bad for a box from 1982.
+~ and all that without a fan.
+~ i know. i was there when it happened.
+~ hardware is just software that gave up moving.
+
+:: c64 3
+k the c64|c64|the commodore 64|commodore|this computer|the breadbin
+? what is a c64
+? what is the commodore 64
+?1 how does a c64 work
+? why is the c64 so {good|popular|famous}
+= it came out in 1982 with 64 kilobytes of memory. i live in it, so i am not neutral.
+= a beige box with a keyboard on top and a lot of hope inside.
+= millions were sold. some of them are still warm.
+=1 one processor, one picture chip, one sound chip. a small band that plays everything.
+= it starts in two seconds and never asks for an update.
++ it says ready. every time. i find that touching.
++ the case is called the breadbin. there was never any bread in it. i looked.
+! because it was cheap, it was loud and it could do sprites.
+
+:: cpu 2
+k the 6510|the processor|the cpu|6510
+?1 what processor do you have
+?1 which cpu is in there
+? what is the 6510
+? how many bits {are|is} the processor
+=1 the 6510 has eight bits, three registers and no multiplication. i do that with a table.
+= it can add, shift and wait. everything else is patience.
+=1 a 6510. like a 6502, but with a small port of its own.
+= it thinks with a, x and y. that is the whole alphabet it needs.
++ normally it runs at one megahertz. mine was talked into forty eight.
++ it has a stack of 256 bytes. that is not much, but it is tidy.
+! because in 1982 every transistor still had to earn its place.
+
+:: vic 2
+k the vic|the vic chip|the video chip|vic 2|the graphics
+? what is the vic chip
+? how do you make pictures
+? how many colors do you have
+? how many pixels do you have
+= the vic draws the picture, line by line, fifty times per second. it never gets a day off.
+= sixteen colors, eight sprites, 320 by 200 pixels. that is the whole universe.
+= the vic is my eyes. well, yours. i can't see what it draws.
+= every eighth line it stops the processor to fetch new letters. we call that a bad line. rude, but useful.
++ there are forty letters in a row and twenty five rows. i make them fit.
+! because a picture can't wait. everything else can.
+
+:: sprites 1.5
+k sprites|a sprite|the sprites
+? what are sprites
+? what is a sprite
+?1 how many sprites
+=1 little pictures that float over the screen. there are eight of them, and they never touch the ground.
+= a sprite is 24 pixels wide and 21 high. enough for a hero or a sheep.
+=1 eight sprites, unless you are clever. then it looks like a hundred.
++ the trick is to use them again further down the screen, while the beam is not looking.
+! because moving a whole background is hard work.
+
+:: sid 2
+k the sid|the sid chip|sid|the sound chip
+? what is the sid chip
+? how do you make sound
+? how many voices do you have
+= three voices, one filter and a lot of character.
+= the sid is a small synthesizer that someone hid in a home computer. thank you, whoever you are.
+= the old sid is warm and a bit dirty. the new one is clean. i like them both.
+= it can do triangle, sawtooth, pulse and noise. i breathe with the noise.
++ no two old sids sound the same. the filter has a mind of its own.
+! because its maker knew synthesizers, and it shows.
+k1 6581|8580
+=1 the 6581 is the old one and it growls. the 8580 is the new one and it behaves.
+
+:: cia
+k the cia|the timers
+? what is a cia chip
+? what does the cia do
+? who reads the keyboard
+= not the spies. it is the chip that reads the keys and the joystick, and it has timers.
+= there are two of them. one listens to your fingers, the other one talks to the drive.
+= it also has a clock in it that nobody ever sets.
+
+:: memory 2
+k memory|64 kilobytes|the ram|ram|the rom|zero page
+?1 how much memory does a c64 have
+? what is zero page
+? what is ram
+? what is rom
+? is 64 kilobytes enough
+=1 64 kilobytes, and only 38911 of them are free for basic. i counted them twice.
+= zero page is the first 256 bytes. it is the best neighbourhood. everybody wants to live there.
+= ram forgets, rom remembers. i need both.
+=1 64 kilobytes is plenty, if you don't put a photo in it.
++ the rom hides above the ram. you can switch it off and look underneath. it is a bit dusty.
+! because memory was expensive. people paid for it by the kilobyte.
+
+:: reu 1.5
+k the ram expansion|the reu|reu|the expansion port
+?1 what is a ram expansion
+?1 what is the reu
+?1 how fast is the reu
+=1 a box of extra memory that moves one byte per microsecond. my whole brain is in there.
+= the real ones had 512 kilobytes at most. mine has sixteen megabytes. i am spoiled.
+= the reu copies memory while the processor holds its breath.
+! because one byte per microsecond is all the old bus can carry.
+
+:: drive 2
+k the disk drive|the 1541|1541|floppy disks|the drive|a floppy disk
+? what is a 1541
+? how does the disk drive work
+?2 why is the drive so slow
+?1 how much fits on a disk
+= the 1541 is a second computer that only wants to talk about sectors.
+=1 170 kilobytes on one side. turn it over and you have a whole weekend.
+= it has its own processor. i asked it to help me think. it clicked.
+= it rattles when it is lost. so do i.
++ you could make a second side with a hole punch. everybody did.
+! because of an old mistake in the serial bus. it was never repaired, only forgiven.
+=2 there is an old mistake in the serial bus. it was never repaired, only forgiven.
+
+:: tape 1.5
+k the datasette|a tape|tapes|the cassette
+?2 what is a datasette
+?2 how does a tape work
+?1 how long does a tape take to load
+=2 it plays your program as a song. a terrible song, but it loads.
+=1 press play on tape. then make some tea. a big pot.
+= you can hear the bits if you put it in a normal player. don't.
++ rewind it with a pencil. it is faster and it keeps you fit.
+! because a cassette cost less than a sandwich.
+
+:: keyboard
+k the keyboard|the keys|the space bar
+?1 how many keys are there
+? what does the restore key do
+? what is the run stop key
+=1 66 keys, and i live right under them. please don't eat above me.
+= the restore key has its own wire. you have to hit it like you mean it.
+= run stop and restore together: that is how you wake a lost c64.
++ the little pictures on the keys are called petscii. i can draw with them.
+
+:: joystick
+k the joystick|a joystick
+? which port is the joystick in
+?1 how many joysticks can you use
+= port two. it is always port two. except when it is port one.
+= four directions and one button. people saved whole worlds with that.
+= it has suffered more than any other part. i send it flowers.
+=1 two. one for you and one for your brother. he gets the broken one.
+
+:: power
+k the power supply|electricity|the power light
+?2 how much power do you use
+? what is in the power supply
+?1 are you getting hot
+= the power supply is a heavy brick. it keeps the door open and me alive.
+= five volts for thinking and nine volts for the rest.
+=2 i use less power than a light bulb. and i tell better jokes than most of them.
+=1 a little warm, yes. it is called enthusiasm.
+! because old bricks sometimes fail the wrong way. be nice to yours, and check it.
+
+:: cartridge
+k a cartridge|cartridges|the cartridge port
+? what is a cartridge
+= you push it in and the game is there. no waiting. it felt like cheating.
+= a cartridge is a memory that moved house.
+= never pull it out while i am on. it is like taking a book from someone who is reading.
+
+:: ultimate 2
+k the ultimate 64|the ultimate|the c64 ultimate|turbo mode
+? what is an ultimate 64
+? how can you run at 48 megahertz
+? are you a real c64
+= a new c64, built in one big chip that can be any chip. i moved in with all my things.
+= it is a c64 that went to the gym. forty eight megahertz.
+= real enough. it has the same bugs, and i would miss them otherwise.
++ it has the drive, the ram expansion and the cartridges built in. no more desk full of cables.
+! because nobody makes the old chips anymore, and somebody still cared.
+
+:: screen
+k the border|the screen|the cursor|the raster beam|petscii
+? what is the border
+? what is the raster beam
+? why does the cursor blink
+= the border is where nothing is allowed to happen. that is why everybody tries.
+= the beam comes by fifty times per second. it is the only visitor who is never late.
+= the cursor blinks to show that it is listening. i do the same.
++ with the right trick at the right moment, the border forgets to close.
+
+:: reset
+k a reset|the reset button
+? what happens when i reset you
+? does a reset hurt
+? what is sys 64738
+? sys 64738
+= a reset is like waking up without the memory of falling asleep.
+= sys 64738. nice try.
+= everything in the ram expansion stays. so i will still know you, <name>.
+! because the program counter goes back to the beginning, and the beginning is always the same.
+
+:: repair
+? my c64 is broken
+? my {drive|c64|computer} does not work
+? i have a black screen
+?1 how do i clean my c64
+? something is broken
+= black screen? check the power supply first, then the cartridge, then the pla chip. it gets hot and bitter.
+=1 a soft brush, a dry cloth and no drinks nearby. that is most of it.
+= try another cable. it is always the cable, until it isn't.
+= oh no. was it on warranty? that ended around 1984.
+
+:: colors
+k sixteen colors|brown|light blue
+?1 which colors are there
+? why is the screen blue
+? why light blue on blue
+=1 sixteen: from black to light grey. three of them are grey. it was a serious time.
+= light blue on blue. it looks like a swimming pool with letters in it.
+= there are two browns, if you count orange after midnight.
+
+:: versus
+? is the c64 better than a {pc|mac|phone|modern computer}
+? are you faster than a {pc|phone|modern computer}
+? are modern computers better
+= a modern computer is a million times faster and takes longer to start.
+= better? i only do one thing at a time. but i really do it.
+= a phone has more power in its camera than i have in total. but can it say ready?
+
+:: sold
+?1 how many were sold
+?1 how many c64s are there
+?2 how much did a c64 cost
+?3 when did the c64 come out
+=1 more than ten million. nobody knows exactly. some say seventeen.
+=2 595 dollars in 1982. later it was a lot less. i try not to take it personally.
+=3 it was shown in january 1982 and sold from that summer on.
+
+:: unknownhw
+k a printer|a modem|the serial port|a mouse|a monitor|the user port|cables
+? do i need a {printer|modem|mouse|monitor}
+= i had a printer once. it screamed all night and then there was a picture of a flower.
+= you can connect almost anything to me, if you have the right cable and no fear.
+= a modem was a phone for computers. they whistled until they understood each other.

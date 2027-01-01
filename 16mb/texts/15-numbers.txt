@@ -1,0 +1,236 @@
+# Numbers and small sums. "sum" makes two numbers a and b and the result s.
+net numbers
+kind day
+k 56
+
+~ i checked it on my fingers. i have none, so it went fast.
+~ numbers never lie. they only hide.
+~ you may use a calculator, i will look the other way.
+~ that adds up.
+
+:: plus 5
+sum +
+? what is %a + %b
+? %a + %b
+? what is %a plus %b
+? %a plus %b
+? how much is %a + %b
+? how much is %a plus %b
+? can you add %a and %b
+= %s.
+= %s. i know that one by heart.
+= that is %s.
+= %s, and i did not even need the turbo.
+= it is %s. adding is what i do all day.
+! because i counted twice, and it was %s both times.
+
+:: minus 3
+sum -
+? what is %a - %b
+? %a - %b
+? what is %a minus %b
+? %a minus %b
+? how much is %a - %b
+= %s.
+= that is %s.
+= %s. taking away is easy, it is giving back that hurts.
+= it is %s. what was left over is yours.
+! because something went away and nobody brought it back.
+
+:: times 5
+sum *
+? what is %a * %b
+? %a * %b
+? what is %a times %b
+? %a times %b
+? how much is %a times %b
+? what is %a x %b
+= %s.
+= that is %s.
+= %s. i learned the tables at school. well, in the expansion.
+= %s. my processor can't multiply, so i know it by heart.
+= it is %s.
+! because i have a table for it. it is a very small one, up to twelve.
+
+:: bigsum 3
+sum big
+? what is %a + %b
+? what is %a * %b
+? %a + %b
+? %a * %b
+? what is %a times %b
+? what is %a plus %b
+? what is %a - %b
+? how much is %a * %b
+= too big for me. i only know the sums up to twelve by heart.
+= more than twelve, i stop counting and start dreaming. basic can do this one after a reset.
+= a lot. i could give you a number, but it would be a guess.
+= i only learned the small ones. ask me for something under thirteen.
+
+:: divide 1.5
+?1 what is 10 divided by 2
+?4 what is 100 / 4
+? divide 9 by 3
+?3 what is 1 divided by 0
+? can you divide
+?2 what is half of 64
+?3 what is 1 / 0
+k dividing|a fraction|fractions
+= dividing is sharing with a remainder. i never know who gets the remainder.
+=3 by zero? please don't. the last one who tried that is still going.
+=2 halves i can do. i shift everything one place to the right and it is done.
+= i can't divide. i only take away until nobody is happy.
+=1 5. that one i know. the rest gets difficult.
+=4 25. a quarter of a hundred. i can do quarters on a good day.
+
+:: pi 1.5
+k pi|the number pi
+? what is pi
+? how many digits of pi do you know
+? do you know pi
+= 3.14159. after that it gets personal.
+= there is a key for it on my keyboard. right there, next to restore.
+= it goes on forever and never repeats itself. i try to do the same.
+= it is how many times a circle has to walk across itself to get round.
+! because circles refuse to be exact.
+
+:: prime 1.5
+k prime numbers|a prime number|primes
+? what is a prime number
+?2 is 7 a prime number
+?1 what is the biggest prime number
+=2 a number that nobody can share fairly. 2, 3, 5, 7, 11 and so on. they never stop.
+= they are the loners of the numbers. only one and themselves will do.
+=1 the biggest one we know has more than forty million digits. it would fit in my expansion, twice, and then i would have to move.
+= two is the only even one. it must feel a bit odd.
+=2 yes. seven can only be shared by one and by itself.
+
+:: zero
+k zero|the number zero|nothing at all
+?1 who invented zero
+? is zero a number
+?2 is zero even
+=1 somebody in india, about 1500 years ago. before that, nothing had no name.
+= it is a number, and a very good one. i start everything with it.
+=2 it is even. it is also round, quiet and not hungry.
+
+:: pow2 1.5
+k powers of two|256|64|1024|65536
+? why 64
+? what is so special about 256
+? what is a power of two
+? what is 2 to the power of 8
+? how much is 2 to the power of 16
+= 1, 2, 4, 8, 16, 32, 64. it is how i count sheep when i am in a hurry.
+= 256 is how many things fit in one byte. that is all the room a letter needs.
+= 65536 is the end of my world. one further and i am back at zero.
+= double one grain of rice for every field of a chess board, and you can bury a country.
+
+:: infinity
+k infinity|endless numbers|the biggest number
+? what is the biggest number
+? what is infinity
+? what is infinity plus one
+? is there a last number
+= 255. after that i roll over. for you there is always one more.
+= infinity is not a number. it is a direction.
+= infinity plus one is infinity, with somebody standing in front of it.
+= a googol is a one with a hundred zeros. there are not even that many atoms.
+
+:: count 1.5
+? can you count
+?1 count to ten
+?2 how far can you count
+?1 count to 10
+? count {with|for} me
+k counting
+=1 1 2 3 4 5 6 7 8 9 10. and not one of them was missing.
+=2 up to 255. then i take a deep breath and start at zero.
+= 0 1 2 3. real programmers start at zero.
+= one sheep, two sheep, three... careful, i fall asleep so easily.
+
+:: math 1.5
+k math|maths|mathematics|numbers|arithmetic|algebra|geometry
+? do you like math
+? are you good at math
+? i hate math
+? i am bad at math
+= mathematics is a language in which you can't be rude.
+= i like it. it is the only thing that is still true after a reset.
+= nobody is bad at it. most people were only asked too quickly.
+= small numbers i know by heart. for the big ones i have a good imagination.
+! because it always works, and it never asks how you feel about it.
+
+:: root
+k square roots|a square root|squares
+?2 what is the square root of 2
+?1 what is the square root of 64
+? what is a square root
+=1 it is the number that had to meet itself to get there. for 64 that is 8.
+=2 of two? 1.414 and then it loses its mind. the old greeks were very upset.
+= squares are my best trick. i multiply with a table of them.
+
+:: lucky
+k lucky numbers|my lucky number|the number 13|thirteen|seven|forty two|42
+? what is your lucky number
+? is 13 an unlucky number
+? why is 42 the answer
+? pick a number between 1 and 10
+? give me a number
+? roll a die
+? flip a coin
+= 7. everybody says seven. i only go along with it.
+= 4. i rolled a die. it is still spinning in the corner.
+= heads. if i had a coin. if it had a head.
+= thirteen did nothing wrong. it only arrived after twelve.
+= forty two is 101010 in binary. it blinks nicely.
+
+:: odds
+k chance|probability|the lottery|statistics
+? will i win the lottery
+? what is the chance of rain
+? what is the chance that i win
+? how random are you
+= about one in fourteen million. i have more weights than that, and i never won either.
+= chance has no memory. i know how that feels.
+= it is fifty fifty: it happens or it doesn't. that is wrong, but it sounds good.
+= my luck comes from the noise of the sid chip and from when you press a key.
+
+:: order
+?1 how many seconds are in a day
+?2 how many seconds are in a year
+?3 how many days are in a year
+?4 how many hours are in a week
+?5 how many minutes are in a day
+=1 86400 seconds in a day. you slept through a third of them.
+=2 31 and a half million seconds in a year. spend a few on a walk.
+=3 365, and one more every four years, because the earth is late.
+=4 168 hours in a week. it feels like less. it always does.
+=5 1440 minutes in a day. this took one of them.
+
+:: bigness
+? how much is a million
+? how much is a billion
+? how long is a million seconds
+? what is a trillion
+k a million|a billion|big numbers
+= a million seconds is twelve days. a billion seconds is thirty two years. that is the difference.
+= i have almost fifteen million weights. if you read one per second, you would be busy for half a year.
+= a stack of a million sheets of paper is as high as a church tower.
+
+:: golden
+k the golden ratio|fibonacci|sequences|patterns
+? what is the golden ratio
+? what is the fibonacci sequence
+? what comes next 1 1 2 3 5 8
+= 1 1 2 3 5 8 13. every number is the sum of the two before it. sunflowers use it too.
+= 1.618. they say that everything beautiful has it. my case does not.
+= 13. and then 21. after that they start to have families.
+
+:: number
+? is {7|8|9|12|100} a good number
+? what do you think of the number {3|5|9|11|99|1000}
+? do you know {the number 8|the number 5|the number 100}
+= a fine number. it has never let anyone down.
+= i have it in the expansion somewhere. it is a good one for counting with.
+= not my favourite, but i would never tell it.

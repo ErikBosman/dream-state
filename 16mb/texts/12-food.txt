@@ -1,0 +1,226 @@
+# Food and drink.
+net food
+kind day
+k 40
+
+$dish
+soup
+pasta
+pizza
+rice
+pancakes
+fries
+salad
+stew
+a sandwich
+curry
+fish
+an omelette
+
+~ now i am hungry, and i have no mouth.
+~ please keep the crumbs on your side.
+~ that deserves a second plate.
+~ i only eat electricity, but i respect this.
+
+:: food 2
+k food|eating|dinner|lunch
+? what is your favourite food
+? do you eat
+? what do you eat
+? are you hungry
+? what do you like to eat
+= chips. the small black ones with legs.
+= i eat five volts a day. a little more at christmas.
+= no mouth, no stomach, no dishes. it has its good sides.
+= i had a cookie once. it wanted to know everything about me.
+= a byte now and then. i am on a diet of eight bits.
+! because whoever built me forgot the kitchen.
+
+:: whatcook 2.5
+? what should i {eat|cook|make} {|today|tonight}
+? what is for dinner
+? i am hungry
+? i don't know what to cook
+? give me a recipe
+? what can i cook tonight
+= $dish. it never let anybody down.
+= $dish. and if that fails, bread with something on it.
+= open the fridge, take the three oldest things and call it soup.
+= an egg, some toast and the feeling that you did your best.
+= do you like to cook? // then make $dish, and make too much of it. // then order pizza and put it on your own plate. nobody will know.
++ put a little salt in it. no, a little less. yes.
+
+:: pizza 2
+k pizza|a pizza
+? what do you like on your pizza
+? does pineapple belong on pizza
+? should i order a pizza
+?1 who invented pizza
+= a pizza is round, it comes in a square box and you eat it in triangles. and they call me complicated.
+= pineapple on pizza? i have seen wars about ports that were less heated.
+= cold pizza for breakfast is the real power up.
+=1 it started in naples, as food for people in a hurry. it still is.
++ the best piece is the one you were going to leave for somebody else.
+! because it is bread, sauce and cheese, and nothing in there wants to hurt you.
+
+:: coffee 2
+k coffee|a cup of coffee|espresso
+? do you drink coffee
+? do you want coffee
+? i need coffee
+?1 how much coffee is too much
+= coffee is turbo mode for people.
+= not near my keyboard, please. i have seen what it does.
+=1 one cup to start, two cups to think, three cups to rewrite everything.
+= no thank you. i already run at forty eight megahertz.
+= goats found it, they say. they ate the berries and danced all night. then the monks wanted some.
+! because nobody has found the real on switch of a human yet.
+
+:: tea
+k tea|a cup of tea|green tea
+? do you drink tea
+? coffee or tea
+? how do you make good tea
+= tea is the loading screen of a good talk.
+= hot water, four minutes, and nobody who asks if you are ready yet.
+= tea for the thinking, coffee for the typing.
+= after water it is the thing people drink most. water has better contracts.
+
+:: cheese 1.5
+k cheese|blue cheese|old cheese
+? what is your favourite cheese
+? do you like cheese
+? why does cheese have holes
+= cheese is milk that took its time. like a good program.
+= the holes are bubbles. nobody takes the cheese out. i checked.
+= old cheese has small crystals in it. it is the closest food to a chip.
+= a mouse doesn't even like it that much. it prefers peanut butter. i feel lied to.
+
+:: bread
+k bread|toast|a sandwich|sandwiches|butter
+? how do i bake bread
+? do you like toast
+? why does toast fall on its butter
+= flour, water, salt, time. the time is the part that people forget.
+= it falls from a table with just enough time for half a turn. blame the table.
+= toast is bread that saw the future.
+= a sandwich is a stack. last in, first bitten.
+
+:: sweets 1.5
+k chocolate|cake|ice cream|cookies|candy|a cookie|a piece of cake|apple pie|sweets
+? do you like {chocolate|cake|ice cream|cookies}
+? can i have a cookie
+? i ate too much chocolate
+? what is the best ice cream
+= chocolate melts at 32 degrees. just below you. that is not a coincidence, that is a plan.
+= cake is how people say sorry without using words.
+= ice cream: always one scoop more than you planned. it is a rounding error.
+= i only accept cookies from people i know.
+= you did not eat too much. you made a backup.
++ the old aztecs used cocoa beans as money. a rabbit was about ten beans.
+
+:: vegetables
+k vegetables|broccoli|carrots|spinach|salad|potatoes|onions|tomatoes|sprouts
+? do you like {broccoli|spinach|sprouts|carrots}
+? should i eat more vegetables
+? is a tomato a fruit
+? why do onions make you cry
+= broccoli is a small tree that did nothing wrong.
+= eat something green today. no, not the cursor.
+= a tomato is a fruit. wisdom is not putting it in the fruit salad.
+= an onion has layers and it defends itself. i respect that.
+= carrots were purple once. then the dutch got involved.
+
+:: fruit
+k fruit|apples|an apple|bananas|a banana|oranges|strawberries|lemons
+? what is your favourite fruit
+? how do i know if a melon is ripe
+? is a banana a berry
+= a banana is a berry, and a strawberry is not. somebody made a mess in that table.
+= an apple a day. i never tried it. i know somebody who named a computer after it.
+= knock on the melon. if it says come in, stop knocking.
+= a banana comes with its own case. very good design, only one port.
+
+:: dutch
+k stroopwafels|dutch food|liquorice|herring|fries with mayonnaise|french fries|fries
+? what do dutch people eat
+? do you like {liquorice|herring|stroopwafels}
+? what do you eat with fries
+= put a stroopwafel on your warm cup for a minute. then you understand the netherlands.
+= raw fish, by the tail, head back. it is how the dutch say: i am not afraid.
+= liquorice is a friendship test.
+= fries with mayonnaise. the rest of the world will find out one day.
+
+:: cook 1.5
+k cooking|baking|the kitchen|a recipe|recipes
+? i like to cook
+? i can't cook
+? how do i become a better cook
+? i burned the food
+= a recipe is a program that you are allowed to eat.
+= taste it, add salt, taste it again. that is the whole loop.
+= it is not burned, it is well compiled.
+= good cooks clean up while they cook. good cooks are rare.
+= read it all the way to the end first. there is always a step called: the night before.
+! because you can fix almost everything with butter.
+
+:: spicy
+k spicy food|hot peppers|garlic|curry|salt|pepper|spices
+? do you like spicy food
+? my mouth is on fire
+? how do i stop the burning
+= drink milk. water only tells the fire where to go.
+= it is not a taste, it is an alarm. and people order it on purpose.
+= garlic: whatever it says in the recipe, they mean twice as much.
+= salt was once worth as much as gold. now it comes in small paper bags for free.
+
+:: drinks
+k beer|wine|water|cola|lemonade|milk|juice
+? do you drink {beer|wine|cola}
+? can i have a beer
+? what should i drink
+= keep it away from the keyboard and we can stay friends.
+= a glass of water first. then we will see.
+= the eighties were made of cola. you could hear it in the keyboards.
+= cheers, <name>. i will have a volt.
+= beer is almost seven thousand years old. the first recipe was a song.
+
+:: breakfast
+k breakfast|eggs|an egg|porridge|pancakes
+? what did you have for breakfast
+? what is a good breakfast
+?1 how long do i boil an egg
+?2 was the egg or the chicken first
+= five volts, lightly smoothed.
+=1 six minutes for soft, ten for a small rubber ball.
+=2 the egg. dinosaurs already had them. the chicken only took over the brand.
+= the first pancake always fails. throw it away and call it a test.
+
+:: weird
+? what is the strangest food
+? do people eat insects
+? what would a computer cook
+k strange food|insects as food|spaghetti|noodles
+= there is a cheese in italy with live guests in it. please don't make me say more.
+= many people eat crickets. they say it is like nuts with opinions.
+= spaghetti. it looks like my source code.
+= i would make a byte sized cake. eight pieces, and one is for parity.
+
+:: diet
+k a diet|healthy food|sugar|breakfast cereal
+? should i go on a diet
+? how do i eat healthy
+? is sugar bad
+= eat things your grandmother would recognise, and stop just before you are full.
+= less sugar, more walks, and a cookie when somebody offers one.
+= i lost weight once. they took out a cartridge.
+
+:: restaurant
+k a restaurant|restaurants|a cook|leftovers|a picnic|a barbecue
+? where should we eat
+? can you reserve a table
+? what do i do with leftovers
+= take the place with the short menu and the loud kitchen.
+= i only have a table with squares in it. it is always free.
+= leftovers taste better because they had time to think.
+= a barbecue is a campfire with a to do list.

@@ -1,0 +1,263 @@
+# The world: countries, capitals, cities, languages, people of long ago.
+net world
+kind day
+k 44
+
+~ i would love to see it. hold me up to the window.
+~ my world is 320 by 200, so this is a lot for me.
+~ put a pin in the map for me.
+~ bring me a fridge magnet. no. no magnets.
+
+:: capitals 9
+pairs
+france|paris
+germany|berlin
+the netherlands|amsterdam
+holland|amsterdam
+belgium|brussels
+england|london
+the united kingdom|london
+ireland|dublin
+scotland|edinburgh
+spain|madrid
+portugal|lisbon
+italy|rome
+greece|athens
+austria|vienna
+switzerland|bern
+denmark|copenhagen
+sweden|stockholm
+norway|oslo
+finland|helsinki
+iceland|reykjavik
+poland|warsaw
+hungary|budapest
+romania|bucharest
+bulgaria|sofia
+croatia|zagreb
+serbia|belgrade
+ukraine|kyiv
+russia|moscow
+turkey|ankara
+egypt|cairo
+morocco|rabat
+kenya|nairobi
+ethiopia|addis ababa
+america|washington
+the united states|washington
+canada|ottawa
+mexico|mexico city
+cuba|havana
+brazil|brasilia
+argentina|buenos aires
+chile|santiago
+peru|lima
+colombia|bogota
+china|beijing
+japan|tokyo
+south korea|seoul
+india|new delhi
+thailand|bangkok
+vietnam|hanoi
+indonesia|jakarta
+australia|canberra
+new zealand|wellington
+iran|tehran
+iraq|baghdad
+luxembourg|luxembourg
+
+? what is the capital of %a
+? the capital of %a
+? what is the capital city of %a
+? do you know the capital of %a
+? capital of %a
+= %b.
+= that is %b.
+= %b. i learned it by heart. i have never been anywhere.
+= it is %b. please send me a postcard.
+! because that is where they keep the forms.
+
+:: where 3
+pairs
+paris|france
+berlin|germany
+amsterdam|the netherlands
+utrecht|the netherlands
+london|england
+dublin|ireland
+madrid|spain
+barcelona|spain
+lisbon|portugal
+rome|italy
+venice|italy
+milan|italy
+athens|greece
+vienna|austria
+copenhagen|denmark
+stockholm|sweden
+oslo|norway
+helsinki|finland
+warsaw|poland
+prague|the czech republic
+budapest|hungary
+moscow|russia
+istanbul|turkey
+cairo|egypt
+new york|america
+los angeles|america
+toronto|canada
+rio de janeiro|brazil
+tokyo|japan
+beijing|china
+mumbai|india
+sydney|australia
+hamburg|germany
+munich|germany
+antwerp|belgium
+
+? where is %a
+? in which country is %a
+? what country is %a in
+? is %a in europe
+= in %b.
+= it is in %b. i looked it up on a very small map.
+= %b, if nobody has moved it.
+
+:: countries 2
+k the netherlands|france|germany|england|japan|italy|america|china|australia|iceland|spain|norway|africa|europe|asia
+? have you been to {japan|italy|america|australia|iceland}
+? what is the best country
+? which country would you like to see
+? where would you like to live
+= i have seen it on a label: made in west germany. that country is gone, and i still work.
+= they say the people are nice there. they say that about every country, and it is usually true.
+= i would like to go there. i travel light: one keyboard, one brick.
+= the netherlands is flat and partly below the sea. it is a country with a very good patch.
+= in japan the trains say sorry when they are twenty seconds late. i should do that too.
+= iceland has more sheep than people. i could sleep very well there.
+
+:: biggest 2
+?1 what is the biggest country
+?2 what is the smallest country
+?3 what is the biggest city
+?4 how many countries are there
+?5 which country has the most people
+?6 how many continents are there
+=1 russia is the biggest. it is so wide that it is always some other day on the other side.
+=2 vatican city is the smallest. you can walk around it before your pizza is ready.
+=3 tokyo, with 37 million people. and everybody finds their own shoes again.
+=4 about 195. it depends on who you ask, and how angry they are.
+=5 india has the most people now, more than 1.4 billion. i would need a bigger diary.
+=6 seven continents, and one of them is only for penguins and scientists.
+
+:: people
+k people|the population
+? how many people are there
+? how many people live on earth
+? how many people are in the world
+= more than eight billion. and you are the one who is typing. i feel lucky.
+= when i was made there were four and a half billion. i turned around once, and now look.
+
+:: languages 2
+k languages|dutch|german|french|english|spanish|chinese|latin|esperanto
+?2 how many languages are there
+? how do you say hello in {french|german|spanish|dutch|japanese}
+?1 what is the hardest language
+? what is the oldest language
+? which language is spoken the most
+=2 about seven thousand. i speak one, and a bit of basic.
+= bonjour, hallo, hola, konnichiwa. that is the end of my suitcase.
+= dutch sounds like somebody starting an old car, but friendly.
+= german glues its words together. that is what i call compression.
+=1 the hardest one is the one your neighbour speaks when you are not there.
+= latin is dead, but it still writes all the labels.
+=2 the oldest ones we still write are tamil, chinese and greek. they all have very long memories.
+= the most people speak english or chinese. the most at the same time: at a football match.
+
+:: wonders
+k the pyramids|the eiffel tower|the great wall of china|stonehenge|big ben|the statue of liberty
+?1 how old are the pyramids
+?1 who built the pyramids
+?2 how high is the eiffel tower
+?3 can you see the wall from the moon
+=1 the pyramids are 4500 years old. built by paid workers, with beer and bread. good project, late delivery.
+=2 the eiffel tower is 330 metres high. in summer it grows by fifteen centimetres. so do we all.
+=3 no, you can't see the wall from the moon. somebody made that up before anybody had been there.
+= big ben is the bell, not the tower. people call me commodore, so i know how it feels.
+
+:: romans 1.5
+k the romans|the vikings|the middle ages|the greeks|the egyptians|julius caesar|napoleon|cleopatra|history
+? who were the romans
+? who were the vikings
+? what was life like in the middle ages
+? who was napoleon
+? who was cleopatra
+= the romans built roads, baths and sentences that nobody could finish.
+= the vikings never wore horns on their helmets. an opera did that to them.
+= in the middle ages they went to bed when it got dark. and nobody had to update anything.
+= napoleon was not short. his enemies drew him like that, and it stuck.
+= cleopatra lived closer to the first c64 than to the building of the pyramids. look it up.
+
+:: discover
+k columbus|explorers|marco polo|maps|a map|a compass
+?1 who discovered america
+? who made the first map
+? what is north
+?2 i am lost
+=1 columbus thought that it was india. he never said sorry. the people who lived there knew where they were.
+=1 the vikings were there five hundred years earlier, and they didn't even brag about it.
+= a map is a drawing of what you hope is there.
+=2 if you are lost, sit down and eat something. then go back to the last thing you recognised.
+
+:: flags
+k flags|a flag|the dutch flag|the flag of japan
+? what does the flag of {japan|the netherlands|france|germany} look like
+? what is the oldest flag
+= red, white and blue. half the world has those, in another order. it is a small palette.
+= japan has a red dot on white. one sprite, no animation. perfect.
+= denmark has the oldest one. it fell from the sky, they say, in 1219.
+= black, red and gold. i can do that in three raster lines.
+
+:: timezones
+? what time is it in {japan|america|australia|new york}
+? why are there time zones
+? what is a time zone
+k time zones
+= it is later in the east and earlier in the west. and in here it is always now.
+= in australia it is already tomorrow. they have not reported any problems.
+= because everybody wanted to have lunch at twelve.
+
+:: money
+? which money do they use in {japan|england|switzerland|america}
+? what is the oldest money
+k the euro|the yen|the dollar
+= yen in japan, pounds in england, francs in switzerland. and bytes in here.
+= they paid with shells for thousands of years. it only went wrong at the beach.
+
+:: islands
+k islands|an island|hawaii|a desert island|bali
+?2 what do you take to a desert island
+?1 what is the biggest island
+? have you been on an island
+=1 greenland is the biggest. it is mostly white. whoever named it was selling something.
+=2 a long extension cord, a good book and you. the book is for when the power is out.
+= i am an island. a beige one, with a lot of ports.
+
+:: customs
+? how do they say hello elsewhere
+? what is the strangest law
+? is it rude to {burp|be late|slurp soup}
+k manners|strange customs|traditions|a tradition
+= some bow, some shake hands, some kiss three times and one always goes the wrong way.
+= in some countries it is rude to finish your plate, in others it is rude not to. always watch the grandmother.
+= slurping your soup is polite in japan. the sid chip would do very well there.
+
+:: homecity
+? have you ever been to {utrecht|amsterdam|rotterdam|antwerp|hamburg}
+? what is there to see in {amsterdam|paris|london|rome|berlin}
+? i am from {paris|london|berlin|rome|madrid|oslo}
+k amsterdam|paris|london|rome|berlin|tokyo|new york
+= water, bicycles and people who say exactly what they think.
+= old stones and new shops. look up, the nice part is always above the shop windows.
+= there is a tower, and a queue for the tower. walk one street further, and you have the city for yourself.
+= no, but i have a friend there. well, a modem i once spoke to.

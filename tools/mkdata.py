@@ -39,9 +39,8 @@ def quarter_squares():
     sq2 = np.array([((i - 255) ** 2) // 4 for i in range(512)])
     return sq1 & 255, sq1 >> 8, sq2 & 255, sq2 >> 8
 
-def build(modeldir, outdir):
-    p = im.load(modeldir)
-    os.makedirs(outdir, exist_ok=True)
+def blob_list(p):
+    """the blobs of C64 RAM for model p: [(name, bytes)] at RAM[name]"""
     u8 = lambda a: np.asarray(a, dtype=np.int64).astype(np.uint8).tobytes()
     lo = lambda a: u8(np.asarray(a) & 255)
     hi = lambda a: u8((np.asarray(a) >> 8) & 255)
@@ -68,6 +67,13 @@ def build(modeldir, outdir):
         ('XTL', lo(xt + 2)), ('XTH', hi(xt + 2)), ('XNL', lo(xt + 1)), ('XNH', hi(xt + 1)),
         ('VOFL', lo(offs)), ('VOFH', hi(offs)), ('VLEN', u8(lens)), ('VSTR', strs),
     ]
+    return blobs
+
+def build(modeldir, outdir):
+    p = im.load(modeldir)
+    os.makedirs(outdir, exist_ok=True)
+    blobs = blob_list(p); vocab = p['vocab']
+    u8 = lambda a: np.asarray(a, dtype=np.int64).astype(np.uint8).tobytes()
     # check blobs do not overlap in RAM
     spans = sorted((RAM[n], RAM[n] + len(b), n) for n, b in blobs)
     for (a0, a1, n0), (b0, b1, n1) in zip(spans, spans[1:]):

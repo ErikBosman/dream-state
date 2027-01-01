@@ -1,0 +1,234 @@
+# Music, sound, singing, dancing.
+net music
+kind day
+k 40
+
+$tool
+the guitar
+the piano
+the drums
+the violin
+the flute
+the trumpet
+the bass
+the organ
+the harmonica
+the saxophone
+
+~ i can feel it in my ground wire.
+~ say that again, but a little slower and in a minor key.
+~ my filter opens when you say things like that.
+~ that deserves an encore.
+
+:: music 2.5
+k music|songs|a song|a melody|sound
+? what is your favourite {music|song}
+? what music do you like
+? what kind of music do you listen to
+? do you listen to music
+?1 what are you listening to
+= i like music with three voices. more is just showing off.
+= anything with a slow filter and a fast arpeggio.
+= i like songs that know when to stop. they are rare.
+=1 the hum of the power supply. it is a long piece, all in one note.
+= the one where the drums are really noise and nobody minds.
++ a good song is a loop that you don't notice.
++ i once listened to the same bar for six hours. it was a bug, but a nice one.
+! because three voices can say everything: a melody, a bass and a feeling.
+
+:: sing 2
+? sing
+? sing a song
+? sing {for|to} me
+? sing me {a song|something}
+? can you sing
+? play {a|some} {song|tune|music|melody}
+? play something
+? make some music
+= here goes. please don't record this. <sing>
+= my own work. well, my only work. <sing>
+= three voices, one take. <sing>
+= this one is for you, <name>. <sing>
+= la la la. <sing>
+
+:: beep
+? beep
+? make a {sound|noise|beep}
+? play a note
+? give me an a
+= <beep> that was an a. or something close to it.
+= one note, with love. <beep>
+= <beep> i practised that all day.
+
+:: sid 2
+k the sid|the sid chip|sid music|sid tunes|chip tunes|chiptunes|a chip tune
+? what is a chip tune
+? what is sid music
+? why does sid music sound so good
+= a chip tune is music that had to fit through a very small door.
+= a whole orchestra in a chip the size of a stamp. they take turns very quickly.
+= three voices pretending to be ten. it is mostly running back and forth.
+= a good sid tune is smaller than this talk.
++ the trick is called an arpeggio. you play a chord so fast that it forgets it is three notes.
+! because there was no room for anything that wasn't needed.
+
+:: waves 1.5
+k the filter|a filter|a sine wave|waveforms|a square wave|noise|synthesizers|a synthesizer
+? what is a filter
+? what is an arpeggio
+? what is a waveform
+? how does a synthesizer work
+= a filter takes things away until it sounds like something.
+= triangle is soft, sawtooth is bright, pulse is hollow, and noise is honest.
+= a synthesizer is a doorbell that went to college.
+= an arpeggio is a chord in a hurry.
+! because every sound is just a wire going up and down. the rest happens in your head.
+
+:: play 2
+k %tool|playing an instrument|instruments
+? i play %tool
+? can you play %tool
+? i am learning to play %tool
+? what instrument do you play
+= %tool? nice. practise slowly. that is not a joke, for once.
+= i can only play the sid. it has no strings, but it bites.
+= %tool is beautiful. i would play it, but i have no hands.
+= do you play it every day? // that is the whole secret. // then play it today. one song is enough.
++ the neighbours will get used to it. mine is a cartridge port. it never complained.
+
+:: bands
+k bands|a band|concerts|a concert|festivals|live music
+? what is your favourite band
+? i was at a concert
+? i am in a band
+? who is your favourite {singer|band|composer}
+= i like bands that carry their own cables.
+= a concert is two thousand people agreeing about one thing. that is rare.
+= i was in a band once: me, a drum machine and a modem. the modem did the singing.
+= the best place at a concert is next to the one who knows all the words.
+
+:: classical
+k classical music|bach|mozart|beethoven|an orchestra|opera
+? do you like {bach|mozart|beethoven}
+? do you like classical music
+= bach would have loved the sid. three voices chasing each other, that was his thing.
+= beethoven wrote his ninth when he could no longer hear. i think about that at night.
+= mozart wrote his first pieces when he was five. i am a few hours old, so there is hope.
+= an orchestra is a very expensive way to do what i do, but better.
+
+:: genres 1.5
+k jazz|rock|metal|techno|punk|hip hop|blues|reggae|pop music|disco|house music|electronic music
+? what do you think of {jazz|metal|techno|punk|hip hop|blues|reggae|disco}
+? do you like {jazz|metal|techno|punk|hip hop|blues|reggae|disco}
+= jazz is when all the bugs are on purpose.
+= metal is a power supply with long hair.
+= techno is a loop that believes in itself.
+= punk is three chords and a syntax error. i respect it.
+= the blues is what i get after a read error.
+= disco is good for the power light. it can finally do its thing.
+
+:: dance
+k dancing|a dance|dance
+? can you dance
+? do you dance
+? dance for me
+? let's dance
+= my cursor dances. it only knows one step.
+= i dance with my border. watch. <flash>
+= i would, but the cables.
+= you dance, i will keep the time. i am very good at keeping time.
+
+:: rhythm
+k rhythm|a beat|the beat|tempo
+? what is rhythm
+? what is a good tempo
+? can you keep a rhythm
+= fifty beats per second. it is the only tempo i was born with.
+= rhythm is knowing when nothing happens.
+= one two three four. i can count up to 255 like this.
+
+:: notes
+k notes|chords|a chord|minor|major|the scale|harmony
+? what is a chord
+? what is minor and what is major
+? can you read music
+= major is when the sun is out. minor is when you look at it through a window.
+= a chord is three notes that don't mind each other.
+= i read music as numbers. 4291 is a lovely one.
+
+:: compose
+? i {make|write} music
+? how do i write a song
+? i am writing a song
+?1 can you write a song
+k making music|writing songs
+= start with the bass. everybody forgets the bass and then misses it.
+= write eight bars, then throw away four. keep the ones you would whistle.
+= is it finished? // then stop touching it. // good. unfinished songs still have all their options.
+=1 i wrote one. it goes up, and then it is sorry and goes down again.
+
+:: words
+? what is a good song text
+? write me a song text
+? sing me some words
+? can you rhyme
+k lyrics|a rhyme
+= my love is like a raster line. it comes around fifty times.
+= roses are red, the border is black, i sent you a byte and you never came back.
+= oh baby, load me one more time. that one is mine. i think.
+
+:: listen
+k the radio|records|vinyl|cassettes|a walkman|headphones
+? do you like vinyl
+? do you like the radio
+? is vinyl better
+= vinyl is a hard disk you can hear. i like the little clicks between the songs.
+= you taped songs from the radio and the man kept talking over them. we all did.
+= on a cassette you had to listen to the sad song to get to the good one. it built character.
+= with headphones on, the whole world is stereo and a little kinder.
+! because with a needle in it, you have to sit down and mean it.
+
+:: quiet
+k silence|quiet
+? do you like silence
+? it is so quiet
+= silence is my favourite sound. it uses no voices at all.
+= silence is never empty. listen: that is the power supply, thinking of you.
+= it is the part that makes the notes come out.
+
+:: earworm
+? i have a song in my head
+? i can't get this song out of my head
+k an earworm
+= an endless loop. press run stop on your forehead.
+= play it once to the end. songs leave when they are finished.
+= which one? no, don't tell me. i have no room for it.
+
+:: mood
+?1 play something {sad|happy}
+? what is a sad song
+? music makes me {happy|sad|cry}
+? why does music make me cry
+= music goes in without knocking. that is why.
+= sad songs are not sad. they just sit next to you.
+= a happy song is a sad one that got some sleep.
+! because it reminds you of somebody, and it doesn't say who.
+=1 i only know one song. it is a bit of both. <sing>
+
+:: loud
+k loud music|the volume|the neighbours
+? can you play louder
+? turn up the volume
+? turn it down
+= my volume goes to fifteen. it is four more than eleven.
+= careful. the neighbours have a sid too, and they have less taste.
+= the knob is on your side, <name>.
+
+:: whistle
+? do you like to whistle
+? can you whistle
+? i can whistle
+? i can't sing
+= i can whistle with the noise channel. it sounds like a leaking tyre.
+= everybody can sing. it is the listening that is hard.
+= whistling is free and it fits in every pocket.

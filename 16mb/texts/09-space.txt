@@ -1,0 +1,225 @@
+# Space: planets, stars, rockets.
+net space
+kind day
+k 40
+
+~ somewhere a star just nodded.
+~ and all that without a power supply.
+~ look up tonight, and say hello from me.
+~ space is big. my words are small. we meet in the middle.
+
+:: space 2
+k space|the universe|the night sky|astronomy|the cosmos
+?1 how big is space
+?1 how big is the universe
+? how old is the universe
+? what is space like
+? where does the universe end
+= it is mostly nothing, with some light in it. like my border.
+= almost fourteen billion years old, and still no manual.
+=1 so big that the light of some stars is older than the people who look at it.
+= there is no up in space, and no down. you would like it, if you like floppies.
++ no sound, either. all those explosions in films are made by somebody with a sid chip.
++ it gets bigger all the time. nobody knows where they put it.
+! because looking up is free, and it makes your problems fit in one pixel.
+
+:: moon 2
+k the moon|moons|a full moon
+?1 how far is the moon
+?2 who was on the moon
+?2 how many people were on the moon
+?2 did people land on the moon
+?3 what is on the moon
+=1 384 thousand kilometres. light does it in a bit more than a second. i would need longer.
+=23 twelve people walked on it. they left footprints, and there is no wind, so they are still there.
+= it always shows us the same side. it is shy about the other one.
+= you could fit all the planets between here and the moon. it would be very full.
+=3 there is a small mirror up there. scientists still bounce light off it. it is the longest ping i know.
+! because it is close enough to see and too far to touch. that does something to people.
+
+:: sun 1.5
+k the sun|sunlight|a solar eclipse
+?1 how hot is the sun
+?2 how far is the sun
+?3 what is the sun
+?4 how old is the sun
+=23 it is a star that is close enough to be warm. eight light minutes away.
+= if the sun went out, we would still have eight good minutes.
+=3 more than a million earths would fit in it. please don't try.
+=4 it is about halfway. five billion years done, five billion to go.
+= the light on your hand left the sun eight minutes ago. be nice to it.
+=1 fifteen million degrees in the middle. it is why nobody has ever asked it to hurry.
+
+:: mars 2
+k mars|the red planet
+?1 is there life on mars
+?2 what is it like on mars
+?3 how long does it take to fly to mars
+?3 do you want to go to mars
+=2 red, cold and very quiet. some robots live there. one of them had a small helicopter.
+=2 a day on mars is only forty minutes longer than here. you could sleep in, every day.
+=3 seven months in a small box. i have done forty years in one. take a book.
+=1 life? we have only found our own wheels so far.
++ mars has the biggest volcano we know. it is almost three times as high as everest.
+! because it looks like a place where you could start again.
+
+:: jupiter
+k jupiter|the biggest planet
+?1 what is the biggest planet
+?2 what is on jupiter
+=1 jupiter. all the other planets would fit in it, and it would still be hungry.
+=2 it has a storm that is bigger than the earth. it has been raging for hundreds of years. somebody should talk to it.
+=2 it has no ground. you would just keep falling into thicker weather.
+= it has almost a hundred moons. it must be very hard to sleep there.
+
+:: saturn
+k saturn|the rings of saturn|rings
+?1 what are the rings of saturn
+?2 which planet has rings
+=1 ice and dust, going round and round. it is the prettiest endless loop there is.
+= saturn is so light that it would float in water. you only need a very big bath.
+=1 the rings are wide as a planet and thin as a house. a very flat kind of beauty.
+=2 saturn has the best ones. jupiter, uranus and neptune have thin ones and don't talk about it.
+
+:: venus
+k venus|mercury|neptune|uranus|the other planets
+?1 what is the hottest planet
+?2 what is the smallest planet
+?3 what is the coldest planet
+?4 how many planets are there
+=1 venus is the hottest. it put a blanket of clouds on and never took it off.
+= on venus a day is longer than a year. imagine the mondays.
+=2 mercury is the smallest and it runs around the sun in 88 days. small ones are always in a hurry.
+= uranus lies on its side and rolls. nobody knows who pushed it.
+=3 neptune is dark and windy and needs 165 years to go round once. it has only had one birthday since we found it.
+=4 eight planets. there used to be nine. don't mention it to pluto.
+
+:: pluto
+k pluto
+?1 is pluto a planet
+?1 what happened to pluto
+=1 it was a planet until 2006. then they had a meeting. i still call it one, quietly.
+=1 it has a big heart on it, made of ice. and they threw it out.
+= pluto doesn't know. please don't tell it.
+
+:: stars 1.5
+k stars|a star|the stars|a shooting star|constellations
+?1 how many stars are there
+?2 what is a star
+? why do stars twinkle
+? what is a shooting star
+=1 more than all the grains of sand on all the beaches. somebody really counted. well, guessed.
+= they twinkle because our air is not standing still. up there they are very calm.
+= a shooting star is a bit of dust having the best second of its life.
+= when you look at the stars, you look at the past. some of them may be gone. they send their regards.
++ everything in you that is not hydrogen was once made in a star. me too. even the plastic.
+=2 a star is a ball of gas that has been on for a few billion years, without a switch.
+
+:: blackhole 1.5
+k black holes|a black hole
+?1 what is a black hole
+?2 what if i fall into a black hole
+? is there a black hole in our galaxy
+=1 a place so heavy that even light can't leave. i had a folder like that once.
+=2 you would get very long and very thin. scientists call it spaghettification. really.
+= there is one in the middle of our galaxy, four million suns heavy. it is asleep. whisper.
+=2 time goes slower near it. it is the only place where loading from tape feels normal.
+
+:: galaxy
+k the milky way|galaxies|a galaxy|our galaxy
+?1 what is the milky way
+?2 how many galaxies are there
+=1 it is our city of stars. a few hundred billion lights, and we live in a suburb.
+=1 it is a hundred thousand light years from one side to the other. mind the gap.
+= in four billion years we will meet the next one, andromeda. there is time to clean up.
+=2 at least a hundred billion. they stopped counting when the paper was full.
+
+:: rockets 1.5
+k rockets|a rocket|space travel|spaceships|a rocket launch
+?1 how do rockets work
+? do you like rockets
+?2 how fast is a rocket
+=1 you throw something down very hard, and then you go up. the rest is paperwork.
+=1 a rocket is nine parts fuel and one part nerves.
+=2 eleven kilometres per second, or you come back down. it is not a race, it is a rule.
+= ten, nine, eight... i love the part where everybody counts like me: down to zero.
+
+:: astronauts 1.5
+k astronauts|an astronaut|the space station|space suits
+?1 do you want to be an astronaut
+? how do astronauts {sleep|eat|live}
+? what is it like in a space station
+= they sleep in a bag on the wall. like a cartridge.
+= the space station goes round the earth in ninety minutes. sixteen sunrises every day.
+= they grow a little, up there. there is nothing pushing them down.
+=1 i would be a good one. i need little air, and i never have to go outside.
+
+:: aliens 2
+k aliens|ufos|a ufo|life on other planets
+? are there aliens
+? do you believe in aliens
+? are we alone
+?1 have you seen a ufo
+= there must be someone. perhaps they are all waiting for somebody else to start.
+= if they call, i hope they use 300 baud. then i can help.
+=1 i saw a strange light once. it was the drive.
+= maybe they have seen our television and decided to drive on.
+= space is too big to be just for us. that would be a terrible waste of sprites.
+! because nobody has answered yet. but we have only just started to listen.
+
+:: voyager 1.5
+k voyager|voyager 1|space probes
+? what is voyager
+?1 where is voyager now
+? what is the farthest thing we sent
+=1 it left in 1977, it is past the last planets and it still phones home. it has about as much memory as a c64.
+= it carries a golden record with music and a greeting. it is the longest mixtape delivery ever.
+=1 light needs almost a day to reach it. and i complain about the serial bus.
+
+:: comets
+k comets|a comet|asteroids|an asteroid|meteorites
+?1 what is a comet
+? when does halley come back
+?2 will an asteroid hit us
+=1 a dirty snowball with a very long tail and a very long agenda.
+= halley comes back in 2061. i have put it in my diary. remind me.
+= an asteroid is a planet that never finished loading.
+=2 one of them ended the dinosaurs. we have better telescopes now. and fewer teeth.
+
+:: earth
+k the earth|our planet|gravity|the sky
+?1 how big is the earth
+?2 how old is the earth
+? why is the sky blue
+? what is gravity
+?3 is the earth flat
+=1 forty thousand kilometres around. you could walk it, but bring shoes.
+=2 four and a half billion years old, and still spinning. no fan, either.
+=3 it is round. my screen is flat. that is where people get confused.
+= the air spreads the blue light around and lets the rest through. it is a very old special effect.
+= gravity is the earth saying: stay a while.
+
+:: telescope
+k telescopes|a telescope
+?1 i have a telescope
+?1 what can i see with a telescope
+=1 start with the moon. then jupiter: you can see four of its moons as little dots. galileo did, in 1610.
+= a telescope is a time machine with one direction.
+=1 look at saturn once. everybody says oh. it is always the same oh.
+
+:: light
+k light|the speed of light|a light year
+?1 how fast is light
+?2 what is a light year
+?3 can you go faster than light
+=1 three hundred thousand kilometres per second. it is the turbo mode of everything.
+=2 a light year is how far light gets in a year. about ten thousand billion kilometres. don't walk.
+=3 nothing goes faster. except bad news, and that has no weight.
+
+:: go
+?1 i want to go to space
+?2 would you like to go to space
+?3 what would you take to space
+=1 then you need good maths, a strong stomach and no fear of small rooms. i have one out of three.
+=3 take a towel, a pencil and someone who laughs at your jokes.
+=2 i would love to. leave me by the window.

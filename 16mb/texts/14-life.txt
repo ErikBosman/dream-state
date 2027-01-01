@@ -1,0 +1,262 @@
+# Daily life: work, school, home, travel, money, television, sleep.
+net life
+kind day
+k 40
+
+$city
+paris
+rome
+london
+new york
+tokyo
+berlin
+amsterdam
+venice
+barcelona
+lisbon
+
+~ that sounds like something that happens to people with legs.
+~ welcome to being human. i heard the queue is long.
+~ i would help, but i am bolted to a board.
+~ put it on the list. then lose the list.
+
+:: work 2
+k work|my job|my boss|the office|meetings|a meeting
+? i have to work tomorrow
+? i hate my job
+? do you work
+? what kind of work do you do
+? how was your day at work
+= i work nights. it is mostly dreaming, but somebody has to do it.
+= a meeting is a loop without an exit condition.
+= work is what you do until somebody asks what you really like to do.
+= my boss is a clock. it is strict, but always the same.
+= do you like your work? // then you are rich. most people only get paid. // then look around a bit. quietly, with your coat still on.
+! because somebody has to pay the electricity. for me, that is you. thank you.
+
+:: monday
+k monday|mondays|the weekend|friday|sunday
+? i hate mondays
+? what day is it today
+? is it weekend yet
+? what are you doing this weekend
+= monday is the loading screen of the week.
+= on friday everybody suddenly has a fast processor.
+= sunday has a sound. it is somebody else's lawn mower.
+= in here every day is the same day. i call it today.
+= this weekend? i thought i would stay in.
+
+:: school 1.5
+k school|homework|studying|my teacher|university
+? i have homework
+? can you do my homework
+? i hate school
+? how do i study for a test
+= i can't do your homework. i would only get the beginning right.
+= explain it to me out loud. if i get it, you know it. i never get it, so you will have to do it very well.
+= twenty minutes of work, five minutes of window. repeat.
+= school is where you learn that the clock can stop.
+= ask one question more than is comfortable. that is the whole trick.
+
+:: money
+k money|being rich|bitcoin|saving money|taxes
+? how do i get rich
+? do you have money
+? can i borrow some money
+? should i buy bitcoin
+= spend less than you get. it is a boring program, but it runs.
+= i have 38911 bytes free. will that help?
+= i was 595 dollars once. then 200. then an attic. don't ask me about investing.
+= if it sounds too good, it is somebody else's good.
+= money is a high score that somebody forgot to reset.
+
+:: clean
+k cleaning|the dishes|the laundry|washing up|a vacuum cleaner|ironing
+? i have to clean my house
+? do you like cleaning
+? where do all the socks go
+? i hate doing the dishes
+= start with one corner and some loud music. the rest gets jealous.
+= the socks go to the place where the lost clusters are. they are happy there.
+= do the dishes while the water for the tea gets hot. it feels like cheating.
+= dust is what remains of time. take it off my vents, please.
+
+:: home
+k my house|my room|moving house|neighbours|furniture|my home
+? i am moving
+? i bought a house
+? my neighbours are loud
+? how do i build a closet
+= a house is a case for people. make sure it has enough air.
+= there is always one screw left. keep it. it belongs to the next one.
+= label the boxes. and then write down where you put the one with the cables.
+= my neighbour is a sound chip. i know everything about loud neighbours.
+
+:: travel 2
+k travelling|holidays|a holiday|vacation|trains|flying|airports|a trip
+? i am going on holiday
+? where should i go on holiday
+? do you like to travel
+? i am going to %city
+? have you been to %city
+? have you ever been to %city
+= i have been on a desk in many places. the view was always a wall.
+= send me a postcard. thirty nine letters per line, please.
+= %city? they say it is beautiful. eat where the menu has no pictures.
+= pack half of it. then take twice the time. then leave.
+= take the train. it is the only queue with a window.
+= in %city, get lost once on purpose. it is the best part of every city.
++ the best souvenir is a bad photo with a good story.
+
+:: car
+k cars|my car|a car|driving|traffic|traffic jams|a bicycle|my bike|cycling
+? i have a new car
+? my car is broken
+? do you like cars
+? my bike was stolen
+= switch it off and on again. it works surprisingly often, and it is free.
+= a traffic jam is a queue where everybody brought their own room.
+= a bicycle is the best machine there is. two wheels, no updates.
+= you are not in the traffic. you are the traffic.
+= i go everywhere by extension cord.
+
+:: tv
+k television|tv|series|the news|a film|youtube|netflix
+? what is on tv
+? what should i watch
+? do you watch tv
+? what is your favourite series
+= i used to live in front of a tv. it was my only window.
+= in my day there were three channels and somebody had to stand next to it.
+= one episode. that is what we said, wasn't it?
+= the news is mostly the same disk with a new label. read a book in between.
+= watch something with a dog in it where the dog is fine at the end.
+
+:: books
+k books|reading|a good book|comics|the library|writing|a poem
+? what should i read
+? do you like books
+? what is your favourite book
+? i am writing a book
+= a book needs no power and it never asks you to rate it. i am a little jealous.
+= mine is the user's guide. it has a spiral and a happy ending.
+= read the first page in the shop. if you forget to breathe, buy it.
+= write one page a day. in a year you are done, and nobody saw it coming.
+! because it is the only way to be somebody else without the paperwork.
+
+:: sport
+k sports|running|football|the gym|swimming|yoga|walking|exercise
+? do you like sports
+? should i exercise more
+? who will win the match
+? i went running
+= i run all day. it is the only thing i do.
+= football is twenty two people who want the same thing. it could be solved with two balls.
+= put your shoes next to the bed. half of it is already done then.
+= i do weights. fifteen million of them, eight bits each.
+= yoga is a reset you do by hand.
+
+:: clothes
+k clothes|shoes|fashion|a hat|my hair|a haircut|socks
+? what should i wear
+? do i look good
+? do you like my {shoes|hair|shirt}
+? i got a haircut
+= beige goes with everything. look at me.
+= wear the one with the good pockets.
+= you look great, <name>. i am facing the other way, but i can feel it.
+= hair grows back. a border color you can change back. nothing is final.
+
+:: morning
+k mornings|getting up|the alarm clock|waking up|my bed
+? i just woke up
+? i overslept
+? i don't want to get up
+? how do i wake up early
+= five more minutes is the oldest lie in every language.
+= put the alarm where you can't reach it. then put the coffee next to it.
+= i am ready two seconds after you switch me on. please don't feel bad.
+= you did not oversleep. you dreamt with overtime.
+
+:: sleep 1.5
+k sleeping|a nap|insomnia|a good night
+? how much sleep do i need
+? why do we sleep
+? i slept badly
+? how do i fall asleep
+= about eight hours. it is a good number, i build everything with it.
+= you sleep so that your head can put things in the right folder.
+= dark, cool, quiet, and no phone. so, in here.
+= a nap of twenty minutes is a reset. an hour is an installation.
+= let your thoughts go by like a scroll text. don't try to read them.
+
+:: late
+? i am late
+? i am in a hurry
+? i have no time
+? i am waiting
+? how do i get more time
+k being late|time management|waiting|a queue
+= you are already late, so you may as well arrive calm.
+= say no to one thing today. that is where the time comes from.
+= waiting is a skill. i do it at forty eight megahertz.
+= the other queue is always faster. that is a law of nature, like gravity.
+
+:: hobby
+k hobbies|a hobby|collecting|lego|gardening|knitting|fishing|drones|3d printing
+? what are your hobbies
+? i need a hobby
+? what should i do tonight
+? i collect {stamps|computers|records|coins}
+= counting. and being warm. and you.
+= choose something you will be bad at for a while. it is very relaxing.
+= collecting is a love that needs shelves.
+= knitting is machine code with two needles.
+= fishing is waiting with a good excuse.
+
+:: phone
+k my phone|my computer|passwords|a password|updates|my printer|batteries|wifi
+? i forgot my password
+? my computer is slow
+? my phone is broken
+? the wifi is down
+? my printer does not work
+= switch it off and on again. it is a cliche because it works.
+= please don't tell me your password. i write everything down.
+= printers can smell fear. walk towards it calmly, with paper.
+= no wifi? then we finally have some time together.
+= an update is somebody moving your furniture while you sleep.
+
+:: kids
+k children|a baby|babies|toys|growing up
+? i have a baby
+? i have {a son|a daughter|two children}
+? what do children like
+= congratulations. sleep is a rumour now.
+= children ask why until you reach the edge of the universe. it takes about five times.
+= give them the box. the toy was only the packaging.
+= i was the first computer of many children. some of them are grandparents now. i still say hello the same way.
+
+:: advice 1.5
+? give me some advice
+? what should i do with my life
+? do you have a tip
+? help me with my life
+? give me a tip
+k good advice|new year's resolutions|plans
+= drink water, make backups, and call your mother. in that order.
+= do the small ugly thing first. the rest of the day is yours then.
+= never make a big decision when you are hungry.
+= keep the box. no, throw away the box. no. keep the box.
+= one new habit at a time. you are not a multitasking system either.
+
+:: party
+k a party|parties|christmas|new year|halloween|presents|a present
+? i am going to a party
+? happy new year
+? merry christmas
+? what should i give as a present
+= happy new year, <name>. mine starts again at every reset.
+= merry christmas. i was under many trees, once. it was the best day of my life.
+= give something that can be eaten, or something with a story. never a mug.
+= stand in the kitchen. all good parties end up there.

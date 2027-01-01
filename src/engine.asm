@@ -47,6 +47,15 @@ dl      = $3f           ; 2  sample: max - logit
 u_a     = $41           ; 1  umul8
 u_b     = $42           ; 1
 sv      = $43           ; 1  temp
+        .weak
+BIG     = 0             ; 1 = the 16 MB version: the REU rows of the network in use start at pX, pU, pCW, pWW
+        .endweak
+        .if BIG
+pX      = $44           ; 2  REU page of the token rows
+pU      = $46           ; 2  REU page of the U rows
+pCW     = $48           ; 2  REU page of the class rows
+pWW     = $4a           ; 2  REU page of the word rows
+        .endif
 
 REU_STATUS = $df00
 REU_CMD    = $df01
@@ -266,10 +275,17 @@ step
         sta t32+1
         lda t32
         clc
+        .if BIG
+        adc pX
+        sta rg_reu+1
+        lda t32+1
+        adc pX+1
+        .else
         adc #<(REU_X >> 8)
         sta rg_reu+1
         lda t32+1
         adc #>(REU_X >> 8)
+        .endif
         sta rg_reu+2
         lda #0
         sta rg_reu
@@ -281,9 +297,15 @@ step
         lda #3
         sta rg_len+1
         jsr reu_get
+        .if BIG
+        lda pU
+        sta reum
+        lda pU+1
+        .else
         lda #<(REU_U >> 8)
         sta reum
         lda #>(REU_U >> 8)
+        .endif
         sta reum+1
         lda #<768
         sta rows
@@ -429,9 +451,15 @@ _oor    txa
 ; ---------------------------------------------------------------------------------------------
 ; next_token: sample the next token from the current h -> res
 next_token
+        .if BIG
+        lda pCW
+        sta reum
+        lda pCW+1
+        .else
         lda #<(REU_CW >> 8)
         sta reum
         lda #>(REU_CW >> 8)
+        .endif
         sta reum+1
         lda #NCLASS
         sta rows
@@ -466,10 +494,17 @@ next_token
         sta rows+1
         lda wa
         clc
+        .if BIG
+        adc pWW
+        sta reum
+        lda wa+1
+        adc pWW+1
+        .else
         adc #<(REU_WW >> 8)
         sta reum
         lda wa+1
         adc #>(REU_WW >> 8)
+        .endif
         sta reum+1
         lda wa
         clc

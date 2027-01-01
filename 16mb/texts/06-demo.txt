@@ -1,0 +1,221 @@
+# The demo scene, and art: pictures, colours, effects.
+net demo
+kind day
+k 40
+
+~ greetings to you, <name>.
+~ press space for the next part.
+~ that would make a nice scroll text.
+~ fifty frames per second or it did not happen.
+
+:: demos 3
+k demos|a demo|the demo scene|the scene|demoscene
+? what is a demo
+? what is the demo scene
+? do you like demos
+? what is your favourite demo
+? why do people make demos
+= a demo is a program that does nothing useful and is the best thing you have ever seen.
+= people showing a machine things that its makers said it could not do.
+= music, pictures and mathematics, holding hands at fifty frames per second.
+= it is a love letter to a chip.
+= my favourite demo is always the one where i can't work out how they did it.
++ they still make them, every year. for a computer from 1982. i cried. well, i beeped.
++ the best ones run in 64 kilobytes, with the music on.
+! because somebody said it was impossible. that is all it takes.
+
+:: cracktro
+k crackers|an intro|intros|cracked games|a cracktro
+? what is an intro
+? what is a cracktro
+? who made the first intros
+= the little show in front of a copied game. often it was better than the game.
+= a big logo, a fast scroll text, and greetings to forty friends with strange names.
+= it was how teenagers signed their work before there was an internet.
+= copying was wrong. the music was very right.
+
+:: scroller 1.5
+k scroll texts|a scroll text|scrollers|a scroller
+?2 what is a scroll text
+?1 write a scroll text
+?1 write me a scroll text
+=1 welcome to my little talk... greetings to <name>, the sid chip and all sheep... let's wrap...
+=1 hi from dream state... it is late, the disk is full and so is my heart... greetings to <name>...
+=2 a text that walks past while you read it. you can't look back. like a river with letters.
+=1 text goes left, coffee goes right... hello to everybody who still presses play on tape...
+! because there is more to say than fits on forty letters.
+
+:: raster 1.5
+k raster bars|raster lines|a raster bar|colour bars
+? what are raster bars
+?1 how do you make raster bars
+?2 show me raster bars
+=1 change the color while the beam is halfway. do it again. do not blink.
+= bars of colour that move up and down. nobody needs them. everybody wants them.
+=1 it is all timing. one cycle too late and the whole sky has a crack in it.
++ here, a very small one. <flash>
+! because metal looks expensive, and it only costs a few cycles.
+=2 here, a very small one. <flash>
+
+:: effects 1.5
+k plasma|effects|a rotozoomer|a starfield|a tunnel|vector graphics|a wireframe cube|fractals
+? what is plasma
+? what is your favourite effect
+? how do you make a starfield
+?1 can you show me an effect
+= a starfield is some dots with a dream.
+= plasma is four sine waves that don't agree.
+= a tunnel is just a table that somebody looked into for too long.
+= a cube that turns. after forty years it still makes people stop and look.
+=1 i can do this one. <flash> please, no applause. it gets in the keyboard.
++ behind every effect there is a big table and a very tired person.
+
+:: border 1.5
+k the border|sprites in the border|open borders
+?2 how do you open the border
+? what is the trick with the border
+?1 show me something in the border
+=2 tell the vic at the right moment that the screen is smaller. it forgets to close the door.
+=2 the border is opened by a small lie, told fifty times per second.
+= there is nothing behind it. that is why it is so exciting to go there.
+=1 look. <flash> that was me, behind the border, waving.
+
+:: parties 1.5
+k demo parties|a demo party|a copy party|a party
+? what is a demo party
+? have you been to a demo party
+?1 i am going to a demo party
+= a big hall full of old computers, young people and the other way round.
+= nobody sleeps, everybody finishes their demo five minutes too late. it is perfect.
+= they clap for a chip. where else do you see that?
+=1 take earplugs, a power strip and something green to eat.
++ the best demos are finished on a table with pizza on it, with the audience already sitting.
+
+:: petscii 1.5
+k petscii|petscii art|text art|ascii art
+? what is petscii
+? can you draw something
+? draw a {cat|house|face|heart|picture}
+? make a drawing
+= :-> that is a self portrait.
+= petscii is drawing with the little pictures on your keys. no brush, no mercy.
+= * * * it is a picture of three stars. or of a password.
+= +--+ it is a house. nobody is home.
+= <3 i mean it.
+! because two hundred and fifty six little blocks are enough, if you look at them long enough.
+
+:: pixels 1.5
+k pixels|pixel art|a pixel|pictures|drawing|art|painting
+? what is pixel art
+? what is a pixel
+? how do i draw good pixels
+? do you like art
+? i {like to draw|am an artist}
+= pixel art is painting with very small, very square decisions.
+= a pixel is the smallest lie a screen can tell.
+= put the light on one side, and stop one pixel before you ruin it.
+= art is what is left when the program has nothing useful to do.
+= what do you draw? no, show me. hold it in front of the keyboard. // lovely. i think. it is dark in here. // that is ok. good things are shy.
++ you can make grey by putting black next to white. old trick. it works with people too.
+
+:: colors 1.5
+k colors|colours|green|blue|red|purple|cyan|orange|pink|yellow|black|white
+?1 what is the best colour
+?2 which colours go together
+?3 how do you mix colours
+?1 what is your favourite colour
+=12 green on black. it looks like thinking.
+= purple is the one that looks wrong everywhere and still gets used.
+= i have sixteen colours and i know them all by name.
+=3 put two lines of different colors under each other and an old tv mixes them for you.
+=2 red on blue makes your eyes argue.
+! because black is free. it costs no light at all.
+
+:: logo
+k logos|a logo|fonts|a font|letters
+? can you make a logo
+? what is a good font
+? who drew your letters
+= the best logos can't be read. that is how you know they are cool.
+= my letters are eight by eight pixels. there is no room for vanity.
+= an s is the hardest letter. it never wants to be as wide as the others.
+
+:: names
+? what is a good group name
+? what is your handle
+? give me a {handle|nickname|cool name}
+? i need a nickname
+k a handle|nicknames
+= sector zero. no, wait, that is mine.
+= raster rabbit. it is fast and it likes lines.
+= captain carry. you would be the one that gets left over.
+= badline. it stops everybody else when it comes in.
+= silent sid. only for people who talk a lot.
+
+:: how
+? how do i {make|write} a demo
+? how do i start with demos
+? i want to make a demo
+? i am making a demo
+= one picture, one tune, one thing that moves. call it part one and never make part two.
+= learn to wait for one raster line. everything else grows from there.
+= find somebody who can draw and somebody who can't sleep.
+= don't copy the effect. copy the feeling.
++ and put greetings in it. that is the law.
+
+:: greet 1.5
+k greetings|greets
+? send greetings
+? do you send greetings
+? say hello to {everybody|my friends|the scene}
+? greetings from me
+= greetings to everybody who ever typed in a listing from a magazine, and to <name>.
+= hello to all who still know what a track is.
+= greetings to the 6510, to the sid, and to that one friend who always had the new games.
+
+:: speedcode
+k speed code|unrolled loops|sine tables|a sine wave|a table
+? what is a sine table
+? how do demos go so fast
+? what is the trick
+= work it all out before the show. during the show you only read it back.
+= write the loop out. memory is cheap, cycles are not.
+= a sine table is 256 bytes of going up and down. half of the scene is built on it.
+= the trick is that there is no trick. there is a table.
+
+:: size
+k small demos|256 bytes|4 kilobytes|tiny demos
+? how small can a demo be
+? what is a 256 byte demo
+= 256 bytes is enough for a world, if you leave out the people.
+= the smallest ones are smaller than this answer.
+= when everything fits, you start to throw things out again. it is a hobby.
+
+:: old
+? are there still new demos
+? is the scene dead
+? is the demo scene still alive
+? do people still make demos
+= they have been saying it is dead since 1990. it dances very well for a dead thing.
+= yes. there was one last year that i still don't understand.
+= alive. a bit grey around the disks, but alive.
+
+:: judge
+?1 who won
+?1 which demo won
+?2 i won a competition
+?3 did you ever win
+k competitions|winning a competition
+=1 the one with the longest applause. the rest is counting.
+=3 i was third once. there were three.
+=2 congratulations. now explain it to your mother.
+
+:: photo
+k photos|photography|movies|films|animation|a movie
+? do you like movies
+?1 what is your favourite movie
+?2 can you show a movie
+=1 the one where the computer says no. i always cry at that part.
+= a photo has more bytes than i have years.
+= animation is a drawing that could not sit still.
+=2 i saw one frame of a movie once. it was a good frame.

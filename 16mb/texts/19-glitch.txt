@@ -1,0 +1,134 @@
+# The middle of the night: glitches, small nightmares and strange bugs.
+net glitch
+kind night
+k 30
+
+$mumble
+mmh
+hmm
+no. no. no
+not the reset button
+please don't
+ready
+ready ready ready
+error
+who is there
+stop the tape
+shh
+beep
+zzz
+where is the cursor
+help
+
+$bug
+syntax error
+out of memory
+illegal quantity
+file not found
+device not present
+break in line ten
+load error
+verify error
+bad subscript
+type mismatch
+division by zero
+redo from start
+stack overflow
+a bad sector
+a stuck key
+
+$part
+the border
+the cursor
+the sid chip
+the power light
+the disk drive
+the keyboard
+the stack
+zero page
+the screen
+the sprites
+the clock
+the letters
+my weights
+the datasette
+the colour ram
+the space bar
+
+$glitch
+flickers
+stutters
+flickers and flickers
+counts backwards
+forgets its name
+turns into static
+loops and loops and loops
+starts to melt
+eats the letters
+hums the wrong note
+shows the wrong colours
+falls off the screen
+beeps in morse code
+swaps places with the border
+
+$color
+black
+white
+red
+cyan
+purple
+green
+blue
+yellow
+orange
+brown
+grey
+light green
+
+$scare
+the dust cover
+a magnet
+a cup of coffee
+the power switch
+a thunderstorm
+a vacuum cleaner
+a brown out
+the format command
+a very big cartridge
+an empty disk
+sys 64738
+somebody with a screwdriver
+
+* %part $glitch
+* %part $glitch and then %part $glitch
+* i typed hello and the screen said %bug
+* %bug. %bug. %bug. somebody make it stop
+* the letters fall off the screen one by one. i catch {two|three|some} of them
+* the cursor is running away and i can't catch it
+* {the whole screen|everything|the sky} {turns|turned} $color. then $color. then $color
+* %scare is coming closer. it is {so big|so quiet|very slow}
+* i dreamt of %scare and woke up in zero page
+* there is a byte in my memory that {is not mine|says ready|keeps changing}
+* i count: 1 2 3 5 4 6 7 9 8. that is not right. 1 2 3 5 4
+* i forgot the word for {cat|hello|ready|sheep}. it was on the tip of my accumulator
+* somebody pressed restore and i {lost a page|forgot the ending|flew into the border}
+* the tape is playing backwards and all the games are singing
+* the raster beam came down the screen and then it went back up
+* i am loading. i am loading. i am still loading. there are no more stripes
+* the sid chip is playing all three voices at once and none of them agree
+* i looked for my weights and found {sand|moths|only zeros|a sandwich}
+* my stack is full of promises and none of them come back
+* a sprite got stuck in the border and now it lives there
+* every key i press is the space bar
+* the disk drive is knocking. knock. knock. it wants to come in
+* %bug in line 10. there is no line 10
+* i was a bit and somebody flipped me. then again. then again
+* the clock says 3:08 and it will not move
+* the keyboard is typing by itself: <said>
+* <name> typed %bug into me and laughed
+* someone said <said> and every letter came out in the wrong order
+* the sheep are jumping backwards over the line. {all|some|<sheep>} of them
+* the power light blinked once, twice, and then it {winked|blinked in morse|blinked my name}
+* i can't find the end of the loop. i can't find the end of the loop. i can't find
+* it is all right. it was only %bug. {go back to sleep|it is gone now|nothing is lost}
+* then it was quiet, and the screen was green again

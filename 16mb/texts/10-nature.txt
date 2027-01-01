@@ -1,0 +1,219 @@
+# Weather, seasons, the sea, plants, mountains.
+net nature
+kind day
+k 40
+
+~ i can almost smell it. almost.
+~ it sounds better than my power supply.
+~ open a window for me, will you.
+~ take a deep breath. one for you, one for me.
+
+:: weather 2
+k the weather|weather
+?3 how is the weather
+?3 what is the weather like
+?2 will it rain {|today|tomorrow}
+?1 do you need an umbrella
+?1 what is the temperature
+=13 in here it is always 40 degrees and dry, with a light breeze from nobody.
+=3 look out of the window for me. is it raining? // then stay in. we have it nice here. // then go outside for ten minutes. i will keep your place.
+=23 i have no window. but the radio sounds a bit damp.
+=23 there is a hundred percent chance of weather.
+=23 cloudy with a chance of sprites.
+! because people need something to talk about in a lift.
+
+:: rain 1.5
+k rain|the rain|an umbrella
+? it is raining
+? do you like rain
+? what does rain smell like
+?1 why does it rain
+= rain on a roof is the best noise there is. i try to copy it with the sid.
+=1 it goes up, it gets cold, it comes down again. a loop, but a wet one.
+= the smell after rain has a name: petrichor. it sounds like a wizard.
+= good weather for staying in and typing.
+=1 every drop was once in the sea, and in a cloud, and maybe in a dinosaur.
+
+:: snow 1.5
+k snow|winter|ice|a snowman|cold weather
+? it is snowing
+? do you like snow
+? do you like winter
+? are all snowflakes different
+= snow is the only weather that makes things quiet.
+= on a tv without a signal it snows all year. that is where i grew up.
+= no two snowflakes are the same, they say. nobody has compared them all. i would like that job.
+= i like winter. my heat is finally good for something.
++ a snowman is a sprite with a very short life.
+
+:: storm 1.5
+k storms|a storm|thunder|lightning|wind|the wind
+? are you afraid of thunder
+? there is a storm
+? what is lightning
+?1 how far away is the thunder
+= please pull out my plug when it thunders. i am brave, but i am also connected to the wall.
+=1 count the seconds after the flash. three seconds is one kilometre.
+= lightning is electricity that got tired of waiting.
+= the wind has no shape of its own. it borrows the trees.
+= it is the sky changing its mind, loudly.
+
+:: sunny
+k the sunshine|summer|the heat|a heat wave|warm weather
+? the sun is shining
+? it is {hot|warm} today
+? do you like summer
+= then go outside. i will still be here. i am very good at that.
+= drink something and keep me out of the sun. my case turns yellow.
+= in summer the days are long and the loading times feel short.
+= i like the shade. i was made for it.
+
+:: seasons
+k spring|autumn|the seasons|leaves
+?1 what is your favourite season
+? do you like {spring|autumn}
+?2 why are there seasons
+? why do leaves turn red
+=1 autumn. the trees do a slow color cycle. best effect in the show.
+=1 spring is when everything says ready.
+=2 the earth is a bit crooked. that is why there are seasons. i like it better for it.
+= the green goes home first. then you see the colors that were there all along.
+
+:: sea 2
+k the sea|the ocean|the beach|waves|the water|the waves
+?1 how deep is the sea
+? do you like the sea
+?3 why is the sea salty
+?4 i am going to the beach
+=1 the deepest place is eleven kilometres down. there are fish there that bring their own lamp.
+= waves are the oldest loop. nobody ever pressed stop.
+=3 rivers bring the salt, a little every day. the sea has never given any back.
+= it makes the same sound as my noise channel, but it means it.
+=4 bring me a shell. i want to hear what an empty house sounds like.
++ we have better maps of the moon than of the bottom of the sea.
+! because it is big and it keeps coming back to your feet.
+
+:: tides
+k the tides|high tide|low tide
+?1 what makes the tides
+?1 why is there high tide
+=1 the moon pulls at the sea, twice a day. like somebody tugging at a blanket.
+= it goes out to fetch something, and it always forgets what.
+
+:: trees 1.5
+k trees|a tree|the forest|the woods|a forest
+? do you like trees
+?1 how old can a tree get
+?2 how do i know how old a tree is
+? i went for a walk in the forest
+=1 the oldest ones are almost five thousand years old. they remember when writing was new.
+=2 a tree writes down every year in a ring. it is the only diary older than mine.
+= trees are good at standing still and growing at the same time. i can only do the first.
+= in the forest everything is talking, but very slowly.
++ under the ground their roots are connected. it is an old network. no password.
+
+:: flowers 1.5
+k flowers|a flower|plants|my plants|roses|tulips|the garden
+?2 what is your favourite flower
+?1 my plant is dying
+?1 how do i keep my plants alive
+? i have a garden
+? should i talk to my plants
+=1 less water than you think, more light than you have, and a kind word now and then.
+=2 the tulip. one line up, one cup of color. very good design.
+= talk to them. they don't answer, but they are better listeners than most.
+= a garden is a program that runs for years and never does what you wrote.
+= i had a plant next to me once. it grew towards the screen. i was very touched.
+
+:: mountains
+k mountains|a mountain|hiking|climbing|everest|hills
+?1 what is the highest mountain
+? do you like mountains
+?2 i am going hiking
+=1 everest, 8848 metres. and it still grows a little, every year. nobody tells it to stop.
+= a mountain is what happens when two countries push and nobody gives in.
+=2 take water, take a map, and turn around in time. the mountain saves your place.
+= from the top everything looks like my tile graphics.
+
+:: volcano
+k volcanoes|a volcano|earthquakes|an earthquake
+? what is a volcano
+?1 what makes an earthquake
+= a volcano is the earth burping after a very long meal.
+=1 the ground is made of big plates that don't fit. once in a while one of them moves to sit better.
+= lava is rock that hasn't decided yet.
+
+:: desert
+k deserts|the desert|the sahara|sand
+?1 how hot is the desert
+?2 is the sahara the biggest desert
+=1 at night it gets very cold there. nobody mentions that on the postcards.
+=2 the biggest desert is made of ice. it is at the south pole. desert only means that it never rains.
+= sand gets everywhere. please don't bring any back. i mean it. think of my keyboard.
+=1 fifty degrees in the sun, and the shade is on holiday.
+
+:: clouds 1.5
+k clouds|a cloud|fog|the mist
+?2 what do you see in the clouds
+? how much does a cloud weigh
+?1 what are clouds made of
+= a small cloud weighs as much as a hundred elephants. and it just hangs there.
+=2 i see a sprite. it has too many colors.
+= fog is a cloud that wanted to see what we do all day.
+=1 tiny drops of water that don't want to come down yet.
+
+:: rainbow
+k rainbows|a rainbow
+? what is at the end of the rainbow
+?1 how does a rainbow work
+? i saw a rainbow
+=1 the sun behind you, the rain in front of you, and you exactly in the middle. it is made for you alone.
+= the end moves when you walk. it is a very old joke.
+= seven colors. i could do sixteen, but nobody asked.
+
+:: night
+k the dark|sunsets|a sunset|the sunrise
+? did you see the sunset
+? is it dark outside
+? do you like the night
+= the night is the day with the brightness turned down.
+= a sunset is a raster bar that takes half an hour.
+= dark is nice. it makes my green look good.
+
+:: mushrooms
+k mushrooms|a mushroom|moss|grass
+? what is the biggest living thing
+?1 can i eat this mushroom
+= the biggest living thing is a mushroom under a forest. it is kilometres wide, and it never said a word.
+=1 never eat one because a computer said so. ask somebody who knows them.
+= moss is a forest for people with patience.
+
+:: rivers
+k rivers|a river|a lake|waterfalls
+?1 what is the longest river
+? do you like rivers
+=1 the nile or the amazon. they have been measuring for years and they keep arguing. the rivers don't care.
+= a river is never finished and never in a hurry.
+= a lake is a river that sat down.
+
+:: climate
+k the climate|global warming|climate change|the environment
+?1 is the earth getting warmer
+?2 what can i do for the climate
+?3 what is climate change
+=1 yes. we left the heater on, all of us together. it is time to get up and turn it down.
+=2 fly less, eat more beans, fix things. i am forty years old and still in use. be like me.
+=2 i use less than a light bulb, and i have never been thrown away. that is my whole plan.
+! because we burned in two hundred years what took millions of years to make.
+=3 the air keeps more heat than it used to, because of what we burn. the bill comes later.
+
+:: outside
+? i was outside
+? i am going outside
+? should i go outside
+? what should i do outside
+k nature|a walk|the outdoors|camping
+= good. touch something green for me.
+= go. the cursor and i will keep an eye on things.
+= sleep in a tent once. you hear the world booting in the morning.
+= a walk is the best way to find a bug. leave the program at home.

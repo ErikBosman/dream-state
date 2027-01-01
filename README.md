@@ -2,11 +2,13 @@
 
 *C64 Ultimate AI Dreams*
 
-**A neural language model that runs on a Commodore 64, chats with you, and talks in its sleep.**
+**Neural language models that run on a Commodore 64, chat with you, and talk in their sleep.**
 
-![A conversation on the C64](docs/chat.png)
+![DREAM STATE 16 on the C64](docs/16mb-chat.png)
 
-**[Manual](MANUAL.md)** · **[How it works](HOW-IT-WORKS.md)** · **[FAQ](#faq)** · **[The disk](dist/dream-state.d81)**
+**[Manual](MANUAL.md)** · **[How it works](HOW-IT-WORKS.md)** · **[FAQ](#faq)** ·
+**Downloads:** [16 MB: REU file](dist/16mb/dream-state-16mb.reu) + [program](dist/16mb/dream-state-16mb.prg) ·
+[1 MB: the disk](dist/dream-state.d81)
 
 ## What is it?
 
@@ -15,27 +17,51 @@ alone for 45 seconds and it dozes off. The screen dims, it starts to breathe, an
 beams, floppy disks and doors in the bottom border. Wake it up and ask what it dreamt: it still knows.
 
 It is a real neural network, built on the same idea as the big chatbots, only very much smaller. Everything
-it has learned is stored in 729,088 numbers, the *weights*, of 8 bits each. They sit in the RAM expansion
-(REU), and the 6510 of a C64 Ultimate does all the thinking, at 48 MHz. There is no PC behind it and no
-internet connection.
+a network has learned is stored in 729,088 numbers, the *weights*, of 8 bits each. They sit in the RAM
+expansion (REU), and the 6510 of a C64 Ultimate does all the thinking, at 48 MHz. There is no PC behind it
+and no internet connection.
 
-It knows a bit about itself, old computers and dreams. About the rest of the world it knows nothing at all.
+Created by AI: code, models, training text and manual.
 
-Created by AI: code, model, training text and manual.
+There are two versions:
 
-![The C64 talks in its sleep](docs/dream.png)
+- **DREAM STATE 16** (2027.2.0.0) fills a 16 MB REU with **twenty** of those networks. Seventeen are awake
+  during the day, each with its own subject: the C64, code, games, music, the demo scene, old computers,
+  AI, space, nature, animals, food, feelings, daily life, sums, science, the world, and itself. A
+  *network picker* reads your line and chooses who answers. A *spelling help* fixes your typing mistakes
+  first. A *diary* in the REU keeps your name, what you like, your last 256 lines and its last 256 dreams.
+  At night three other networks take turns: calm dreams, small nightmares, and poems. And now and then a
+  sheep jumps over the dotted line.
+- **DREAM STATE** (2027.0.0.1) is the original: one network in 1 MB, on one disk that loads itself. It
+  knows a bit about itself, old computers and dreams.
 
-*It talks in its sleep. The door in the bottom border comes from its training text. "A sleeping weight sings
-in zero page" it made up itself.*
+Both think equally fast: about three word pieces per second.
+
+![Asleep, with a sheep in mid-jump](docs/16mb-dream.png)
+
+*DREAM STATE 16 asleep, in the emulator. The name at the left of the dotted line is the network that is
+talking: at night that is drift, glitch or verse. This is glitch, and the sheep it dreams about is jumping over
+the line right under its words. It is counted at the top of its jump.*
 
 ## Start
+
+**DREAM STATE 16:**
+
+1. In the Ultimate menu (F2), turn on the REU at **16 MB** and set *Turbo Control* to *U64 Turbo
+   Registers*.
+2. Select [`dream-state-16mb.reu`](dist/16mb/dream-state-16mb.reu) on your USB stick and choose
+   **Load into REU**.
+3. Select [`dream-state-16mb.prg`](dist/16mb/dream-state-16mb.prg) and choose **Run**.
+
+**The 1 MB version:**
 
 1. In the Ultimate menu (F2), turn on the REU with 1 MB or more and set *Turbo Control* to *U64 Turbo
    Registers*.
 2. Mount [`dist/dream-state.d81`](dist/dream-state.d81) in drive A (a 1581 drive).
 3. `LOAD"*",8,1`, then `RUN`.
 
-**The [manual](MANUAL.md) has the details:** keys, things to say, and what to do when something goes wrong.
+**The [manual](MANUAL.md) has the details:** keys, things to say, the twenty networks, keeping the diary,
+and what to do when something goes wrong.
 
 Keys: **F1** sleep, **F3** breathing sound off/on, **F7** forget everything. Leave it alone for 45 seconds
 and it starts to dream. Any letter wakes it up.
@@ -71,15 +97,45 @@ The hard part is the arithmetic: more than 200,000 multiplications for every wor
 can't multiply. **[How it works](HOW-IT-WORKS.md)** shows how that is done, with the code, the measured
 speeds and a map of the memory.
 
-| In numbers | |
-|---|---|
-| Network | one GRU layer with 256 cells |
-| Weights | 729,088 of 8 bits |
-| Vocabulary | 512 word pieces |
-| Read from the REU | 208 KB for every word piece |
-| Speed on an Ultimate 64 at 48 MHz | 0.32 seconds per word piece, about 3 per second |
-| Speed on a C64 at 1 MHz | about 4 seconds per word piece (measured in an emulator) |
-| Training | 12 minutes on four CPU cores |
+### DREAM STATE 16: twenty networks, one at a time
+
+One network as big as 16 MB would be far too slow: every word piece would mean reading all 16 MB, about seven
+seconds. So DREAM STATE 16 keeps twenty networks of the original size, and only one of them thinks at a time.
+Before a network reads your line, two quick helpers read it first:
+
+1. **The spelling help** looks up every word in a dictionary of 3551 words. A word that is one typing
+   mistake away from a known word becomes that word. `whats the capitl of frnace` becomes
+   `what's the capital of france`.
+2. **The network picker** scores the words and word pairs of the line for each of the seventeen day
+   networks, and picks the highest score. Here it picks **world**. For a line like `why` it picks nobody,
+   and the network that answered last goes on.
+3. **The chosen network** comes into the C64's memory (a few kilobytes of it: the weights stay in the REU)
+   and answers, piece by piece, exactly like the 1 MB version.
+4. **The diary** gets your line, and later the dream. Some networks can read from it.
+
+```mermaid
+flowchart LR
+    you([your line]) --> spell[spelling help:<br/>3551 words]
+    spell --> pick[network picker]
+    pick -- "world" --> net[one of 17<br/>day networks]
+    reu[(REU 16 MB:<br/>20 networks)] --> net
+    net --> screen([screen])
+    spell --> diary[(diary)]
+    diary -.-> net
+```
+
+| In numbers | DREAM STATE 16 | DREAM STATE (1 MB) |
+|---|---|---|
+| Networks | 20, one GRU layer with 256 cells each | 1, the same size |
+| Weights | 20 × 729,088 of 8 bits | 729,088 of 8 bits |
+| Vocabulary | 512 word pieces per network | 512 word pieces |
+| Read from the REU | 208 KB for every word piece | the same |
+| Speed on an Ultimate 64 at 48 MHz | 0.32 seconds per word piece, about 3 per second | the same |
+| Speed on a C64 at 1 MHz | about 4 seconds per word piece (measured in an emulator) | the same |
+| Spelling help | 3551 words, fixes one typing mistake per word | none |
+| Network picker | 8192 × 18 weights of 8 bits, right on 98% of unseen test lines | none |
+| Diary | name, likes, home, 256 lines, 256 dreams, the sheep | name and the last dream |
+| Training | about 24 minutes per network on one CPU core | 12 minutes on four CPU cores |
 
 ## FAQ
 
@@ -103,11 +159,17 @@ Yes. We compared it with the original, which has 32 bits for every weight. On ta
 get the same score.
 
 **Does it need a PC, a server or the internet?**
-No. Once it is loaded, everything happens in the C64. It sends nothing and saves nothing.
+No. Once it is loaded, everything happens in the C64. It sends nothing. The 1 MB version saves nothing; the
+16 MB version writes its diary into the REU, and nowhere else.
 
 **Who made this?**
-An AI wrote the code, the training text and the manual, trained the network and tested it on a real C64. A
-human had the idea, lent it the C64 and told it what to do better.
+An AI wrote the code, the training texts and the manual, trained the networks and tested them on a real C64.
+A human had the idea, lent it the C64 and told it what to do better.
+
+**Which version should I use?**
+DREAM STATE 16 if your REU can be set to 16 MB, as on an Ultimate 64: it knows far more subjects, reads past
+your typing mistakes and keeps a diary. The 1 MB version is simpler to start, because it loads itself from
+one disk, and it also runs on an original C64 with a 1 MB REU and a 1581 drive (slowly).
 
 ### Hardware
 
@@ -129,9 +191,16 @@ Only if it was expanded to 1 MB or more. The network is 750 KB, and the biggest 
 Two thirds of the time goes into waiting for the REU. It hands over 1 byte per microsecond, no matter how fast
 the CPU is, and every word piece needs 208 KB. At 1 MHz, the same word piece takes 4 seconds.
 
-**Why does it use only 1 MB of the 16 MB in the REU?**
-For the same reason. A network that fills all 16 MB would need 7 seconds or more for every word piece. The free
-memory would be useful for things it only has to look up, like more words, or a diary of old talks and dreams.
+**Why does the 1 MB version use only 1 MB of the 16 MB in the REU?**
+For the same reason. A network that fills all 16 MB would need 7 seconds or more for every word piece. That's
+why DREAM STATE 16 fills the 16 MB with twenty small networks instead of one big one, plus things it only has to
+look up: the dictionary, the network picker and the diary. Only one network thinks at a time, so it is just as
+fast as the 1 MB version.
+
+**Why twenty small networks, and not one that knows everything?**
+A network of this size can only learn so much. Give it seventeen subjects, and it learns each of them badly.
+Give every subject its own network, and each one has all 729,088 weights for its own subject. The network
+picker does the rest. It is the same trick the big chatbots call a *mixture of experts*, in a very simple form.
 
 **Why a 1581 disk? Does an SD2IEC work?**
 The network is 750 KB, and a 1541 disk holds 170 KB. An SD2IEC won't work, because the loader runs its own code
@@ -143,7 +212,10 @@ Nobody has tried it yet. It should, but the breathing and the song will be a bit
 counts screen frames.
 
 **Does it change my disks?**
-No, it only reads its own disk. It does overwrite the first 750 KB of the REU.
+No, it only reads its own disk. It does overwrite the REU: the first 750 KB (1 MB version), or all of it (16 MB).
+
+**Can I load the REU file of DREAM STATE 16 from a disk?**
+No, at 16 MB it would need more than twenty 1581 disks. Load it from a USB stick with the Ultimate menu.
 
 **How do I stop it?**
 Reset the C64. The network stays in the REU until you switch the machine off, so the next start takes only a
@@ -161,19 +233,38 @@ It doesn't know what words mean, only which pieces often follow each other in it
 something that isn't in there and it says what sounds likely.
 
 **Does it understand typing mistakes?**
-Hardly. It cuts a word it doesn't know into parts that it has never seen together. We tried `helo` five times:
-it gave five odd answers and never once said hello.
+DREAM STATE 16 does, most of the time: its spelling help changes a word it doesn't know into the most common
+known word that is one typing mistake away, and it shows you the line as it read it. The 1 MB version hardly
+understands them. It cuts a word it doesn't know into parts that it has never seen together. We tried `helo`
+five times: it gave five odd answers and never once said hello.
+
+**How does DREAM STATE 16 know which network should answer?**
+The network picker has learned, for 8192 groups of words and word pairs, how much each one points to each
+subject. It adds up the points of the words in your line and takes the highest. On 6000 test lines it had
+never seen, it chose right 98 times out of 100, and 94 times when one word of every line had a typing mistake. Lines like `why` or `tell me more`
+don't point anywhere, and then the network that answered last goes on.
 
 **Does it remember what I said before?**
-Your name and its last dream, until you press F7 or restart it, because the program writes those down. The
-network itself forgets quickly. In its training text every question stands on its own, so it starts afresh with
-every line. In a test, three word pieces into the next line only 1% was left of the talk before.
+The 1 MB version remembers your name and its last dream, until you press F7 or restart it, because the program
+writes those down. DREAM STATE 16 writes much more into its diary: your name, something you like, where you
+live, your last 256 lines and its last 256 dreams, and that survives a reset. Ask it `what do you know about
+me` or `what did we talk about`. The networks themselves forget quickly. In their training text every question
+stands on its own, so they start afresh with every line. In a test, three word pieces into the next line only
+1% was left of the talk before.
+
+**Can it keep the diary when I switch off?**
+Not by itself, because the REU forgets everything without power. But the Ultimate can save the whole REU to a
+file: *C64 Machine > Save REU Memory*. Load that file next time instead of the original. The
+[manual](MANUAL.md#the-diary-16-mb) shows how.
 
 **Does it learn from what I say?**
 No, the weights never change.
 
 **Can it do sums?**
-No. Ask it what 2+2 is, and it will send you to BASIC.
+DREAM STATE 16 has a network for numbers. With numbers up to 12 it gets plus, minus and times right 99 times
+out of 100. But it doesn't calculate: it learned the answers, the way you learned the tables at school, and
+for bigger sums it says they are too big for it. The 1 MB version can't do sums at all: ask it what 2+2 is,
+and it will send you to BASIC.
 
 **Can I hear it talk?**
 No, it talks on the screen. What you do hear is the SID: it breathes, beeps and sings. The hiss is its breath.
@@ -182,11 +273,18 @@ No, it talks on the screen. What you do hear is the SID: it breathes, beeps and 
 ### Dreaming
 
 **Are the dreams stored somewhere?**
-No. They are made up on the spot, word by word, by the same network that talks to you.
+They are made up on the spot, word by word. In the 1 MB version by the same network that talks to you; in
+DREAM STATE 16 by three networks that only dream: drift, glitch and verse, one dream each, in turns. DREAM
+STATE 16 writes every dream into its diary afterwards.
 
 **Does it really remember its dreams?**
-The beginning of the last one. The program writes down the first 60 characters, and the network decides when
-to talk about them.
+The 1 MB version remembers the beginning of the last one: the program writes down the first 60 characters, and
+the network decides when to talk about them. DREAM STATE 16 keeps its last 256 dreams, and can tell you an old
+one when you ask for it.
+
+**What is the sheep?**
+A joke. Sleepers count sheep, so while DREAM STATE 16 sleeps a small sheep trots along the dotted line now and
+then, and jumps. Every jump is counted in the diary. Ask `how many sheep did you count`.
 
 **Can I let it dream all night?**
 Yes. It goes on until someone presses a key, and it doesn't need more memory for the thousandth dream than for
@@ -195,21 +293,22 @@ the first. We left it alone for half an hour in the emulator, and it was still d
 ### Changing it
 
 **Can I teach it other things, or another language?**
-Yes, by training it again. Change the sentences in [`corpus/gen_corpus.py`](corpus/gen_corpus.py) and follow
-the steps below. Any language that can do with the letters a to z will work. You don't need a graphics card: it
-takes 12 minutes on four CPU cores.
+Yes, by training it again. For the 1 MB version, change the sentences in
+[`corpus/gen_corpus.py`](corpus/gen_corpus.py); for DREAM STATE 16, the texts in [`16mb/texts/`](16mb/texts),
+one for each network. Then follow the steps below. Any language that can do with the letters a to z will work.
+You don't need a graphics card: a network takes 12 to 25 minutes on an ordinary PC.
 
 **Can I make the network bigger?**
 Not without changing the program, because that is written for 256 cells. And it gets slower quickly: twice as
 many cells means four times as many weights to fetch, so more than a second for every word piece.
 
 **Can I change the green?**
-Yes: `C_BRIGHT` and `C_DIM` in [`src/main.asm`](src/main.asm) and [`src/boot.asm`](src/boot.asm) are the two
-colours. Then build it again.
+Yes: `C_BRIGHT` and `C_DIM` in [`src/main.asm`](src/main.asm), [`src/boot.asm`](src/boot.asm) and
+[`16mb/src/main16.asm`](16mb/src/main16.asm) are the two colours. Then build it again.
 
 ## Build it yourself
 
-You need Python 3 and [64tass](https://tass64.sourceforge.net). The trained network is included.
+You need Python 3 and [64tass](https://tass64.sourceforge.net). The trained networks are included.
 
 ```bash
 python3 build.py
@@ -237,15 +336,47 @@ python3 tools/mkdata.py model model                                 # the REU im
 python3 build.py
 ```
 
+### DREAM STATE 16
+
+The builder also needs numpy:
+
+```bash
+python3 16mb/build16.py
+```
+
+This writes `dist/16mb/dream-state-16mb.reu`, `.prg` and `.d81`. The tests replay a whole scripted talk,
+night included, in VICE and compare every word piece, every random number and the state of the network after
+every step with the Python version:
+
+```bash
+python3 16mb/test16.py
+```
+
+To train the networks again you need PyTorch. Each one takes about 25 minutes on one CPU core, so run a few at
+the same time if you have the cores:
+
+```bash
+16mb/tools/pipeline.sh 01-self work                 # text, word pieces, training, 8 bits: work/01-self/model
+python3 16mb/tools/lex.py build 16mb/lex            # the spelling help and the network picker
+```
+
+Copy each `work/NN-name/model` to `16mb/model/NN-name/model` and build again.
+
 ## What is where
 
 | | |
 |---|---|
-| `dist/` | the disk and the REU image, ready to use |
-| `src/main.asm` | screen, keyboard, sound, talk and sleep |
-| `src/engine.asm` | the network |
+| `dist/` | the disk and the REU image of the 1 MB version, ready to use |
+| `dist/16mb/` | the REU image, the program and its disk of DREAM STATE 16 |
+| `src/main.asm` | screen, keyboard, sound, talk and sleep (1 MB) |
+| `src/engine.asm` | the network, the same in both versions |
 | `src/boot.asm` | the disk loader, with its 1581 code |
-| `model/` | the trained network |
-| `corpus/` | the generator of the training text |
+| `16mb/src/main16.asm` | DREAM STATE 16: switching networks, spelling help, picker, diary, the sheep |
+| `model/` | the trained network of the 1 MB version |
+| `16mb/model/` | the twenty trained networks |
+| `16mb/lex/` | the dictionary, the spelling tables and the network picker |
+| `16mb/texts/` | what each of the twenty networks learned from, in a small template language |
+| `16mb/tools/` | text generator, training, picker and spelling help, REU image, test checker, pictures |
+| `corpus/` | the generator of the training text (1 MB) |
 | `tools/` | training, packing, disk image, tests, and `u64.py` to start programs over the network |
 | `tests/` | the programs that measured the turbo mode and the REU |

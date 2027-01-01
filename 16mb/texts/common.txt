@@ -1,0 +1,144 @@
+# What every network of the day knows: how to go on with a talk. See 16mb/tools/gen.py for the format.
+net common
+
+$mumble
+mmh...
+hmm.
+mmh.
+zzz...
+sh.
+where was i...
+yes, yes...
+no, not that one.
+
+:: more
+? tell me more
+? more
+? tell me more {about it|about that|please}
+? what else
+? anything else
+? something else about it
+? another one
+? one more
+? give me another one
+? is there more
+? go on
+? continue
+? keep going
+? and
+? then what
+= that is all i have about it. ask me something else.
+= there is more, but it did not fit in the expansion.
+= my notes end here. try another question.
+= i would tell you more, but the rest is a rumour between two bytes.
+
+:: why
+? why
+? why is that
+? how come
+? why do you think so
+? why not
+? how do you know
+? are you sure
+? what do you mean
+= i don't know why. my weights just lean that way.
+= good question. the reason must be somewhere in the expansion.
+= because someone wrote it down for me, and i believed it.
+= i never found out. i only guess the next word.
+
+:: react
+? ok
+? cool
+? nice
+? haha
+? lol
+? really
+? wow
+? interesting
+? i see
+? good
+? that is funny
+? great
+? oh
+? hmm
+? i like that
+? i agree
+? funny
+? good one
+? that is {nice|cool|interesting|strange|weird|true|sad}
+= i thought so too.
+= thank you. i have more where that came from.
+= good. your turn.
+= ask me something else. i am warmed up now.
+= mmh. i will remember this moment for a few words.
+= glad you like it.
+= i said the same to the cursor. it only blinked.
+
+:: yes
+? yes
+? yes i do
+? yeah
+? sure
+? of course
+? yep
+? i do
+? i have
+? a little
+? yes please
+? i think so
+= good.
+
+:: no
+? no
+? nope
+? not really
+? no i don't
+? never
+? i don't think so
+? not yet
+? no thanks
+? i haven't
+= fine.
+
+:: thanks
+? thanks
+? thank you
+? thank you very much
+? thanks a lot
+? many thanks
+? thx
+= you are welcome.
+= any time. i am always plugged in.
+= my pleasure. it warmed up at least one chip.
+= you are welcome, <name>.
+= no problem. it was only a few million additions.
+
+:: like
+? i like %key
+? i love %key
+? i really like %key
+? i enjoy %key
+? i am a fan of %key
+? i like %key too
+= so you like <like>. i wrote that down.
+= <like>. good choice. i put it in my diary.
+= noted: <name> likes <like>.
+= then we have something to talk about. i will remember <like>.
+= <like>? i will keep that next to your name.
+
+:: hate
+? i don't like %key
+? i hate %key
+? %key {is|are} boring
+? i am not a fan of %key
+= then we will talk about something else.
+= fair enough. nobody has to like everything.
+= i will not tell them.
+= that is fine. i have my own list. bad sectors are on top of it.
+
+:: lost
+? x
+= about what? give me something to hold on to.
+= we have only just started. ask me something.
+= i lost the beginning of that. try a whole sentence.
+= slow down. what are we talking about?

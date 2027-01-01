@@ -24,6 +24,17 @@ of the network in this repository, and the code is the code that runs.
 16. [How we know it calculates correctly](#16-how-we-know-it-calculates-correctly)
 17. [Try it on your PC](#17-try-it-on-your-pc)
 
+**Part two: DREAM STATE 16**
+
+18. [Twenty networks in 16 MB](#18-twenty-networks-in-16-mb)
+19. [Changing networks](#19-changing-networks)
+20. [The network picker](#20-the-network-picker)
+21. [The spelling help](#21-the-spelling-help)
+22. [The diary](#22-the-diary)
+23. [The night, and the sheep](#23-the-night-and-the-sheep)
+24. [Training twenty networks](#24-training-twenty-networks)
+25. [Testing DREAM STATE 16](#25-testing-dream-state-16)
+
 ## 1. From letters to word pieces
 
 The network doesn't see letters. It sees numbers from 0 to 511, and each number stands for a *word piece*.
@@ -523,3 +534,291 @@ python3 tools/intmodel.py sample model 120 1.07 3
 ```
 
 Try another temperature. At 0.3 it says the same things again and again. At 2 it talks like someone with a fever.
+
+---
+
+# Part two: DREAM STATE 16
+
+Everything above holds for every network of DREAM STATE 16 too: the engine is the same code, and it reads and
+calculates exactly the same way. What is new is around it: twenty networks instead of one, a picker that
+chooses between them, a spelling help, a diary, and a sheep.
+
+## 18. Twenty networks in 16 MB
+
+A bigger network would be smarter, but it would also be slower, because the REU hands over one byte per
+microsecond and every word piece needs every weight once (section 9). A network that fills 16 MB would need
+about seven seconds per word piece. Twenty networks of 729,088 weights each fill the same 16 MB, but only one
+of them thinks at a time, so each word piece still needs 208 KB and 0.32 seconds.
+
+Each network learned its own subject, with its own 512 word pieces: `machine` has pieces like `_joystick`,
+`_cartridge` and `_megahertz`, `food` has `_breakfast`, `_pineapple` and `_chocolate`. A network that only has
+to know about food uses all of its weights for food.
+
+| REU | |
+|---|---|
+| `$000000` | header: `DRMST16M`, the version, the number of networks |
+| `$000100` | the tables all networks share, 19.5 KB (C64 `$4000`-`$8DFF`) |
+| `$008000` | the diary: facts, 256 bytes |
+| `$010000` | the diary: your last 256 lines, 64 bytes each |
+| `$014000` | the diary: the last 256 dreams, 128 bytes each |
+| `$020000` | the dictionary: 8192 words of 16 bytes (3551 used) |
+| `$040000` | the network picker: 8192 rows of 32 bytes (18 used) |
+| `$080000` | the spelling help: 16384 buckets of 32 bytes |
+| `$100000` | network 1, **self**: 768 KB |
+| `$1C0000` | network 2, **machine** |
+| ... | one every 768 KB |
+| `$F40000` | network 20, **verse**, up to `$FFFFFF` |
+
+Every network has the same 768 KB layout:
+
+| | |
+|---|---|
+| `+$000000` | its part of the C64 memory, 8.5 KB (C64 `$8E00`-`$AFFF`): scales, biases, group sizes, word pieces, and where its special words are |
+| `+$002200` | its 256 cells, saved while another network talks, 512 bytes |
+| `+$004000` | `U`: 768 rows of 256 |
+| `+$034000` | the groups: 32 rows |
+| `+$036000` | the word pieces: 512 rows |
+| `+$056000` | `X`: 512 rows of 768 |
+| `+$0B6000` | free, 40 KB (the tests write their log into the last one) |
+
+The twenty networks start at 1 MB, one after the other, and the last one ends exactly at the last byte of the
+16 MB. Every network starts at a multiple of 64 KB, so only the top byte of the address changes from one
+network to the next.
+
+**No row crosses a 512 KB line.** Real REUs had trouble with transfers that cross a 512 KB boundary (section 13).
+The Ultimate doesn't, but the builder checks it anyway: every 512 KB line inside a network falls exactly between
+two rows, at row 224 of `X` or at row 160 of the word pieces.
+
+## 19. Changing networks
+
+In the 1 MB version the REU addresses of `U`, `X` and the rest are numbers in the code. In DREAM STATE 16 they
+are four pointers in the zero page, which the engine adds to the row number. That is the only change in the
+engine. With `BIG = 0` it assembles to exactly the same bytes as before, so the 1 MB version didn't change.
+
+To let another network talk, the program:
+
+1. saves the 256 cells of the network that was talking, 512 bytes, into its slot
+2. fetches the new network's 8.5 KB into C64 memory at `$8E00`, and its saved cells into `$B900`
+3. sets the four pointers to its slot
+4. writes its cell levels into the inner loop (`patch_all`, the same as after every word piece)
+5. prints its name at the left of the dotted line
+
+That is 9.7 KB through the REU, about 10 milliseconds. You don't notice it: the first word piece of the answer
+takes 32 times as long.
+
+Because every network keeps its own cells, a network that is asked again continues where it was. It makes little
+difference, because the training texts treat every question on its own (section 11), but it means that no
+network ever sees the end of another network's sentence.
+
+The tables for sigmoid, tanh, the powers of *e* and the squares (section 3) are the same for every network. The
+product tables too: they depend only on the level, not on the weights. So the builder checks that they are
+identical in all twenty networks, and the program loads them once, at the start.
+
+## 20. The network picker
+
+Before any network reads your line, the picker decides which one should. It doesn't understand anything. It
+counts.
+
+It takes every word of the line, and every pair of words next to each other, and turns each into a number from
+0 to 8191 with a *hash*: start at 5381, and for every letter multiply by 33 and add the letter. Each of those
+numbers points to a row of 18 bytes in the REU: how much this word, or this pair, says for each of the 17 day
+networks, and for the 18th choice, "stay". The picker adds up the rows of all words and pairs, adds a starting
+value for each choice, and takes the highest sum.
+
+These are the real numbers for five of the 18 choices:
+
+| `what's the capital of france` | self | machine | space | world | stay |
+|---|---:|---:|---:|---:|---:|
+| starting values | -6 | -32 | -29 | -17 | 19 |
+| `what's` | -5 | 13 | 15 | 2 | -48 |
+| `the` | -5 | 38 | 17 | 17 | -61 |
+| `capital` | -1 | -3 | -3 | **58** | -5 |
+| `of` | -41 | -13 | 4 | 27 | -8 |
+| `france` | -1 | 0 | 0 | **53** | -5 |
+| `what's the` | 3 | 18 | 7 | 12 | -2 |
+| `the capital` | 0 | -2 | -2 | 23 | 0 |
+| `capital of` | -1 | -2 | -2 | **55** | -5 |
+| `of france` | -1 | -1 | 0 | 10 | 0 |
+| **sum** | -58 | 16 | 7 | **240** | -115 |
+
+`what's` and `the` say little, except that this is a real question and not a `why`: "stay" loses a lot. `capital`,
+`capital of` and `france` decide it.
+
+Different words can land on the same row. With 8192 rows that happens, but rarely for two words that both
+matter, and the training takes it into account.
+
+**Stay.** Some lines point nowhere: `why`, `tell me more`, `really?`, `thank you`. Every day network learned
+what to do with them (they come from a shared part of the training texts), so the picker learned to say
+"stay", and then the network that answered last goes on. That is how `tell me about the moon` followed by
+`why` stays with **space**.
+
+**How it learned.** From the training texts of the seventeen day networks came 96,536 lines, each marked with
+the network it belongs to, or with "stay". A small program learned the 8192 × 18 numbers from them, the way
+the big networks learn, in 60 rounds. Then the numbers were rounded to 8 bits. On 6000 lines it had never seen,
+passed through the spelling help first, it chose right 98.3 times out of 100. With one typing mistake in one of
+the longer words of each line, it was still right 93.6 times out of 100; the spelling help had repaired the line
+completely in 86.5 of them.
+
+On the C64 the picker costs one REU transfer of 18 bytes per word and per pair, and 18 additions each. For a
+line of six words that is 11 rows, less than a millisecond.
+
+## 21. The spelling help
+
+Before the picker, the spelling help reads every word. If a word isn't in the dictionary of 3551 words, but one
+typing mistake away from a word that is, it is replaced. One typing mistake means: a letter missing (`helo`), a
+letter too many (`helllo`), a wrong letter (`hallo`), or two letters swapped (`hlelo`).
+
+Trying every possible mistake would be slow: for a word of five letters, there are more than 300. The trick,
+called *symmetric delete*, needs only deletions. Take the dictionary word `hello` and write down every version
+with one letter left out: `ello`, `hllo`, `helo`, `helo`, `hell`. Do the same with what you typed. If the two
+lists share a word, the two words are one mistake apart, and *where* the letter was left out on each side says
+which mistake it was:
+
+| You typed | Left out | Dictionary word | Left out | The mistake |
+|---|---|---|---|---|
+| `helo` | nothing | `hello` | letter 3 | a letter missing |
+| `helllo` | letter 3 | `hello` | nothing | a letter too many |
+| `hallo` | letter 2 | `hello` | letter 2 | a wrong letter |
+| `hlelo` | letter 2 (`l`) | `hello` | letter 3 (`l`) | two letters swapped |
+
+The builder did the dictionary side in advance: all 3551 words and their deletions, 21,038 of them, in a table
+of 16,384 buckets in the REU (409 didn't fit in their full bucket and were left out). A bucket is chosen with the same kind of hash as in the picker, and holds up to five
+entries of six bytes:
+
+| Bytes | |
+|---|---|
+| 2 | a second hash of the text, to tell entries in the same bucket apart |
+| 1 | which letter was left out, or 255: this is the word itself, or 254: a short form |
+| 1 | the letter that was left out |
+| 2 | the number of the word in the dictionary |
+
+The words are numbered by how often they occur in the training texts. When more than one word fits, the lowest
+number wins: `teh` could be `the` or `ten`, and `the` is more common. Short forms like `u` and `pls` are in the
+table as words of their own, with a pointer to their meaning.
+
+Some words are never changed: numbers, words of 16 letters or more, the word after `my name is`, `call me`,
+`i'm` or `i am`, and everything after `i live in`, `i am from`, `i'm from` or `i come from`. Names and places
+are rarely in the dictionary, and `sven` shouldn't become `seven`.
+
+For a word of five letters the C64 looks in six buckets: one for the word, one for each deletion. Each look is an
+REU transfer of 30 bytes and two hashes.
+
+## 22. The diary
+
+The diary takes up 48 KB of the REU, and the program writes to it after every line and every dream:
+
+| | |
+|---|---|
+| facts, 256 bytes | a signature, the number of lines, dreams and sheep, the last four subjects, your name, something you like, where you live |
+| lines | your last 256 lines, as the networks read them |
+| dreams | the last 256 dreams, up to 120 characters each |
+
+The facts are copied into C64 memory at the start and written back after every change. Lines and dreams go
+straight into the REU, in a circle: line 257 overwrites line 1.
+
+**Who reads it?** The networks, in a way. Their training texts contain special words that stand for things
+from the diary, just like `<name>` (section 10):
+
+| The network says | The program prints |
+|---|---|
+| `<like>` | something you like, or *a mystery* |
+| `<home>` | where you live |
+| `<said>` | one of your last 16 lines, chosen at random |
+| `<olddream>` | one of the last 32 dreams |
+| `<topics>` | the last three subjects, such as *space, food and music* |
+| `<lines>` `<dreams>` `<sheep>` | the numbers |
+
+The network never sees what the program prints. It says `<said>` and goes on with its sentence, and the program
+fills in the words. That is why a network with 512 word pieces can repeat any line you typed, letter for letter.
+
+**Names.** `my name is alex` and `call me alex` write `alex` into the diary at once. `i am alex` is less certain:
+it might be `i am hungry`. So that name is only kept if the dictionary doesn't know the word and the answer then
+really says `<name>`.
+
+## 23. The night, and the sheep
+
+The three night networks never talk to you. They take turns, one dream each:
+
+| Dream | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Network | drift | drift | glitch | drift | verse | drift | drift | verse |
+
+and then the circle starts again. The count goes on when it wakes up and falls asleep again, so a night that
+starts in the middle of the circle gets a glitch early.
+
+- **drift** learned from the dreams of the 1 MB version, with things that come back during one night, and pieces
+  of daytime talk.
+- **glitch** learned small nightmares: the reset button, a tape that won't stop, `ready ready ready`.
+- **verse** learned short poems. Its special word `<br>` starts a new line.
+
+When a key wakes it up, **self** gets `<u>` and then *wake up* or *what did you dream*, chosen at random, and
+`<c>`. It answers like any other line, often with the last dream.
+
+**The sheep** is a sprite of 24 × 21 pixels, of which it uses 8 rows, in the same green as the text. The
+interrupt that runs fifty times per second (section 12) moves it. Eight seconds after it falls asleep, the
+first sheep enters at the left and walks one pixel per frame, with two frames of legs and small hops. In the
+middle it makes a big jump of 12 pixels, and at the top of the jump it is counted in the diary. After it leaves
+on the right, the next one comes 15 to 20 seconds later. When it wakes up, the sheep disappears.
+
+## 24. Training twenty networks
+
+The training texts in [`16mb/texts/`](16mb/texts) are written in a small template language. A file has
+*intents*: questions with several wordings, answers with several wordings, and what may follow, like `why` or
+`tell me more`. Lists like `$pet` (cat, dog, rabbit, ...) and parts like `%a` and `%b` fill in the blanks.
+[`16mb/tools/gen.py`](16mb/tools/gen.py) turns a file into 8 million characters of talk: questions in all
+their wordings, follow-ups, and the shared part
+[`common.txt`](16mb/texts/common.txt) that every day network gets. For the numbers network, `sum +` makes
+real sums: *what is 7 plus 5*, *12*.
+
+Each network then gets its own 512 word pieces, and 40 million word pieces of training, about 25 minutes on one
+CPU core. The builder runs four at a time. After training, every network is rounded to 8 bits exactly as in
+section 15.
+
+One thing had to be added. The engine keeps the size of each of the 32 groups (section 7) in one byte, so a group
+can have at most 255 word pieces. With 512 pieces that is rarely a problem, but the verse network had a group of
+324. The training now moves the most common pieces of an overfull group to the group before it.
+
+Each network also has its own `K` (section 7), written at the top of its text: 40 for most, 30 to 34 for the
+night, where unlikely pieces should get a chance, 44 for the world with its facts, and 56 for numbers, where only
+the best piece is any good. With 30 the numbers network got 389 of all 429 sums up to 12 right, with 56 it gets
+425.
+
+How well each network learned its text, measured on 400,000 characters of talk it had never seen: the average
+surprise per word piece, in nats as in section 3, lower is better. The 1 MB network scores 0.648 on its own text,
+but the numbers can't be compared across texts: a text that says things in fewer ways is easier to guess.
+
+| Network | Surprise | `K` | | Network | Surprise | `K` |
+|---|---:|---:|---|---|---:|---:|
+| self | 0.333 | 40 | | animals | 0.285 | 40 |
+| machine | 0.246 | 40 | | food | 0.279 | 40 |
+| code | 0.284 | 40 | | heart | 0.310 | 38 |
+| games | 0.272 | 40 | | life | 0.280 | 40 |
+| music | 0.333 | 40 | | numbers | 0.412 | 56 |
+| demo | 0.296 | 40 | | science | 0.252 | 40 |
+| history | 0.233 | 40 | | world | 0.290 | 44 |
+| mind | 0.273 | 40 | | drift | 0.602 | 30 |
+| space | 0.231 | 40 | | glitch | 0.493 | 30 |
+| nature | 0.270 | 40 | | verse | 0.390 | 34 |
+
+The night networks are meant to be surprising: a dream should not be predictable. Among the day networks, numbers
+is the hardest, because every sum has exactly one right answer and it is never the same one.
+
+## 25. Testing DREAM STATE 16
+
+The test build of DREAM STATE 16 types a script by itself: a dozen lines with typing mistakes, questions for
+different networks, questions about the diary, and then a night of five dreams. While it runs in the emulator
+VICE, it writes a log into the free end of the last network's slot:
+
+- every word piece fed to a network, and after each one a checksum over its 256 cells
+- every word piece chosen, with its temperature and the state of the random number generator
+- every change of network, and what the picker chose for every line
+
+Afterwards [`16mb/tools/check16.py`](16mb/tools/check16.py) replays the whole session with the Python networks,
+one random number generator for all of them, just like the C64. It also passes every line of the script through
+the Python version of the spelling help and the picker, and checks that the C64 fed exactly the same word pieces
+to exactly the same network. Then it reads the diary from the REU: the name, what you like, the number of lines
+and dreams.
+
+In the last run, all 372 chosen word pieces, all 372 random numbers, all 459 checksums and all 11 lines were
+right, and the diary held everything it should. Other tests check the messages without a REU, with a REU of 1 MB,
+and with a REU that holds no image, and that a second start finds the diary of the first and says *welcome back*.

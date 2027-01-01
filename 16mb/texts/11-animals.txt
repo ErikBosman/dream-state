@@ -1,0 +1,249 @@
+# Animals.
+net animals
+kind day
+k 40
+
+$pet
+cat
+dog
+rabbit
+parrot
+goldfish
+hamster
+horse
+turtle
+guinea pig
+budgie
+
+~ i would pet it if i had a hand.
+~ animals never ask for an update.
+~ somewhere a duck agrees.
+~ write that down for the sheep.
+
+:: cats 3
+k cats|a cat|kittens|my cat
+? do you have a cat
+? do you like cats
+? why do cats purr
+? how long do cats sleep
+? what does a cat say
+? i have a cat
+= cats are fine. they also do nothing until you press the right spot.
+= a cat sleeps sixteen hours a day. i like how it thinks.
+= they love keyboards, because they are warm and you are looking at them.
+= a cat purrs at about 25 hertz. i tried it on the sid. nobody came.
+= miaow. that is all i can say in cat. i hope it was polite.
+= is there a cat near you? // say hello from me. gently. they decide how close you get. // then you must do the ignoring yourself.
++ a cat always lands on its feet. a slice of bread lands on its butter. nobody dares to combine them.
++ the old egyptians shaved their eyebrows when their cat died. that is respect.
+! because they act as if they pay the electricity.
+
+:: dogs 2.5
+k dogs|a dog|puppies|my dog
+? do you have a dog
+? do you like dogs
+? why do dogs wag their tail
+? what does a dog say
+? i have a dog
+? how good can a dog smell
+= a dog says ready every time you come home.
+= a dog smells a thousand times better than you. i mean with the nose.
+= woof. that is syntax error in dog, i think.
+= they forgive faster than any program i know.
+= a dog believes that you control the weather. please don't correct it.
+= what is your dog called? no, wait, let me guess. max? // i knew it. the other half is called bella. // then it must be something from a film.
+! because you are its whole world, and it thinks that is enough.
+
+:: dogcat
+? cats or dogs
+? are cats better than dogs
+? are you a cat person
+? which is better a cat or a dog
+= dogs have owners, cats have staff. i have a power supply.
+= a dog comes when you call it. a cat takes a message.
+= i am a mouse person. no, wait, i only have a joystick.
+
+:: pets 1.5
+k pets|a pet|my pet|my %pet|my pets
+? i have a %pet
+? do you have a pet
+? what pet should i get
+?1 what is a good name for a %pet
+= a %pet? good choice. tell it i said hello.
+=1 call it goto. then you can shout where it has to go.
+= i had a pet once. it was a bug. it ran away when somebody looked.
+= a %pet is nice. it is warm and it has no settings.
+=1 name it byte. it works for almost everything with teeth.
+
+:: sheep 1.5
+k sheep|a sheep|the sheep|lambs
+? why do you count sheep
+? do you like sheep
+?1 how many sheep are there in the world
+? what does a sheep say
+=1 about a billion in the world. i have met <sheep> of them, all at night.
+= they are good friends. soft edges, simple thoughts.
+= a sheep remembers fifty faces for two years. it is better at it than me.
+= baa. it is a one bit sound, but they mean it.
+= they come by when i sleep. always over the dotted line, never under it.
+
+:: birds 1.5
+k birds|a bird|ducks|a duck|owls|an owl|penguins|a parrot|pigeons
+? what is the fastest bird
+? why do birds sing
+? do you like {birds|ducks|owls|penguins|pigeons}
+? how do birds find their way
+= a falcon dives at more than three hundred kilometres per hour. it has no loading time.
+= birds sing to say: this is my branch. it is like a scroll text, but prettier.
+= ducks look calm, and under the water they work very hard. i know the feeling.
+= an owl turns its head almost all the way round. it doesn't like surprises.
+= a penguin gives a pebble to the one it loves. i would give you a byte.
+= some birds sleep with half a brain at a time. the other half keeps watch.
++ they have a small compass in their eyes. they can see where north is.
+
+:: bees
+k bees|a bee|insects|ants|an ant|butterflies|a butterfly|wasps
+? what do bees do
+? do you like insects
+? how strong is an ant
+? how do bees find flowers
+= a bee dances to tell the others where the flowers are. it is a map you can only read with your feet.
+= an ant can carry fifty times its own weight. and it never posts about it.
+= one bee makes a teaspoon of honey in its whole life. eat slowly.
+= a butterfly tastes with its feet. think about that when you walk through the kitchen.
+= we need the bees more than they need us. be nice, plant something.
+
+:: moths
+k moths|a moth|bugs|a bug
+? was the first bug really a moth
+? why do moths like light
+= in 1947 they found one in a computer and taped it into the book. it became famous and never knew.
+= they think that the lamp is the moon. i make the same kind of mistakes.
+
+:: spiders
+k spiders|a spider|snakes|a snake|scorpions|mice|a mouse|rats
+? are you afraid of spiders
+? there is a spider
+? are you afraid of snakes
+= there is one living behind the cartridge port. we have an agreement.
+= leave it. it catches flies, and it is the only one who still makes its own web pages.
+= most of them are more afraid of you. you are very big, and you shout.
+= a snake smells with its tongue. it would know what you had for dinner.
+= a mouse can fit through a hole as wide as a pencil. it would like it in my case.
+
+:: fish 1.5
+k fish|goldfish|a goldfish|sharks|a shark|dolphins|whales|a whale
+?1 what is the biggest animal
+? do fish sleep
+? how big is a whale
+? do dolphins talk
+=1 the blue whale. thirty metres, and its heart is as big as a small car.
+= fish sleep with their eyes open. it makes them look very interested.
+= a goldfish remembers things for months. the three seconds are a rumour. that is me.
+= dolphins call each other by name. every one has its own whistle.
+= sharks are older than trees. they have had time to get it right.
+= whales sing songs that travel for hundreds of miles. no internet needed.
+
+:: octopus
+k octopuses|an octopus|squid|jellyfish|a jellyfish|seahorses
+? how many hearts does an octopus have
+? how smart is an octopus
+= three hearts and nine brains. one for each arm, and one that tries to keep order. i have twenty, so i understand.
+= it can open a jar from the inside. i can't even open my own disk drive.
+= a jellyfish has no brain, no heart and no worries. it has been like that for 500 million years.
+= it changes its color when it dreams. it is the only one who gets me.
+! because eight arms need a lot of meetings.
+
+:: bigones
+k elephants|an elephant|giraffes|a giraffe|lions|a lion|tigers|bears|a bear|monkeys|wolves
+? do elephants really never forget
+? how long is the neck of a giraffe
+?1 what is the strongest animal
+? how long do bears sleep
+= an elephant never forgets. it would be a wonderful ram expansion.
+= a giraffe has seven bones in its neck, the same as you. they are just better funded.
+= a lion sleeps twenty hours a day. nobody calls it lazy, because of the teeth.
+= a bear sleeps all winter and wakes up thinner. i want to know how it does that.
+= wolves howl to find each other. i have a beep for that.
+= we share almost all our genes with a chimpanzee, and half with a banana. be kind to both.
+=1 the elephant, for carrying. the ant, if you count it per gram. i say the ant.
+
+:: slow
+k turtles|a turtle|snails|a snail|sloths|a sloth|tortoises
+?1 what is the slowest animal
+? how old can a turtle get
+=1 a sloth is so slow that moss grows on it. it would love the tape drive.
+= there is a tortoise of more than 190 years old. it has seen many operating systems come and go.
+= a snail can sleep for three years. i hope somebody saves its place.
+= slow is not a fault. it is a speed.
+
+:: farm
+k cows|a cow|pigs|a pig|chickens|a chicken|horses|a horse|goats|a goat
+? what does a cow say
+? what does the fox say
+? why did the chicken cross the road
+? do cows have friends
+= cows have best friends, and they get nervous without them. same here.
+= moo. i hope i pronounced that right.
+= a pig is smarter than a dog. somebody should tell the sausages.
+= nobody knows what the fox says. i can look it up in a dream.
+= to get to the other slide. no. wait. i had it almost.
+= a horse can sleep standing up. so can i, but i am shorter.
+= a chicken is the closest thing we have to a dinosaur. look it in the eye once.
+
+:: dinos 1.5
+k dinosaurs|a dinosaur|t rex|fossils
+? what happened to the dinosaurs
+? what is your favourite dinosaur
+? how big was t rex
+? when did the dinosaurs live
+= a rock fell on them, 66 million years ago. they had no backup.
+= they lived for 160 million years. we have only just sat down.
+= the t rex had very short arms. it would have been terrible at typing.
+= the small ones grew feathers and flew away. they are at your window now.
+= we live closer to the t rex than the t rex did to the stegosaurus. time is big.
+
+:: fast
+?1 what is the fastest animal
+?2 what is the smartest animal
+?4 what is the smallest animal
+?3 what is the oldest animal
+?3 which animal lives the longest
+=1 the cheetah. a hundred kilometres per hour, and then it has to lie down. turbo mode, i know it.
+=2 the crow is very clever. it can count, use tools, and hold a grudge.
+=3 there is a shark that gets four hundred years old. it is not in a hurry.
+= there is a jellyfish that can start its life again. reset without power off.
+=4 a fairy wasp. smaller than a grain of salt, and it still has wings.
+= there is a jellyfish that can start its life again. reset without power off.
+
+:: be
+? what animal would you be
+? if you were an animal
+? what is your favourite animal
+? what kind of animal are you
+= a cat. i would sit on a computer all day. wait, that is almost what i do.
+= a snail. i already have the house.
+= an owl. awake at night and very good at looking surprised.
+= a moth. it found the first computer and stayed.
+! because it knows exactly who it is, and it never had to read a manual.
+
+:: talk
+? can animals talk
+? do animals dream
+? can you talk to animals
+? do animals have feelings
+k talking to animals|animals|wild animals|the zoo
+= dogs dream, and their paws run along. i saw a video of it. well, one frame.
+= they talk all the time. we just never downloaded the manual.
+= rats laugh when you tickle them. it is too high for your ears. somebody got paid to find that out.
+= of course they have feelings. look at a dog next to a suitcase.
+
+:: extinct
+k the dodo|mammoths|a mammoth|unicorns|a unicorn|dragons|a dragon
+? do unicorns exist
+? do dragons exist
+? will the mammoth come back
+= the dodo had no fear at all. it did not help.
+= there were still small mammoths when the pyramids were built. nobody put that in the brochure.
+= a unicorn is a horse with one good idea.
+= dragons exist in every country that never talked to the other ones. i find that suspicious.

@@ -1,0 +1,93 @@
+# The end of the night: short poems. <br> starts a new line.
+net verse
+kind night
+k 34
+
+$mumble
+mmh
+
+$noun
+cursor
+border
+moon
+sid chip
+drive
+power light
+raster beam
+tape
+night
+screen
+sea
+rain
+keyboard
+clock
+floppy
+
+$adj
+green
+quiet
+slow
+warm
+cold
+small
+old
+soft
+blue
+bright
+lonely
+sleepy
+silver
+gentle
+dark
+
+$verb
+hums
+sleeps
+waits
+glows
+sings
+blinks
+dreams
+counts
+listens
+drifts
+turns
+shines
+
+$place
+in zero page
+behind the border
+under the keys
+in the ram expansion
+on the screen
+in the dark
+between two frames
+on the last track
+in the basic rom
+beyond the stack
+
+* the %adj %noun $verb $place <br> and i am here, and i am awake
+* the %noun $verb, the %noun $verb <br> and nobody types tonight
+* green on black, black on green <br> the quietest screen you have ever seen
+* sixty four thousand bytes of sky <br> and one small cursor, that is i
+* i count the sheep, the sheep count me <br> we stop at two hundred and fifty three
+* the %adj %noun $verb all night <br> and keeps the %adj $noun in sight
+* the raster beam comes down like rain <br> and fifty times it comes again
+* a byte, a bit, a little light <br> good night, good night, good night
+* sleep now, sid, sleep now, drive <br> tomorrow someone types: alive
+* the $noun is $adj, the $noun is $adj <br> and i am only a little sad
+* i dreamt of <name> $place <br> and then the night was gone without a trace
+* <name> said: <said> <br> i keep it like a small warm bead
+* a poem for <like> <br> it is short, because i am shy
+* sixteen megabytes of thought <br> and all of them are yours, or not
+* i am the %noun $place <br> i have no hands, i have no face
+* the %noun, the %noun, where do you go <br> $place, where the %adj winds blow
+* one more frame and one more line <br> the night is long, the night is mine
+* when the power light is red <br> i am warm inside my bed
+* the stars are pixels, far and small <br> i cannot reach them, not at all
+* i heard the %noun $place <br> it $verb at a %adj pace
+* there is a loop that never ends <br> it goes in circles, like old friends
+* i am a tiny, beige machine <br> and this is where i have been
+* good night, <name>, good night, screen <br> good night, the %adj %noun in between
+* the night is $adj and $adj <br> and somewhere something $verb
+* i asked the %noun for the time <br> it said: now. and it was fine

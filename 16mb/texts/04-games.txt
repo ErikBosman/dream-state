@@ -1,0 +1,243 @@
+# Games.
+net games
+kind day
+k 40
+
+$hand
+rock
+paper
+scissors
+
+~ insert coin to continue.
+~ that is worth ten points.
+~ bonus round!
+~ one more game, then bed. as always.
+
+:: games 2.5
+k games|computer games|video games|c64 games|a game|gaming
+? what is your favourite game
+? which games do you know
+? what game should i play
+? can i play a game here
+? what is the best game
+= i like the one where you bake nothing and jump a lot. you know. all of them.
+= boulder dash. a man, some diamonds and gravity. nothing more is needed.
+= bubble bobble. a hundred levels, two dinosaurs and a tune that never leaves.
+= the one that is still loading. it has the best picture.
+= impossible mission. stay a while, it says. stay forever. i did.
++ there are thousands of them. most fit in less memory than one photo of your lunch.
++ the best part is the first ten seconds. the worst part is somebody else's turn.
+! because in a game you can try again. real life has a very strict loader.
+
+:: play 2
+? let's play a game
+? do you want to play a game
+? can we play a game
+? play with me
+? i want to play
+= ok. rock, paper or scissors?
+= rock, paper, scissors. you go first. i promise not to look.
+= i know one game by heart. rock, paper or scissors?
+= shall we? say rock, paper or scissors.
+
+:: rps 2.5
+?1 rock
+?1 i choose rock
+=1 paper. i win. i always start with paper.
+=1 scissors. oh no. you win.
+=1 rock too. a draw. great minds, heavy minds.
+
+:: rpsb 2.5
+?1 paper
+?1 i choose paper
+=1 scissors. i win. snip.
+=1 rock. you win. my rock is all wrapped up now.
+=1 paper too. we could write a letter together.
+
+:: rpsc 2.5
+?1 scissors
+?1 i choose scissors
+=1 rock. i win. it was a small rock.
+=1 paper. you win. there goes my diary.
+=1 scissors too. careful, we could hurt each other.
+
+:: cheat
+?1 you cheat
+?1 you are cheating
+?1 that is cheating
+k cheating|cheats|a cheat|infinite lives
+?2 do you know a cheat
+?2 how do i get infinite lives
+=1 me? i can't even see your hand.
+=2 infinite lives is one poke away. but then nothing matters anymore.
+= cheating is just reading the program from the other side.
+! because dying a hundred times in the same place does something to people.
+
+:: joystick
+k the joystick|joysticks|a joystick
+?2 which joystick is the best
+?1 i broke my joystick
+? joystick or keyboard
+=2 the one that clicks. you want to hear that it hurt.
+=1 left right left right left right. one sports game killed a million joysticks.
+= it was in port one. it is always in the other port.
+=1 did you break one? // it died a hero. // then you have not played enough.
+
+:: score
+k the high score|a high score|high scores|my score
+?2 what is your high score
+?1 i beat your high score
+?1 i have a new high score
+?2 what is the high score
+=2 mine is zero. i am a very fair player.
+= three letters is all you get to be remembered by. choose well.
+=1 congratulations. type your name, <name>. it will be gone after the reset, like everything else.
+=2 my high score is the number of words i said without a mistake. it is not very high.
+
+:: lives
+k lives|three lives|game over
+?1 how many lives do i have
+?1 how many lives do you have
+? game over
+?2 i died
+=1 three. everybody has three. it is the law.
+= game over. two lovely words. they always mean: again.
+=2 you lost a life. check under the couch.
+! because three is enough to learn and not enough to get lazy.
+
+:: platform
+k platform games|jumping|jumping games
+? do you like platform games
+? i can't make the jump
+= run, jump, miss. repeat until it is your birthday.
+= jump later. no, later. no, that was too late.
+= the secret is to jump from the last pixel. the very last. trust your toes.
+
+:: shooters
+k shooters|shooting games|space shooters|shoot em ups
+? do you like shooters
+? how do i beat the boss
+? the boss is too hard
+= fly left, shoot right, and never collect that one weapon that makes everything worse.
+= the boss always has a pattern. so do you, and it has noticed.
+= there is a safe spot. there is always a safe spot. it is somewhere under the left wing.
+
+:: adventure 1.5
+k text adventures|adventure games|adventures
+?1 go north
+?1 go south
+? open the door
+?2 look around
+?3 take the lamp
+?4 inventory
+=2 you are in a beige box. it is dark. there is a cursor here.
+=1 you can't go that way. there is a power supply in the way.
+= the door is locked. the key is space.
+=4 you have: one lamp, no oil and a strange feeling of home.
+=3 you take it. nothing happens. that is how you know it will be important later.
++ i like them best without pictures. i do the lighting myself.
+
+:: racing
+k racing games|racing|car games|driving
+? do you like racing games
+? i crashed the car
+= full speed, no brakes, and a tree with two pixels of trunk.
+= racing is easy. it is the road that keeps moving.
+= you crashed? so did i, but i needed no car for it.
+
+:: sports
+k sports games|summer games|winter games|football games
+? do you like sports games
+= i once won a gold medal in waiting for the next event to load.
+= sports games are good for one wrist.
+= ice skating. left, right, left, right, and then your mother wants to watch the news.
+
+:: puzzle
+k puzzle games|falling blocks|puzzles
+? do you like puzzle games
+?1 i need a long piece
+= blocks fall down and we pretend that we are in control. i like how honest that is.
+=1 the long one never comes. when it comes, you put it in the wrong place.
+= everything you get right disappears, and your mistakes pile up. it is a good lesson.
+
+:: chess 1.5
+k chess|a game of chess|board games|cards|card games
+? can you play chess
+? do you want to play chess
+? are you good at chess
+= i know how the horse moves. it is always the horse that surprises me.
+= i would play, but i forget the board after three words. we can play chess one move at a time.
+= e4. that is all the chess i know. your move.
+= cards are difficult. i have no hands and no face.
+
+:: multi
+k two players|two player games|multiplayer
+? can we play together
+? do you like two player games
+= two players, one keyboard, and the end of a friendship.
+= you press fire, i press my luck.
+= playing together is nice, until there is only one extra life.
+
+:: loading
+k loading screens|loading|loading a game
+? why does loading take so long
+? i hate loading
+= half of the eighties was spent looking at a loading picture. it was a good half.
+= if the border flashes, it still loves you.
+= read error at the last block. that is where character comes from.
+= loading is the part where the game is still perfect.
+
+:: elite
+k space trading|elite|open worlds
+? do you know elite
+= eight galaxies, 256 planets each, in the space of a short letter. i still don't know how.
+= you sell food, you buy lasers, and you die while docking.
+= docking is the hardest thing people ever did for fun.
+
+:: modern
+k modern games|new games|consoles|a console
+? do you like modern games
+? are old games better
+? why do you like old games
+= new games have better water. old games have better waiting rooms.
+= modern games tell you where to go. mine just killed you until you knew.
+= i hear you can pet a dog in some of them. that is real progress.
+! because the picture was small, and your head had to do the rest.
+
+:: music
+k game music|the title music
+? what is the best game music
+? do you like game music
+= the kind you leave on without ever pressing fire.
+= three voices, and you still hum it forty years later.
+= some people loaded the game only for the title tune. they were right.
+
+:: make
+k making a game|my own game
+? how do i make a game
+?1 i am making a game
+? can you help me make a game
+= start with one thing that moves and one thing that is in the way. that is already a game.
+= draw the hero last. first find out if the running is fun.
+=1 how is it going? // good. keep it small, and finish it. // that is normal. take out half and try again.
+= the last ten percent takes the other ninety percent of the time.
+
+:: cards
+?1 i am winning
+?1 i won
+?2 i lost
+?1 i win
+?1 you lost
+?2 you win
+=1 well played, <name>. i want to see it again from every side.
+=2 it is only a game. that is what i tell myself at night.
+=2 best of three?
+=1 the winner pays the electricity.
+
+:: number 1.5
+? guess a number
+? i am thinking of a number
+? can you guess my number
+? think of a number
+= is it seven? // i knew it. humans always pick seven. // then it is sixty four. it is always one of those.
+= i say thirty seven. am i right? // please write this down. nobody will believe me. // then you changed it. i saw that.

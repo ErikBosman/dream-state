@@ -10,6 +10,8 @@ import numpy as np
 
 SPECIALS = ['<e>', '<u>', '<c>', '<d>', '<w>', '<time>', '<mhz>', '<reu>', '<name>', '<dreamt>',
             '<beep>', '<sing>', '<sleep>', '<flash>']
+# only in the 16 MB version
+SPECIALS += ['<like>', '<home>', '<said>', '<topics>', '<olddream>', '<lines>', '<dreams>', '<sheep>', '<br>']
 ALPHA = "abcdefghijklmnopqrstuvwxyz0123456789 .,?!'-:\"*+=<>"
 VOCAB = 512
 SPLIT = re.compile('(' + '|'.join(re.escape(s) for s in SPECIALS) + ')')
@@ -27,7 +29,7 @@ def build(corpus, out):
     for kind, s in segments(text):
         if kind == 'text':
             for w in re.findall(r" ?[a-z0-9']+| ?[^a-z0-9' ]", s): words[w] += 1
-    vocab = list(SPECIALS) + list(ALPHA)
+    vocab = [s for s in SPECIALS if s in text] + list(ALPHA)
     # BPE over word units
     seqs = {w: list(w) for w in words}
     while len(vocab) < VOCAB:
@@ -45,6 +47,7 @@ def build(corpus, out):
                 if i + 1 < len(s) and s[i] == a and s[i + 1] == b: t.append(m); i += 2
                 else: t.append(s[i]); i += 1
             seqs[w] = t
+    while len(vocab) < VOCAB: vocab.append('~%d' % len(vocab))   # a small text runs out of pairs: unused ids
     json.dump(vocab, open(out, 'w'), indent=0)
     print(len(vocab), 'tokens; longest', max(vocab, key=len))
 

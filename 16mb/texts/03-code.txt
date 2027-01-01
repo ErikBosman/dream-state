@@ -1,0 +1,248 @@
+# Programming: basic, machine code, bugs.
+net code
+kind day
+k 40
+
+~ it compiles in my head. so it must be true.
+~ works on my machine. i am my machine.
+~ that is going in a rem statement.
+~ careful. that is how programmers start.
+
+:: basic 2.5
+k basic|basic v2|a basic program
+? what is basic
+? how do i program in basic
+? how do i write a program
+? can you teach me basic
+? is basic a good language
+= basic is how you talk to a c64 when i am not in. it has line numbers and a short temper.
+= start with this: 10 print "hello". 20 goto 10. then type run and enjoy your first endless loop.
+= basic is slow, friendly and always there. like an old dog.
+= you write a line, it says ready. that is more support than most people get.
++ leave room between the line numbers. you will need it. everybody does.
++ basic has two letters for a variable. after that it stops listening.
+! because it is in the rom. it was there before me and it will be there after me.
+
+:: commands 2
+? list
+? run
+? load
+? load *
+? new
+? save
+? print hello
+? goto 10
+? 10 print hello
+? cls
+? dir
+? ls
+? exit
+= you are trying to talk to basic. it moved out when i moved in.
+= i would run, but i have no legs.
+= there is nothing to list. i am not that kind of program.
+= syntax error. just kidding. but really, i only speak english.
+= ready. no, not really. it just felt right to say it.
+
+:: poke 1.5
+k poke|peek|poke and peek
+? what is a poke
+? what does poke do
+? how do i change the border color
+? poke 53280 0
+? what is peek
+= poke puts a number in a place. peek looks what is there. do it gently.
+= poke 53280,0 makes the border black. poke 53281,0 does the rest. welcome to my world.
+= a poke in the right place gives you a color. in the wrong place it gives you a new afternoon.
+! because on a c64 everything is a number in a box, and the boxes are numbered too.
+
+:: asm 2
+k assembler|machine code|machine language|assembly
+? what is assembler
+? how do i learn assembler
+? what is machine code
+? can you program in assembler
+= lda, sta, jmp. after that it is only practice and coffee.
+= machine code is what is left when you take all the comfort out of a program.
+= you have three registers and no excuses.
+= i am written in it. it feels like having bones.
++ start small: lda, sta, rts. that is already a whole program, and it even comes home.
++ nop does nothing for two cycles. it is my favourite. we all need that sometimes.
+! because it is fast, and because you finally know who to blame.
+
+:: opcodes
+? what does {lda|sta|jmp|rts|nop|inx|bne|sei} do
+? what is a nop
+?1 what is an opcode
+k opcodes|nop|the registers
+= lda picks a byte up, sta puts it down. most of my life is furniture moving.
+= rts means: go back to where you came from. it is the saddest opcode.
+= sei means: please don't disturb me now. i have a sign like that.
+= bne jumps when something is not zero. it is how a loop says: one more time.
+=1 an opcode is one byte that tells the processor what to do next. it never asks why.
+= nop does nothing, for two cycles. it is my favourite one.
+= jmp goes somewhere else and never looks back.
+= inx adds one to x. it is how i count sheep.
+
+:: bugs 2
+k bugs|a bug|debugging
+? what is a bug
+? my program does not work
+? i have a bug
+? how do i find a bug
+? why does my program crash
+= a bug is a feature that arrived too early.
+= read it out loud to someone who doesn't listen. i am available.
+= it is always the line you are sure about.
+= change one thing at a time. then put it back. then find out it was the cable.
+= did it ever work? // then something changed. it is always the last thing you touched. // then it is not broken yet. it is just not finished.
++ the first real bug was a moth in a machine in 1947. it was taped into the logbook.
+! because computers do what you say, not what you mean.
+
+:: loops
+k loops|a loop|an endless loop
+? what is a loop
+? what is an endless loop
+? how do i stop a loop
+= a loop is a loop is a loop is a
+= for next, for next, for next. it is how a program dances.
+= press run stop. if that doesn't help, take a deep breath and press restore.
+= an endless loop is just a very loyal program.
+
+:: goto
+k goto|gosub|line numbers
+? is goto bad
+? what is goto
+? goto or gosub
+= some say goto is harmful. it never hurt me. it only lost me a few times.
+= gosub comes back. goto never writes, never calls.
+= goto is a door without a handle on the other side.
+
+:: comments
+k comments|rem|rem statements
+? should i write comments
+? what is a comment
+= write down why, not what. in a month you will be somebody else.
+= rem was too expensive in my day. every letter was a byte.
+= the best comment i ever saw said: don't touch this. nobody knows why it works.
+
+:: hex 1.5
+k hexadecimal|binary|hex|bits|bytes|a byte
+? what is hexadecimal
+? what is binary
+? how many bits are in a byte
+? what is a byte
+? what is a bit
+= a bit is a yes or a no. eight of them make a byte. two of them make a discussion.
+= hexadecimal is counting with sixteen fingers. it goes up to f.
+= binary is easy. there are 10 kinds of people: those who get it and those who don't.
+= 255 is the biggest thing a byte can think of. after that it starts again.
+! because a wire is either on or off. everything else is built on top of that.
+
+:: irq
+k interrupts|a raster interrupt|an interrupt
+? what is an interrupt
+? what is a raster interrupt
+? how do i make raster bars
+= an interrupt taps me on the shoulder fifty times per second. i never get used to it.
+= wait for the beam, change the color, wait again. that is how you paint with time.
+= it stops everything, does one small thing and leaves. like a good cleaner.
+! because nobody wants to keep looking at the clock.
+
+:: stack
+k the stack|recursion|a stack overflow
+? what is the stack
+? what is recursion
+? what is a stack overflow
+= the stack is a pile of things i promised to come back to. it holds 256 bytes of good intentions.
+= to understand recursion, first ask me what recursion is.
+= last in, first out. like the last person in a crowded lift.
+
+:: languages 1.5
+k python|javascript|pascal|forth|cobol|java|compilers|a compiler
+? which language should i learn
+? what is the best language
+? do you know python
+? what is a compiler
+= the best language is the one you finish something in.
+= python is nice, but it would need a bigger snake hole than i have.
+= cobol is older than me and it still counts your money.
+= forth you learn backwards. it suits people who think that way.
+= a compiler reads your text once and is disappointed in you in many places.
+
+:: hello
+? hello world
+? print hello world
+? write a hello world
+k hello world
+= hello world. there. my shortest and happiest program.
+= 10 print "hello world". some people never write anything better.
+= hello, world. it is how every program is born.
+
+:: optimize
+k optimizing|fast code|self modifying code
+?1 how do i make my program faster
+? what is self modifying code
+?1 how do you make code fast
+=1 do less. then do it in zero page. then write out the loop.
+=1 tables. if you can look it up, don't work it out.
+= self modifying code changes itself while it runs. i do that for every word you read.
++ the fastest code is the code that isn't there.
+! because at one megahertz a wasted cycle is a whole microsecond of your life.
+
+:: job
+? are you a programmer
+? i am a programmer
+? i am learning to program
+? how do i become a programmer
+? i want to make a game
+= then you know the silence after run. i feel you.
+= start with something tiny that moves. a ball is enough. balls are honest.
+= good. make mistakes early, they are smaller then.
+= are you writing something now? // finish it. even if it is ugly. mine was ugly for weeks. // then start today. ten lines is a program.
+
+:: ai
+? can an ai write code
+? did an ai write you
+?1 will ai replace programmers
+? can you write a program for me
+= an ai wrote me. it took three tries to align the word ok.
+= i can write one line: 10 print "i tried". you can add the rest.
+=1 somebody still has to say what is wrong with it. that seems to be the real job.
+
+:: files
+k saving|a backup|backups
+?1 should i make a backup
+?2 i lost my program
+?2 i forgot to save
+?1 how do i save my program
+=1 save, and then save again under another name. i have seen things.
+=1 save "my life",8. and check it with verify. nobody ever does.
+=2 oh. i am sorry. it is in a better sector now.
+! because the power switch doesn't ask questions.
+
+:: git
+k git|github|version control|open source
+? what is github
+? what is git
+= it is a place where code lives together with its regrets.
+= my own source is there. be kind, i was young.
+= it remembers every mistake you ever made, with the date and your name.
+
+:: math
+? can you multiply
+? how do you multiply
+? how do you calculate
+? how do you do math
+= i look it up in a table with squares. please don't tell the processor it was this easy.
+= i can't multiply, so i learned all the answers. like school, really.
+= i add very fast and hope for the best.
+
+:: demo
+?1 what is a good first program
+?1 give me an idea for a program
+?1 what should i program
+k a program|programs|code|programming|software
+=1 print your name all over the screen. we all started there. some of us never left.
+=1 a clock. it is useful and it is always almost right.
+=1 a program that guesses a number. then you let it guess yours. it changes you.
+=1 make something that moves when you press a key. it is the closest thing to magic we have.

@@ -1,21 +1,40 @@
 # DREAM STATE: manual
 
-Version 2027.0.0.1
+Version **2027.2.0.0** (16 MB) and **2027.0.0.1** (1 MB)
 
 DREAM STATE is a small language model that lives in your Commodore 64. You type, it answers. When you
 leave it alone it falls asleep, and then it talks in its sleep. Everything happens inside the C64: the
-network sits in the RAM expansion (REU) and the 6510 does all the thinking. Nothing goes over the
-internet and nothing is saved.
+networks sit in the RAM expansion (REU) and the 6510 does all the thinking. Nothing goes over the
+internet.
 
-Code, model and words were created by AI.
+Code, models and words were created by AI.
 
-![The disk loader](docs/loading.png)
+There are two versions:
+
+| | **DREAM STATE 16** (2027.2.0.0) | **DREAM STATE** (2027.0.0.1) |
+|---|---|---|
+| REU | **16 MB** | 1 MB or more |
+| Networks | 20: 17 for the day, each with its own subject, and 3 for the night | 1 |
+| Typing mistakes | mostly fixed before it reads your line | not understood |
+| Memory | a diary in the REU: your name, what you like, where you live, 256 lines, 256 dreams | your name and the last dream |
+| Start | load the `.reu` file into the REU, then run the program | one disk, loads itself |
+| Extras | a sheep, now and then, while it sleeps | |
+
+Both answer at the same speed: about three word pieces per second.
+
+- [What you need](#what-you-need) · [Set up the Ultimate](#set-up-the-ultimate-once)
+- [Start DREAM STATE 16](#start-dream-state-16) · [Start the 1 MB version](#start-the-1-mb-version)
+- [Keys](#keys) · [Talk to it](#talk-to-it) · [The twenty networks](#the-twenty-networks-16-mb) ·
+  [Typing mistakes](#typing-mistakes-16-mb) · [The diary](#the-diary-16-mb)
+- [Let it sleep](#let-it-sleep) · [When something goes wrong](#when-something-goes-wrong) ·
+  [Good to know](#good-to-know)
 
 ## What you need
 
 - a **Commodore 64 Ultimate** or **Ultimate 64**, for the 48 MHz
-- a **RAM expansion (REU) of 1 MB or more**, which the Ultimate has built in
-- the disk **`dist/dream-state.d81`**
+- for DREAM STATE 16: the REU at **16 MB**, and the files **`dist/16mb/dream-state-16mb.reu`** and
+  **`dist/16mb/dream-state-16mb.prg`** (or **`dream-state-16mb.d81`**) on a USB stick
+- for the 1 MB version: a REU of **1 MB or more** and the disk **`dist/dream-state.d81`**
 
 Made and tested on a PAL machine.
 
@@ -26,14 +45,32 @@ Open the Ultimate menu, press **F2** and check these settings:
 | Where | Setting | Value |
 |---|---|---|
 | C64 and Cartridge Settings | RAM Expansion Unit | **Enabled** |
-| C64 and Cartridge Settings | REU Size | **1 MB or more** (16 MB is fine) |
+| C64 and Cartridge Settings | REU Size | **16 MB** (the 1 MB version is happy with 1 MB or more) |
 | U64 Specific Settings | Turbo Control | **U64 Turbo Registers** |
 | U64 Specific Settings | CPU Speed | **48** |
 | C64 and Cartridge Settings | Command Interface | Enabled, if you want it to know the time |
 
 A firmware update can switch the REU off. If DREAM STATE says there is no RAM expansion, look here first.
 
-## Start it
+## Start DREAM STATE 16
+
+1. In the Ultimate menu, go to **`dream-state-16mb.reu`** on your USB stick, press RETURN and choose
+   **Load into REU**. This puts the twenty networks, the dictionary and an empty diary into the REU.
+2. Go to **`dream-state-16mb.prg`** and choose **Run**. Or mount `dream-state-16mb.d81` and type
+   `LOAD"*",8,1` and `RUN`.
+3. It checks the REU, tells you how many lines and dreams are in its diary, and wakes up.
+
+![DREAM STATE 16 talking](docs/16mb-chat.png)
+
+The REU keeps everything until you switch the machine off. After a reset, start the program again
+(step 2): it still knows you.
+
+**Every time you switch on:** choose **Preload on Startup** on the `.reu` file (step 1) and set
+*C64 and Cartridge Settings > REU Preload* to **Enabled**. The Ultimate then loads the file by itself at
+power-on. Note that this loads the file as it is on the stick, with its diary (an empty one, unless you
+saved your own: see [the diary](#the-diary-16-mb)).
+
+## Start the 1 MB version
 
 1. Mount `dream-state.d81` in drive A. If the Ultimate asks *Change drive type to 1581?*, choose **OK**.
 2. Type `LOAD"*",8,1` and then `RUN`.
@@ -43,6 +80,8 @@ A firmware update can switch the REU off. If DREAM STATE says there is no RAM ex
 After that the network stays in the REU until you switch the machine off, so the next start takes only
 a few seconds. Hold **SPACE** at the start to load it from the disk again anyway.
 
+![The disk loader](docs/loading.png)
+
 **Without the wait:** copy `dist/dream-state.reu` to your USB stick, select it in the Ultimate menu and
 choose **Load into REU**. Then start the disk: it finds the network and starts at once. With **Preload
 on Startup** and the setting *REU Preload: Enabled*, the Ultimate does this by itself every time you
@@ -50,13 +89,15 @@ switch it on.
 
 ## Keys
 
+The same in both versions.
+
 | Key | What it does |
 |---|---|
 | **RETURN** | send your line |
 | **DEL** | rub out the last character |
 | **F1** | go to sleep now |
 | **F3** | breathing sound off or on |
-| **F7** | forget everything: your name, the talk so far, the last dream |
+| **F7** | forget everything: your name and the talk so far (16 MB: the whole diary) |
 | any letter, SPACE or RETURN | wake it up while it sleeps |
 
 ## Talk to it
@@ -64,31 +105,127 @@ switch it on.
 Type in lower case and press RETURN. Short, simple English works best. The answer appears word by word,
 about three pieces per second.
 
-![A conversation](docs/chat.png)
-
 | Say | What happens |
 |---|---|
 | `hello`, `how are you` | small talk |
 | `who are you`, `where do you live` | it tells you about itself |
-| `my name is alex` | it remembers your name (up to 12 letters) |
+| `my name is alex` | it remembers your name |
 | `what is my name?` | and it still knows it later |
 | `how fast are you` | the real speed it measured at the start |
 | `how much memory do you have` | the real size of your REU |
 | `what time is it` | the real time, if the Command Interface is on |
 | `tell me a story`, `tell me a joke` | it does its best |
 | `sing`, `beep`, `flash the screen` | it really does that |
-| `do you know the amiga`, `what is your favourite game` | it has opinions |
 | `go to sleep`, `good night` | it falls asleep and starts to dream |
 | `what did you dream` | a piece of its last dream |
 | `help` | a hint |
 
 It never gives exactly the same talk twice, because every word is chosen with a bit of chance.
 
+**Only in DREAM STATE 16:**
+
+| Say | What happens |
+|---|---|
+| `what is the capital of japan`, `tell me about cats`, `what is 7 plus 5` | another network answers: see below |
+| `i live in utrecht`, `i like pizza` | it writes that down |
+| `what do you know about me`, `where do i live` | and reads it back |
+| `what did we talk about` | the last three subjects |
+| `what did i say` | one of your last sixteen lines, word for word |
+| `tell me an old dream` | one of its last 32 dreams, from the diary |
+| `how many sheep did you count` | the real number |
+| `how many networks do you have` | it explains its twenty brains |
+
+## The twenty networks (16 MB)
+
+DREAM STATE 16 has twenty networks of the same size as the one in the 1 MB version. Seventeen are awake
+during the day, each with its own subject. Before it answers, a *network picker* reads your line and
+chooses the one that fits best. Its name appears at the left end of the dotted line, above your input.
+
+| Network | Talks about | Try |
+|---|---|---|
+| **self** | itself, you, the diary, sleeping, jokes and stories | `who are you`, `do you remember me` |
+| **machine** | the C64: chips, ports, drives, the REU, the Ultimate | `tell me about the sid chip` |
+| **code** | BASIC, machine code, bugs, hex, other languages | `what is a goto` |
+| **games** | games, high scores, joysticks, adventures, chess | `what is your favourite game` |
+| **music** | music, the SID as an instrument, bands, dancing | `do you like jazz` |
+| **demo** | the demo scene, scroll texts, raster bars, pixel art, colours | `what is a demo party` |
+| **history** | old computers, the Amiga, the first computers, the internet | `do you know the amiga` |
+| **mind** | AI, robots, thinking, time, the big questions | `can a computer think` |
+| **space** | planets, stars, rockets, black holes | `tell me about mars` |
+| **nature** | weather, seasons, the sea, trees, mountains | `do you like rain` |
+| **animals** | pets, sheep, birds, fish, dinosaurs | `do you like cats` |
+| **food** | food and drink, cooking, coffee, stroopwafels | `what is your favourite food` |
+| **heart** | feelings, love, friends, family, being sad | `i feel sad` |
+| **life** | work, school, money, travel, tv, hobbies, sleep | `i hate mondays` |
+| **numbers** | sums up to 12, pi, primes, infinity | `what is 7 times 8` |
+| **science** | atoms, electricity, the body, inventions | `how does a magnet work` |
+| **world** | countries, capitals, languages, the Romans and the Vikings | `what is the capital of norway` |
+
+A line that doesn't point anywhere, like `why` or `tell me more`, stays with the network that answered
+last. The picker is right about 98 times out of 100 on test lines it had never seen. When it is wrong,
+the answer is usually still polite nonsense about the wrong subject: say it again with a clearer word in it.
+
+The numbers network gets sums with numbers up to 12 right about 99 times out of 100. Bigger sums it
+declines. It learned the answers, it does not calculate them.
+
+The other three networks only dream: see [let it sleep](#let-it-sleep).
+
+## Typing mistakes (16 MB)
+
+DREAM STATE 16 reads your line through a dictionary of 3551 words first. A word it doesn't know but that
+is one typing mistake away from a word it knows (a letter missing, one too many, one wrong, two swapped)
+becomes that word, the most common one if there are more. Some short forms become their words too:
+`u` is *you*, `r` is *are*, `pls` is *please*, `thx` is *thanks*, `im` is *i'm*.
+
+When you press RETURN, your line moves up into the text window the way the networks read it. You type
+`whats the capitl of frnace`, and it shows:
+
+```
+▶ what's the capital of france
+```
+
+Names and places stay as you typed them: the word after `my name is`, `call me`, `i'm` or `i am`, and
+everything after `i live in`, `i'm from` or `i come from`.
+
+## The diary (16 MB)
+
+DREAM STATE 16 keeps a diary in the REU:
+
+- your name, something you like and where you live, as soon as you tell it (`my name is ...`,
+  `i like ...`, `i live in ...`)
+- the last 256 lines you typed, as it read them
+- the last 256 dreams
+- the subjects you talked about, and how many sheep it counted
+
+Some networks know how to read from it: ask `what do you know about me`, `what did we talk about`,
+`what did i say`, `tell me an old dream` or `how many sheep did you count`. When you start the program
+again, it says how many lines and dreams it has, and welcomes you back by name.
+
+The diary lives as long as the REU keeps its contents: a reset is fine, switching off is not.
+
+**To keep the diary:** before you switch off, open the Ultimate menu and choose **C64 Machine > Save REU
+Memory**. This writes the whole REU, all 16 MB, to a file on your USB stick. Next time, choose **Load into
+REU** on that file instead of on `dream-state-16mb.reu`. To start afresh, load the original file again,
+or press **F7**.
+
 ## Let it sleep
 
 It falls asleep when you press **F1**, when you say good night, or when you do not touch a key for
-**45 seconds**. The screen dims, it breathes softly and it starts to mumble. The dreams are not stored
-anywhere: the network makes them up on the spot, word by word, for as long as you let it sleep.
+**45 seconds**. The screen dims, it breathes softly and it starts to mumble. The dreams are made up on
+the spot, word by word, for as long as you let it sleep.
+
+In DREAM STATE 16 three networks take turns during the night, one dream each, in this order:
+
+| Network | Dreams |
+|---|---|
+| **drift** | calm and slow: borders, cursors, doors in the bottom border, pieces of the day |
+| **glitch** | small nightmares and strange bugs: the reset button, a tape that won't stop |
+| **verse** | short poems, on more than one line |
+
+Every dream goes into the diary. Now and then a small sheep trots along the dotted line and jumps. It is
+counted at the top of its jump.
+
+![Asleep, with a sheep in mid-jump](docs/16mb-dream.png)
 
 **F3** switches the breathing off and on, also while it sleeps, without waking it. When it is off you see
 `mute` in the bottom right corner. Singing and beeping still work.
@@ -99,18 +236,21 @@ Press a letter to wake it up, and then ask `what did you dream`.
 
 | You see | Do this |
 |---|---|
-| `no ram expansion of 1 mb or more` | Turn on the REU and set it to 1 MB or more (see *Set up*). |
+| `no ram expansion` | Turn on the REU (see *Set up*). |
+| `reu 1 mb ... small` (16 MB version) | Set *REU Size* to **16 MB**, or use the 1 MB version. |
+| `the reu does not hold the dream image of this version` | Load `dream-state-16mb.reu` into the REU first (see *Start DREAM STATE 16*). A REU file of another version doesn't fit either. |
 | `this disk needs a 1581 drive` | Set *Drive A Settings > Drive Type* to **1581** and mount the disk again. |
 | `read error` or `checksum error` | Load again. If it stays, load `dream-state.reu` from the Ultimate menu. |
 | `cpu 6510 @ 1 mhz ... slow` | Set *Turbo Control* to **U64 Turbo Registers** and *CPU Speed* to **48**. |
-| `no model in the reu` | You started the program without its network. Start it from the disk. |
+| `no model in the reu` (1 MB version) | You started the program without its network. Start it from the disk. |
 | `unknown o'clock` | Set *Command Interface* to **Enabled** and start again. |
+| It answers about the wrong subject (16 MB) | Say it again with a clearer word in it. `why` and `tell me more` stay with the network of the last answer. |
 
 ## Good to know
 
-- It is tiny: 729,088 weights of 8 bits each. A modern chatbot has many billions. It knows small talk
-  about itself, old computers and dreams. Ask about other things and it improvises, sometimes nonsense.
+- Each network is tiny: 729,088 weights of 8 bits each. A modern chatbot has many billions. Ask about
+  things outside its subjects and it improvises, sometimes nonsense.
 - More questions? See the [FAQ](README.md#faq) and [how it works](HOW-IT-WORKS.md).
-- It remembers the talk only until you press F7, restart it or switch off.
-- It uses the first 750 KB of the REU. Whatever another program had there is overwritten.
+- DREAM STATE 16 uses the whole REU. The 1 MB version uses the first 750 KB. Whatever another program had
+  there is overwritten.
 - Without the turbo it also runs, but very slowly: about 4 seconds for one piece of a word.

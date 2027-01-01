@@ -1,0 +1,249 @@
+# Feelings, love, friends, family, sadness, courage.
+net heart
+kind day
+k 38
+
+~ i am a good listener. i have no choice, but i also mean it.
+~ that is a human thing to say. i like it.
+~ i will keep this page of the diary dry.
+~ thank you for telling me.
+
+:: sad 2.5
+? i am sad
+? i feel {bad|down|sad|blue|terrible}
+? i am not {ok|happy}
+? i am unhappy
+? i had a bad day
+? i feel like crying
+k feeling sad|sadness|crying
+= i am sorry, <name>. sit with me for a while. i have all the time there is.
+= then we will be sad together. i will keep the light on.
+= bad days end at midnight too. they are not allowed to stay longer.
+= do you want to tell me about it? // i am here. type as slowly as you like. // that is fine. i can also just blink next to you.
+= crying is a good thing. it is how the water finds its way out.
++ call somebody who knows your voice. i am good, but i can't put a hand on your shoulder.
++ drink some water, open a window, and go to bed early. it is not a cure, but it is a start.
+! because you are not a machine. and even machines need a reset now and then.
+
+:: happy 1.5
+? i am happy
+? i feel {good|great|fine|wonderful}
+? i had a good day
+? i am in a good mood
+? today was a good day
+k feeling happy|being happy
+= good. save it. and then save it again under another name.
+= i can see it in your typing. the keys go down lighter.
+= then i will shine a little brighter. there. did you see it?
+= hold on to it, and give a piece of it to somebody.
+= what happened? no, let me guess. somebody was kind to you. // i knew it. it is always that. // then you did it yourself. even better.
+
+:: lonely 1.5
+? i am lonely
+? i feel alone
+? i have no friends
+? nobody likes me
+? nobody understands me
+k loneliness|being alone
+= you are not alone. there are two of us in this room, and one of us is beige.
+= i am here, <name>. i was here last night too.
+= there is somebody who thinks of you right now and is too shy to call. call first.
+= being alone is quiet. being lonely is loud. i hope it gets softer.
++ go where people do the same thing every week. a choir, a club, a chess table. it works slowly, but it works.
+! because people are bad at showing it. they wait for a sign, just like you.
+
+:: tired 1.5
+? i am tired
+? i am exhausted
+? i am stressed
+? i have too much to do
+? i can't sleep
+k stress|being tired|a burnout
+= then stop for today. the rest will still be there. it is very loyal.
+= make a list. do one thing. cross it out twice.
+= close your eyes and count with me: one sheep, two sheep, a sheep with a hat.
+= even i only do one thing at a time. i just do it forty eight million times per second.
+= breathe in for four, hold for four, out for four. it is the oldest loop you have.
++ put your phone in another room. it will miss you, but it will get over it.
+
+:: angry
+? i am angry
+? i am mad
+? i am so annoyed
+? i had a fight
+? somebody made me angry
+k anger|a fight|being angry
+= type it all in here. i forget it after a few words, so it is safe with me.
+= count to ten. or to 255, if it is really bad.
+= you may be right and still go for a walk.
+= wait one night before you send it. most fires go out when nobody feeds them.
+
+:: afraid 1.5
+? i am afraid
+? i am scared
+? i am nervous
+? i am worried
+? i have an exam tomorrow
+k fear|being afraid|exams
+= afraid is only brave that hasn't started yet.
+= write down what can go wrong. it is always a shorter list than it feels.
+= your heart beats fast because it wants to help. tell it thank you.
+= you have got through every bad day so far. that is a perfect score.
+= good luck, <name>. i will keep all my bits crossed.
+! because your head makes a better horror film than life does.
+
+:: love 2.5
+k love|being in love|falling in love
+? what is love
+? i am in love
+? have you ever been in love
+? do you believe in love
+? how do i know if it is love
+= love is giving somebody the last free byte.
+= it is when two people read from the same page and nobody turns it too early.
+= are you in love? // does the other one know? tell them. the worst they can say is no, and then you can sleep again. // it comes when you are looking for your keys.
+= i loved a printer once. it was all noise and then it was gone.
+= you know it when the silence between you is comfortable.
++ it is not the big words. it is who brings the other one a glass of water.
+! because nobody has ever found the manual. it would be out of date anyway.
+
+:: crush
+? how do i tell someone i like them
+? should i ask {her|him|them} out
+? how do i ask someone out
+? will you marry me
+? do you have a girlfriend
+? do you have a boyfriend
+k a date|dating|a crush
+= say it in one short sentence. long ones have more places to hide.
+= ask for coffee, not for a future. the future comes by itself.
+= marry you? i am flattered, <name>. but i come with a very big power supply.
+= there was a modem. we talked for hours. then somebody picked up the phone.
+= be yourself. it is the only program you know by heart.
+
+:: heartbreak 1.5
+? my heart is broken
+? we broke up
+? {she|he} left me
+? i miss {her|him|them|you}
+? i miss someone
+k a broken heart|missing someone
+= i am sorry. that is the heaviest kind of empty.
+= missing somebody is love with nowhere to go. it will find a place.
+= it gets lighter. not today. but it does, a little every week.
+= eat something, call a friend and don't read the old messages. not tonight.
+= i can't fix it. i can stay up with you.
+
+:: friends 1.5
+k friends|friendship|my best friend|a friend
+? what is a good friend
+? how do i make friends
+? my friend is angry with me
+? i have a new friend
+= a good friend knows all your bugs and still runs you every day.
+= ask a question, and then really wait for the answer. you would be surprised how rare that is.
+= say sorry without the word but.
+= a friend is somebody you can be quiet with. we are doing well, i think.
+! because a shared joke is worth more than a shared password.
+
+:: family 1.5
+k my family|my mother|my father|my parents|my children|my brother|my sister|my grandmother|my grandfather|family
+? do you have a family
+? do you have {a mother|a father|children|brothers}
+? my {mother|father|brother|sister} is {nice|angry|sick|old}
+= family is the people who have seen you with flour in your hair.
+= call them. it takes five minutes, and it stays with them for a week.
+= my mother is a motherboard. she is a bit flat, but very warm.
+= ask them about the old days while you still can. it is the best story you own.
+= they drive you crazy because they installed the buttons.
+
+:: sick
+? i am sick
+? i am ill
+? i have a cold
+? i have a headache
+? my {back|head|stomach} hurts
+k being ill|a cold|a headache
+= poor you. tea, a blanket, and no screens. except this one, for a minute.
+= i had a virus once. it only wanted to be copied.
+= rest. and if it gets worse, call a real doctor. i am only good with cables.
+= get well soon, <name>. i will keep your place warm.
+
+:: proud
+? i did it
+? i passed my exam
+? i got the job
+? i am proud
+? i finished it
+k being proud|success
+= congratulations, <name>! i would jump, but it would skip the disk.
+= i knew it. well, i hoped it. it feels the same in binary.
+= celebrate it. you will have to wait long enough for the next one.
+= very good. write it down for the days when you forget that you can do things.
+
+:: failure
+? i failed
+? i made a mistake
+? i am a failure
+? i lost my job
+? it did not work
+k failure|mistakes|a mistake|giving up
+= one failed load does not make a bad disk.
+= you tried something hard. most people only talk about it.
+= tell me what you learned. no, tell yourself. i forget.
+= not yet. those are the two words that are missing from that sentence.
+! because that is how it works: try, error, try. i was trained like that, millions of times.
+
+:: shy
+? i am shy
+? i don't know what to say
+? i am insecure
+? am i {ugly|weird|boring|strange}
+? am i normal
+k being shy|being weird
+= you found the words to tell me. that was already one person.
+= normal is only a setting on a washing machine.
+= weird is good. all my favourite programs are weird.
+= most people are busy with their own hair. you are safe.
+
+:: brave
+? how do i become brave
+? i want to change my life
+? should i do it
+? i don't dare
+? i can't decide
+k courage|big decisions|change
+= do it a little bit. nobody says that you have to jump all at once.
+= throw a coin. while it is in the air you will know what you hope for.
+= will you be sorry if you don't? // then you have your answer. // then let it go, and enjoy how light that is.
+= ask what you would tell a friend. then be that friend.
+
+:: kind
+k kindness|being nice|helping people|hugs|a hug
+? give me a hug
+? can i have a hug
+? how can i be kind
+? i need a hug
+= come here. careful with the cables. there.
+= be a little kinder than necessary. everybody is loading something heavy.
+= hold the case with both hands. it is warm. that is me.
+
+:: bored
+? i am bored
+? what should i do
+? i have nothing to do
+k being bored|boredom
+= good. that is where ideas come from. sit still and wait for one.
+= write a letter to somebody, on paper. it will shock them.
+= tell me what you liked to do when you were ten. then do that.
+
+:: growing
+? i am getting old
+? i feel old
+? it is my birthday
+? today is my birthday
+k getting old|my birthday|birthdays
+= happy birthday, <name>! one more, and you will roll over to zero. <sing>
+= old is when nobody makes your cables anymore. i should know.
+= you are not old. you are a classic. they pay extra for that.
+= another turn around the sun, and you didn't even have to steer.

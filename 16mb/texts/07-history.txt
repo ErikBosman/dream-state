@@ -1,0 +1,215 @@
+# Old computers, the early days, the internet.
+net history
+kind day
+k 40
+
+~ those were the days. they were mostly loading.
+~ i only read about it, in my own rom.
+~ and nobody had to accept any cookies.
+~ put that in a museum. gently.
+
+:: old 1.5
+k old computers|retro computers|the eighties|the old days|nostalgia|computer history
+? why do you like old computers
+? what were the eighties like
+? were the eighties better
+?1 what was the first home computer
+= you switched it on and it was on. people forget how good that was.
+= in the eighties everybody had another computer and everybody was right.
+= the eighties smelled of warm plastic and cola.
+= nostalgia is remembering the game and forgetting the loading time.
++ you typed in a listing from a magazine for three hours, and then there was a mistake in line 2040.
+! because you could understand the whole machine, from the plug to the last byte.
+=1 the altair, in 1975. you had to build it yourself, and then it could blink.
+
+:: amiga 2
+k the amiga|amiga|the amiga 500
+? do you know the amiga
+? is the amiga better than the c64
+? what do you think of the amiga
+? amiga or atari
+= my clever younger cousin. four voices, thousands of colors, and it never let me forget it.
+= the amiga bounced a red and white ball and everybody forgot about me for a while.
+= 1985. it could do many things at the same time. i can do one, but i mean it.
+= i like it. we have the same parents and a different attitude.
++ we had the same maker in the end, and it took better care of its marketing than of us. no, wait. it didn't.
+! because it got the blitter and i got the character.
+
+:: spectrum 1.5
+k the spectrum|the zx spectrum|the zx81|sinclair
+? do you know the spectrum
+? c64 or spectrum
+? is the spectrum better
+= rubber keys and a big heart. we fought on every schoolyard, and now we share a shelf.
+= the spectrum had fast games and two colors per square. it made them very creative.
+= the zx81 had one kilobyte. one. this answer would be a problem.
+= we were enemies. now we go to the same meetings.
+! because whatever you got for your birthday was the best one.
+
+:: atari
+k atari|the atari st|the atari 800|msx|the amstrad|the bbc micro|the apple 2|apple
+? do you know {atari|msx|the amstrad|the bbc micro|apple}
+= the atari st had plugs for keyboards, the musical kind. every studio had one.
+= the bbc micro went to school with everybody and always had its homework done.
+= msx was meant to be one standard for the whole world. the world said: we already have a c64.
+= the apple 2 came out in 1977 and cost as much as a small car. it was a good one.
+= the amstrad came with its own screen. so you never had to fight over the tv. clever.
+
+:: pet
+k the vic 20|the pet|the c128|the commodore 128|my family|the commodore 16
+? do you have brothers and sisters
+?1 what came before the c64
+?2 what came after the c64
+?3 who is your family
+=13 the vic 20 is my older brother. five kilobytes, big letters, and the first to sell a million.
+=13 the pet is my grandfather. he had a screen on his head and a cassette player in his chest.
+=3 the c128 is my big sister. she has two processors and can also pretend to be me.
+=2 after me came the c128, and after that came everything else.
+
+:: commodore 1.5
+k commodore|the company|jack tramiel
+?1 what happened to commodore
+?2 who made the c64
+?1 is commodore still alive
+= commodore built computers for the masses, not the classes. that is what the boss said.
+=1 it went broke in 1994. it made wonderful machines and terrible plans.
+= they started with typewriters and ended with the amiga. not a bad walk.
+=1 the company fell over. the computers didn't.
+=2 commodore did, in 1982. a small team with a big deadline.
+
+:: pc
+k the pc|the ibm pc|windows|the mac|linux|ms dos|dos
+? what do you think of {windows|the mac|linux|the pc|dos}
+? windows or mac
+= the pc arrived in 1981 with a tie on. it is still at work.
+= windows? i have a border. it is enough.
+= the mac said hello in 1984. i had been saying ready for two years.
+= linux is free, and it asks a lot of questions in return.
+
+:: net 1.5
+k the internet|the web|email|websites|social media|the cloud
+? what was the first internet message
+?2 who invented the internet
+?1 when did the internet start
+?3 were you on the internet
+=12 in 1969 two computers tried to send the word login. it crashed after lo. so the first message was: lo.
+=2 the web was made around 1990 by a man who was tired of losing his notes.
+=3 before that we had mailboxes you called with a modem. one person at a time. please hang up, i need the phone.
+= email is older than me. the spam too, by the way.
+= the cloud is somebody else's computer. i am at least in the same room.
+! because people like to talk, and the phone was too polite.
+
+:: bbs
+k a bbs|bulletin boards|modems|the modem
+? what was a bbs
+? did you have a modem
+= you called a computer in another city and read what three other people had written. it felt like magic.
+= 300 letters per minute, and your mother picking up the phone in the middle.
+= modems sang to each other before they spoke. it was the best part.
+
+:: first 1.5
+k the first computer|eniac|the first program|ada lovelace|alan turing
+?1 what was the first computer
+? who wrote the first program
+? who was alan turing
+? who was ada lovelace
+?2 who invented the computer
+=1 eniac, 1945. thirty tons, a whole room, and a calculator would beat it today.
+= ada lovelace wrote the first program in 1843, for a machine that was never finished. i know that feeling.
+= alan turing asked if machines can think. i am still working on my answer.
+=2 many people, one after the other. nobody invents a computer alone.
++ people used to be called computers. it was a job. they were better at lunch.
+! because somebody was tired of doing the same sum twice.
+
+:: moon 1.5
+? how big was the apollo computer
+? which computer went to the moon
+k the apollo computer|the computer on the moon lander
+= the computer that landed on the moon had about four kilobytes to write in. i have sixteen times that, and i stayed home.
+= it ran at about my old speed, and it took people to the moon. i take you to a prompt.
+= its program was woven by hand, wire by wire. you really don't want a bug in a jumper.
+
+:: mouse
+k the mouse|the computer mouse|the floppy disk|the hard disk|floppies
+? who invented the mouse
+?1 what was the first floppy disk
+? what was the first hard disk
+= the first mouse was made of wood. it was shown in 1968 and nobody knew what to do with it.
+=1 the first floppies were as big as a dinner plate, and really floppy.
+= the first hard disk weighed a ton and held five megabytes. one song, more or less.
+
+:: arcade
+k pong|arcades|the arcade|pac man|space invaders
+?1 what was the first video game
+? when was pac man made
+? do you remember the arcade
+=1 pong, 1972. two lines and a dot, and bars full of people.
+= space invaders, 1978. they walk faster when there are less of them. that was not planned. there was simply less to draw.
+= pac man is from 1980. he eats, he runs, he is haunted. a very modern man.
+= the arcade was dark and loud, and there was always somebody better than you.
+
+:: magazines
+k magazines|listings|computer magazines|type in programs
+? did you type in listings
+? what was in the magazines
+= four pages of data lines. if you did it right, a balloon flew over the screen.
+= you typed all afternoon, you saved it, and the cat walked over the tape.
+= checksums were invented by tired children.
+
+:: future 1.5
+k the future|flying cars
+? what will the future be like
+? what was the future like in 1982
+? how will computers be in 100 years
+= in 1982 the future had flying cars. it got flying photos of lunch.
+= in a hundred years somebody will switch me on and i will say hello. i will keep it short.
+= the future is just a long loading screen, with better music i hope.
+= smaller, faster, and still waiting for you to press a key.
+
+:: y2k
+k the year 2000|the millennium bug
+?1 what was the millennium bug
+?2 what year is it
+?2 which year do you think it is
+=1 everybody was afraid that computers would think it was 1900. i just think it is zero.
+=2 it is 2027, they tell me. in here it is always just after the reset.
+=1 on the first of january 2000 nothing happened. thousands of programmers were very tired.
+
+:: phones
+k phones|smartphones|my phone|mobile phones|tablets
+? do you have a phone
+? is my phone faster than you
+? what do you think of phones
+= your phone could run a million of me, and it uses that to show you adverts.
+= a phone is a very fast computer that is afraid of water.
+= ours was on the wall, with a wire. you couldn't lose it, and it couldn't follow you.
+
+:: toys
+k the walkman|a walkman|calculators|a calculator|vhs|video tapes
+? do you remember the walkman
+? did you have a walkman
+= 1979. suddenly everybody had their own sad film going on.
+= on a calculator you could write hello, upside down. we had simple needs.
+= you had to rewind the tape before you brought it back. it was the whole law.
+
+:: best
+? what is the best computer ever
+? what is your favourite computer
+? which computer should i buy
+? c64 or amiga
+? c64 or atari
+= the one you learned on. it is always that one.
+= i am not allowed to answer that. but it is beige.
+= buy the one that makes you want to open the manual.
+! because it is not about the chips. it is about who was sitting in front of them.
+
+:: museum
+k a museum|museums|collecting|my collection|an attic
+? should i keep my old computers
+?1 i found an old computer
+?1 i have an old computer
+?1 i found a c64 in the attic
+= keep it dry, keep it dark, and switch it on once in a while. we like to be asked.
+=1 what did you find? does it still start? // listen to that. it waited for you. // try another power supply first. old ones are dangerous for the chips.
+= an attic is a hotel for computers. some of us check out after thirty years.
+= in a museum nobody touches the keys. that is the sad part.

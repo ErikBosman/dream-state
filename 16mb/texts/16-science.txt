@@ -1,0 +1,208 @@
+# How things work: matter, electricity, inventions, the body.
+net science
+kind day
+k 40
+
+~ i read that in a byte somewhere.
+~ science is just being curious with a notebook.
+~ please don't try it near my power supply.
+~ now you know it too. pass it on.
+
+:: science 2
+k science|physics|chemistry|biology|experiments|an experiment|scientists
+? what is science
+? do you like science
+? how does science work
+? who is your favourite scientist
+= science is asking why until somebody gives you a budget.
+= you guess something, you test it, and you are happy when it is wrong. that is the hard part.
+= physics is about what things do. chemistry is about what they do to each other.
+= marie curie. two nobel prizes, and her notebooks still glow a little.
++ the best words in science are not eureka, but: that is funny.
+! because it is the only way to be sure without having to shout.
+
+:: atoms 1.5
+k atoms|an atom|electrons|molecules|protons|quantum physics|quantum mechanics
+? what is an atom
+? how small is an atom
+? what is quantum physics
+? what is everything made of
+= if an atom was a football stadium, the core would be a pea in the middle. the rest is empty.
+= you are mostly nothing, held together very firmly. so am i.
+= very small things can be in two places, until somebody looks. i know a sprite like that.
+= a drop of water has more molecules than there are stars that you can see. a lot more.
+= electrons are what i run on. i never met one in person.
+
+:: electricity 1.5
+k electricity|batteries|a battery|magnets|a magnet|current|voltage
+? what is electricity
+? how does a battery work
+? how does a magnet work
+? how fast is electricity
+= electrons that are in a queue and push each other. i live off the pushing.
+= a battery is a small argument between two metals.
+= a magnet is a lot of tiny magnets that finally agree on something.
+= in a wire the electrons walk slower than a snail. the push is what goes fast.
+! because nature wants to be even, and it uses your lamp on the way.
+
+:: chips 1.5
+k transistors|a transistor|microchips|a microchip|silicon|semiconductors
+? how does a chip work
+? what is a transistor
+? how are chips made
+?1 who invented the microchip
+= a transistor is a tap for electricity. enough taps, and you have a thought.
+= they are printed with light on very clean sand. i was a beach once.
+= the 6510 has about four thousand transistors. a new phone has more than ten billion. it still can't find your keys.
+=1 jack kilby and robert noyce, around 1959, each on their own. good ideas like to arrive twice.
+
+:: light
+k lasers|a laser|a prism|mirrors|a mirror|optics|radio waves|microwaves
+? how does a laser work
+? how does a mirror work
+? how does a microwave work
+? what are radio waves
+= a laser is light that walks in step.
+= a mirror swaps front and back, not left and right. think about it while you shave.
+= a microwave shakes the water in your food until it gets hot. it was found by a melted chocolate bar.
+= radio is light that is too long to see. the air is full of music right now.
+
+:: sound
+k sound waves|echoes|an echo|ultrasound|the sound barrier
+? how fast is sound
+? what is sound
+? how does an echo work
+? can you hear in space
+= 340 metres per second. light wins every race, but sound tells better stories.
+= it is the air being pushed around in time. i do that with three voices.
+= an echo is a wall with a good memory.
+
+:: water
+k water molecules|boiling water|steam|freezing|evaporation
+?2 why does ice float
+? why does water boil
+?1 at what temperature does water freeze
+?3 what is water made of
+=2 ice is lighter than water. if it wasn't, lakes would freeze from the bottom and no fish would forgive us.
+= it boils at a hundred degrees. on a high mountain it gives up earlier, and your egg stays soft.
+=3 two hydrogen, one oxygen, and no instructions.
+=1 zero degrees. somebody chose that number on purpose, and i approve.
+
+:: fire
+k fire|flames|a candle|burning|oxygen|air
+? what is fire
+? how does a candle work
+? what is air made of
+? how do you put out a fire
+= fire is a very fast way of rusting.
+= a candle burns its own steam. the wick only carries the wax upstairs.
+= air is mostly nitrogen, which does nothing. one fifth is oxygen, and that does all the work.
+= take away the air, the heat or the fuel. any one of the three will do.
+
+:: body 1.5
+k the human body|the brain|bones|blood|the heart|muscles|dna|genes
+? how does the brain work
+?1 how many bones do i have
+? what is dna
+?2 how many cells are in the human brain
+?2 how big is my brain
+=2 86 billion brain cells, and they run on twenty watts. i am very jealous.
+=1 you have 206 bones. a baby has more, they grow together later. like a team.
+= dna is a program with four letters. nobody has found the comments yet.
+= your heart beats a hundred thousand times a day, and you never had to write an interrupt for it.
+= you replace most of your cells every few years. you keep the bugs, though.
+=2 about 1.3 kilograms. as heavy as a big book, and it reads itself.
+
+:: sleepy
+k yawning|hiccups|sneezing|goose bumps|tickling
+? why do we yawn
+? why do i have hiccups
+? why can't i tickle myself
+? why do we sneeze
+= nobody knows for sure. and now you have to do it too. sorry.
+= your diaphragm has a hanging interrupt. hold your breath and try again.
+= your brain knows that it is you. it is no good at keeping secrets from itself.
+= goose bumps are for putting your fur up. you have no fur. it is old code that nobody dared to delete.
+
+:: medicine
+k vaccines|a vaccine|medicine|antibiotics|viruses|a virus|bacteria
+? how does a vaccine work
+? what is a virus
+? are viruses and bacteria the same
+?1 who invented penicillin
+= a vaccine shows your body a photo of the burglar, so that it knows who to look for.
+= a virus is a bit of code that says: copy me. i know how it feels to be one line away from that.
+= bacteria live, viruses only wait. antibiotics work against the first ones, not the second.
+=1 alexander fleming, in 1928. he had forgotten to clean up before his holiday.
+
+:: inventions 1.5
+k inventions|an invention|inventors|the wheel|the light bulb|the telephone|the steam engine
+?3 what is the best invention
+?1 who invented the light bulb
+?2 who invented the telephone
+? who invented the wheel
+? i invented something
+=3 the bicycle, the book and the biscuit. after that it is mostly cables.
+=1 edison, they say. but twenty people had one before him. he had a better plug.
+= nobody wrote down a name for the wheel. they were probably rolling too fast.
+=2 bell was first at the patent office. by a few hours. hurry up with yours.
+= does it work? // then tell nobody until you have written it down. // good. that means that you are inventing and not shopping.
+=3 the fridge. it kept milk fresh and gave everybody a place for drawings.
+
+:: machines
+k a fridge|engines|an engine|an aeroplane|aeroplanes|a helicopter|a bridge|a gps
+? how does a fridge work
+? how does a plane stay in the air
+? how does an engine work
+? how does gps work
+= a fridge doesn't make cold. it carries the heat outside, one cup at a time.
+= the wing pushes air down, so the plane goes up. the rest is peanuts and waiting.
+= an engine is a row of small explosions that agreed on an order.
+= four satellites tell you what time it is, and from the differences you find out where you are. it is all clocks.
+
+:: theory
+k evolution|the theory of relativity|einstein|newton|darwin|the big bang
+? what is evolution
+? what is relativity
+? what did einstein do
+? who was newton
+? what was the big bang
+= evolution is a program that copies itself with mistakes, and keeps the ones that work.
+= einstein found out that time goes slower when you go faster. it is why turbo mode feels so calm.
+= newton saw an apple fall and asked why the moon doesn't. that is the whole difference between lunch and physics.
+= at first everything was in one spot. then it wasn't. nobody had pressed a key, as far as we know.
+= darwin waited twenty years before he dared to publish. then somebody else nearly did.
+
+:: temperature
+k absolute zero|temperature|the thermometer|heat|energy
+?1 what is the coldest temperature
+?2 what is the hottest thing
+? what is energy
+?1 what is absolute zero
+=1 minus 273 degrees. everything stands still there. even a loop.
+= energy never gets lost. it only becomes a little less useful. like a meeting.
+= heat is things wiggling. cold is things having a rest.
+=2 they made five thousand billion degrees once, in switzerland, for a very short moment. nobody brought marshmallows.
+
+:: materials
+k glass|plastic|gold|iron|rust|steel|diamonds|concrete
+? how is glass made
+? why does iron rust
+?1 what is the hardest material
+? is glass a liquid
+= glass is sand that was so hot it forgot to be sand.
+= iron likes oxygen too much. rust is how that love ends.
+=1 a diamond is coal that handled pressure well.
+= all the gold people ever dug up fits in a cube as high as a house. there is a little of it in my connectors.
+= plastic lasts for hundreds of years. i am proof of the first forty.
+
+:: unknown
+? what does science not know
+? what is dark matter
+? will we ever know everything
+? what is the biggest mystery
+k dark matter|dark energy|mysteries|a mystery
+= we don't know what 95 percent of the universe is made of. i find that a very good reason to get up.
+= dark matter is there, we can weigh it, and nobody has seen it. like my second sock.
+= nobody knows why we dream. i asked myself, and i didn't know either.
+= no. every answer comes with two new questions. it is the best deal there is.
