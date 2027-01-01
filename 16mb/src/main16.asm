@@ -90,7 +90,6 @@ hsh     = $82                   ; 2 hash 1
 hs2     = $84                   ; 2 hash 2 (the check)
 bestw   = $86                   ; 2 best word of the spelling help
 spos    = $88                   ; letter left out
-ndream  = $8b                   ; dreams so far: picks the night network
 rt      = $8c                   ; 2 temp
 rt2     = $8e                   ; 2 temp
 wp      = $90                   ; 2 word pointer
@@ -131,6 +130,7 @@ burst   = $ba
 shiftf  = $bb
 mutef   = $bc                   ; 1 = no breathing sound while asleep (F3)
 joym    = $bd
+netf    = $be                   ; 1 = no network name on the dotted line (F5)
 ; buffers
 INBUF   = $0200                 ; 40
 TXT     = $0228                 ; 48 ' ' + the line as the networks read it
@@ -381,6 +381,8 @@ boot    lda #C_DIM
         jsr seed_rng
         #pstr s_keys
         jsr newline
+        #pstr s_keys2
+        jsr newline
         lda mhz
         cmp #8
         bcs +
@@ -526,6 +528,7 @@ chat    jsr cur_off
         jsr log_put
         .endif
         jsr facts_find          ; a name or a home in it: remember, and keep those words as typed
+        jsr name_keep           ; the name in the diary stays as it is, wherever it stands
         jsr spell_line
         jsr find_like
         lda #4                  ; prompt glyph, then the line as the networks read it
@@ -639,17 +642,18 @@ dream_mode
         sta sdone
 _dl     lda #C_DIM
         sta pcol
-        jsr newline
-        lda #5                  ; small z
-        jsr print_char
-        lda #' '
-        jsr print_char
-        lda ndream              ; the night network of this dream
+        jsr newline             ; a dream line starts with its first word, nothing before it
+        jsr xorshift            ; the night network of this dream, by chance (check16.py draws the same)
+        lda seed+3
         and #7
         tax
-        lda night,x
+        lda night,x             ; drift, glitch or verse (the table comes from mk16.NIGHT_DRAW)
+        pha
+        sec
+        sbc #NDAY-2             ; and its brainwave: 2 drift, 3 glitch, 4 verse
+        sta scmode
+        pla
         jsr switch_net
-        inc ndream
         ldx #K_D
         jsr feed_k
         ldx curnet
@@ -718,7 +722,6 @@ wake_up ldx #st_waking-st_base
         jmp reply
 s_wq1   .null " wake up"
 s_wq2   .null " what did you dream"
-night   .byte NDAY, NDAY, NDAY+1, NDAY, NDAY+2, NDAY, NDAY, NDAY+2     ; drift, glitch, verse
 
 commit_dream
         lda dlen
@@ -1127,6 +1130,7 @@ p10l    .byte <10, <100, <1000, <10000
 p10h    .byte >10, >100, >1000, >10000
 
 print_time
+        jsr uci_time            ; ask the Ultimate now: the time of this moment, not of the start
         lda TIMEB+19            ; uci_time leaves a flag here: 1 = valid
         cmp #1
         beq +
@@ -1731,6 +1735,8 @@ _emit   tax
 +       beq _out
         cmp #$86
         beq _mute
+        cmp #$87
+        beq _names
         ldx khead
         sta KBUF,x
         inx
@@ -1748,6 +1754,14 @@ _emit   tax
 _out    lda #$ff
         sta $dc00
         rts
+_names  lda krep                ; F5: once per key press, no repeat
+        cmp #25
+        bne _out
+        lda netf
+        eor #1
+        sta netf
+        jsr draw_label
+        jmp _out
 _mute   lda krep                ; F3: once per key press, no repeat
         cmp #25
         bne _out
@@ -1775,7 +1789,7 @@ colmask .byte $ff, $7f, $ff, $ff, $ff, $ff, $ef, $ff
 ; matrix: col0 del ret rt f7 f1 f3 f5 dn / col1 3 w a 4 z s e ls / col2 5 r d 6 c f t x /
 ; col3 7 y g 8 b h u v / col4 9 i j 0 m k o n / col5 + p l - . : @ , / col6 £ * ; home rs = ^ / /
 ; col7 1 <- ctrl 2 space c= q stop
-keytab  .byte 8, 13, 0, $88, $85, $86, 0, 0
+keytab  .byte 8, 13, 0, $88, $85, $86, $87, 0
         .text "3wa4zse", 0
         .text "5rd6cftx"
         .text "7yg8bhuv"
@@ -1784,7 +1798,7 @@ keytab  .byte 8, 13, 0, $88, $85, $86, 0, 0
         .byte 0
         .text "*", 0, 0, 0, "=", 0, "/"
         .text "1", 0, 0, "2 ", 0, "q", 0
-keytab_s .byte 8, 13, 0, $88, $85, $86, 0, 0
+keytab_s .byte 8, 13, 0, $88, $85, $86, $87, 0
         .byte 0
         .text "wa", 0, "zse", 0
         .byte 0
@@ -1799,15 +1813,43 @@ keytab_s .byte 8, 13, 0, $88, $85, $86, 0, 0
         .cerror keytab_s - keytab != 64 || * - keytab_s != 64, "keyboard table length"
 
 ; ---------------------------------------------------------------- brainwave oscilloscope
-; a 320x8 pixel strip made of 40 characters, scrolled one pixel per frame
+; a 320x8 pixel strip made of 40 characters, scrolled one pixel per frame. scmode: 0 awake, 1 thinking,
+; 2 drift (slow waves), 3 glitch (a stumbling square wave), 4 verse (a heartbeat)
 scope   ldx scmode
-        lda scph
+        lda rng8                ; glitch: the phase stumbles forward by chance
+        lsr
+        lsr
+        lsr
+        lsr
+        and sc_jit,x
         clc
         adc sc_speed,x
+        clc
+        adc scph
         sta scph
         tay
-        lda sine,y
-        ldy sc_shift,x
+        lda sc_wave,x           ; the shape: 0 sine, 1 square, 2 heartbeat
+        beq _sin
+        lsr
+        bcc _beat
+        lda sine,y              ; square: only the sign of the sine
+        bmi +
+        lda #127
+        bne _amp
++       lda #$81
+        bne _amp
+_beat   cpy #64                 ; heartbeat: a beat in the first quarter of the turn, then flat
+        lda #0
+        bcs _amp
+        tya
+        lsr
+        lsr
+        lsr
+        tay
+        lda beat,y
+        jmp _amp
+_sin    lda sine,y
+_amp    ldy sc_shift,x
         beq _flat
 -       cmp #$80                ; arithmetic shift right
         ror
@@ -1858,9 +1900,12 @@ _plot   tay                     ; new y in Y, previous in scprev: light every ro
         cpx itmp                ; dummy
 +       jmp scope_shift
 rowbit  .byte 1, 2, 4, 8, 16, 32, 64, 128
-sc_speed .byte 9, 23, 2, 0
-sc_shift .byte 7, 5, 5, 0
-sc_noise .byte 1, 3, 0, 0
+sc_speed .byte 9, 23, 2, 4, 6
+sc_shift .byte 7, 5, 5, 5, 5
+sc_noise .byte 1, 3, 0, 3, 0
+sc_jit   .byte 0, 0, 0, 15, 0
+sc_wave  .byte 0, 0, 0, 1, 2
+beat     .byte $00, $20, $a0, $80, $60, $20, $00, $00   ; (x 1/32) 0 1 -3 -4 3 1 0 0: up is minus
 
 ; scope_shift: rotate every pixel row of the strip left; bit r of ncol enters row r at the right
 scope_shift
@@ -1911,7 +1956,7 @@ snd_dream
 
 sound   lda scmode              ; breathing while dreaming (no typing clicks)
         cmp #2
-        bne _nb
+        bcc _nb
         lda mutef
         bne _nb
         inc breathc
@@ -2216,13 +2261,23 @@ switch_net
         adc #>(SLOT_X >> 8)
         sta pX+1
         jsr patch_all
-        ; its name on the dotted line
+        php                     ; its name on the dotted line (F5 in the IRQ draws it too)
+        sei
+        jsr draw_label
+        plp
+        rts
+; draw_label: the name of network curnet at the left of the dotted line, or only dots (F5)
+draw_label
         ldx #8
         lda #2
 -       sta SCREEN+23*40,x
         dex
         bpl -
+        lda netf
+        bne _r
         lda curnet
+        cmp #NNETS
+        bcs _r
         asl
         asl
         asl
@@ -2232,13 +2287,13 @@ switch_net
         ldx #1
 -       lda NET_NAME,y
         cmp #' '
-        beq +
+        beq _r
         sta SCREEN+23*40,x
         iny
         inx
         cpx #8
         bne -
-+       rts
+_r      rts
 ; state_addr: X = network -> rg_* for its saved hidden state (HL/HH, 512 bytes)
 state_addr
         lda #<SLOT_STATE
@@ -3354,6 +3409,8 @@ facts_find
         bcc +
         lda SPB+2,x
         cmp #255
+        bne +
+        lda SPB+3,x             ; 0: a known word is no name; 1: one of the names (lex.first_names)
         beq _home
 +       txa
         clc
@@ -3403,6 +3460,34 @@ _home   lda #<home_pats
         sta FACTS+F_HOME
         jmp facts_save
 _r      rts
+; name_keep: every word that is the name in the diary keeps its spelling (as lex.Lex.spell with a name)
+name_keep
+        lda FNAMEL
+        beq _r
+        ldx #0
+_w      cpx nw
+        bcs _r
+        lda WLN,x
+        cmp FNAMEL
+        bne _n
+        stx wk
+        ldy WST,x
+        ldx #0
+-       lda TXT,y
+        cmp FNAMEL+1,x
+        bne _no
+        iny
+        inx
+        cpx FNAMEL
+        bne -
+        ldx wk
+        lda #1
+        sta PROT,x
+        bne _n
+_no     ldx wk
+_n      inx
+        bne _w
+_r      rts
 ; find_like: on the spelled line: "i like ..." -> the rest is something the user likes
 find_like
         lda #<like_pats
@@ -3440,9 +3525,9 @@ like_pats .null " i like "
 ; ---------------------------------------------------------------- the sheep (IRQ)
 ; While asleep a tiny sheep trots along the dotted line now and then, with a big jump in the
 ; middle, where it is counted.
-sheep   lda scmode
+sheep   lda scmode              ; 2, 3, 4: asleep
         cmp #2
-        beq _on
+        bcs _on
         lda #<400               ; awake: the first sheep comes 8 s after falling asleep
         sta shwait
         lda #>400
@@ -3549,7 +3634,8 @@ s_lex2   .null " words, 512 pieces "
 s_diary  .null "diary  "
 s_lines  .null " lines, "
 s_dreams .null " dreams "
-s_keys   .null "keys   f1 sleep  f3 breath  f7 forget"
+s_keys   .null "keys   f1 sleep   f3 breath"
+s_keys2  .null "       f5 names   f7 forget"
 s_nomodel .null "the reu does not hold the dream image of this version. load dream-state-16mb.reu into the reu (ultimate menu: load into reu) and start this again."
 s_forget .null "memory and diary cleared. who are you?"
 s_welcome .null "welcome back,"

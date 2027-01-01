@@ -215,7 +215,8 @@ a × b = (a + b)² / 4 - (a - b)² / 4
 With a table of `x² / 4` a multiplication becomes two lookups and a subtraction. It is needed only once for
 every row, and twice more for every cell: for `× r` and `× z`.
 
-A row takes about 0.36 milliseconds: 0.26 to fetch it, 0.07 to add it up, and the rest to scale and store it.
+A row takes about 0.16 milliseconds: 0.08 to fetch it, 0.07 to add it up, and the rest to scale and store it.
+Before firmware 3.16 of the Ultimate it was 0.36, of which fetching took 0.26 (sections 8 and 9).
 
 ## 7. Choosing the next piece
 
@@ -278,10 +279,25 @@ Each time it picks something unlikely, the dream takes a turn.
 
 ## 8. Where the time goes
 
-One word piece takes 324 milliseconds at 48 MHz. To find out where they go, the engine was also run in a 6502
-emulator that counts every access to memory:
+One word piece takes about 130 milliseconds at 48 MHz, on an Ultimate 64 Elite with firmware 3.16: 0.132 seconds
+each in an answer of 31 pieces, 0.124 in one of 9. The engine was also run in a 6502 emulator that counts every
+access to memory, and the speed of each kind of access was measured on the real machine
+([`tests/rbench.asm`](tests/rbench.asm), section 9). Together:
 
 | | How many | Time |
+|---|---:|---:|
+| fetching rows from the REU, 810 transfers of about 256 bytes | 208,000 bytes | 66 ms |
+| the inner loop | 207,000 products | 55 ms |
+| calculating and writing outside the inner loop | about 400,000 cycles | 10 ms |
+| **measured** | | **about 130 ms** |
+
+About 94% of this is for taking in a word piece (sections 2 to 6), and 6% for choosing the next one.
+
+So the C64 spends half of its time waiting for the REU, and the rest of the program is built around that.
+
+Before firmware 3.16 the same word piece took 324 milliseconds, with the same program:
+
+| before firmware 3.16 | How many | Time |
 |---|---:|---:|
 | fetching rows from the REU | 208,000 bytes | 208 ms |
 | the inner loop | 207,000 products | 55 ms |
@@ -290,40 +306,47 @@ emulator that counts every access to memory:
 | left over: starting 810 transfers, and everything not counted | | 14 ms |
 | **measured** | | **324 ms** |
 
-About 94% of this is for taking in a word piece (sections 2 to 6), and 6% for choosing the next one.
+Two things changed: the REU hands over three and a half times as many bytes per second, and a write to memory
+no longer waits for the 1 MHz bus. Then the C64 spent two thirds of its time waiting for the REU.
 
-So the C64 spends two thirds of its time waiting for the REU, and the rest of the program is built around that.
-It is also why it doesn't use all 16 MB: a network that big would have to fetch about 5 MB for every word piece,
-and that alone takes 5 seconds.
+It is also why one network doesn't fill all 16 MB. A network that big would have 2048 cells. For every word
+piece it would have to fetch 12 MB and multiply 12.6 million times: about seven seconds.
 
 ## 9. What 48 MHz does, and what it doesn't
 
-If you write programs for the C64 Ultimate, this may be the most useful part. The 48 MHz column was measured on a
-real Ultimate 64, the 1 MHz column in the emulator VICE. The programs are in [`tests/`](tests).
+If you write programs for the C64 Ultimate, this may be the most useful part. The two 48 MHz columns were measured
+on a real Ultimate 64 Elite, before and after the update to firmware 3.16; the 1 MHz column in the emulator VICE.
+The programs are in [`tests/`](tests): `rbench.asm` for firmware 3.16, the others for before.
 
-| | 1 MHz (emulator) | 48 MHz (real) |
-|---|---:|---:|
-| calculating, and reading memory | 0.94 MHz | 47 MHz |
-| one step of the inner loop | about 13 µs | 0.27 µs |
-| a loop that only writes to memory, per byte | 10.6 µs | 1.0 µs |
-| from REU to C64 | 0.95 MB/s | 1.0 MB/s |
-| from C64 to REU | 0.94 MB/s | 4.9 MB/s |
+| | 1 MHz (emulator) | 48 MHz, before 3.16 | 48 MHz, firmware 3.16 |
+|---|---:|---:|---:|
+| calculating, and reading memory | 0.94 MHz | 47 MHz | 46 MHz |
+| one step of the inner loop | about 13 µs | 0.27 µs | 0.27 µs |
+| a loop of 10 cycles that writes to memory, per byte | 10.6 µs | 1.0 µs | 0.22 µs |
+| from REU to C64, in blocks of 32 KB | 0.95 MB/s | 1.0 MB/s | 3.56 MB/s |
+| from REU to C64, rows of 256 bytes, each with its own 9 register writes | 0.78 MB/s | | 3.15 MB/s |
+| from C64 to REU | 0.94 MB/s | 4.9 MB/s | not measured |
 
 - **Reading and calculating really are about 50 times as fast.**
-- **Every write to memory takes a microsecond.** The CPU has to wait for its turn on the 1 MHz bus. In the time
-  of one `sta`, it could do about 48 cycles of calculating. It doesn't matter whether you write to the zero
-  page, the stack or a chip.
-- **Writes go in step with the bus.** One write and 16 `nop`s together take 2 microseconds, not 1.7, because the
-  next write has to wait until the bus begins a new cycle.
-- **Fetching from the REU doesn't get any faster.** It stays at one byte per microsecond. The other way, from C64
-  to REU, is five times as fast, but this program only needs the slow way.
+- **Before firmware 3.16, every write to memory took a microsecond.** The CPU had to wait for its turn on the
+  1 MHz bus. In the time of one `sta`, it could do about 48 cycles of calculating. It didn't matter whether you
+  wrote to the zero page, the stack or a chip. And writes went in step with the bus: one write and 16 `nop`s
+  together took 2 microseconds, not 1.7, because the next write had to wait until the bus began a new cycle.
+- **With firmware 3.16, a write to memory costs no more than any other cycle.** The loop of 10 cycles takes
+  0.217 µs, exactly what 10 cycles take at 46 MHz.
+- **Setting up a transfer still costs time.** A row of 256 bytes takes 81 µs, of which the transfer itself is 72.
+  The other 9 µs are the nine writes to the REU's registers, about a microsecond each: writes to chips seem to
+  wait for the bus still. So fetch big blocks where you can.
+- **Fetching from the REU got three and a half times as fast with firmware 3.16.** Before, it stayed at one
+  byte per microsecond, whatever the CPU did. The other way, from C64 to REU, was five times as fast then; it
+  wasn't measured again, because the test only reads, to leave the diary in the REU alone.
 - **The turbo starts late.** After a reset it takes about three seconds before it kicks in, whatever you write
   to `$D031`. DREAM STATE measures its own speed with a timer until two measurements agree.
 - **`$8F` in `$D031`** means 48 MHz, and bit 7 switches off the bad lines, in which the video chip stops the
   CPU. That gives another 9%.
 
-That makes the whole program 12 times as fast at 48 MHz as at 1 MHz, and not 48 times. In the VICE emulator, at
-1 MHz, one word piece takes 4 seconds.
+That makes the whole program 30 times as fast at 48 MHz as at 1 MHz, and not 48 times (before firmware 3.16: 12
+times). In the VICE emulator, at 1 MHz, one word piece takes 4 seconds.
 
 ## 10. Running a talk
 
@@ -348,7 +371,7 @@ carries them out:
 | The network says | The program |
 |---|---|
 | `<name>` | prints your name, or `stranger` |
-| `<time>` | prints the time from the clock of the Ultimate |
+| `<time>` | asks the Ultimate for the time at that moment, and prints it |
 | `<mhz>` | prints the speed it measured at the start |
 | `<reu>` | prints the size of your REU |
 | `<dreamt>` | prints the beginning of the last dream |
@@ -388,8 +411,19 @@ While all this is going on, an interrupt keeps the screen alive:
   another.
 - **Brainwave.** The strip at the top is a picture of 320 × 8 pixels, made of 40 characters. Every frame it
   moves one pixel to the left. That takes 320 `rol` instructions in a row, because every byte passes one bit
-  on to its neighbour. At the right edge a sine wave comes in with some noise. Every dreamt word gives it a
-  kick.
+  on to its neighbour. At the right edge a new column comes in: one dot, with a line to the dot of the column
+  before, so that the wave stays connected. Where the dot goes depends on the mood, from a small table for each:
+
+  | Mood | Shape | Speed | Height | Noise |
+  |---|---|---|---|---|
+  | awake, listening | sine | 9 | ±1 | a little |
+  | thinking | sine | 23 | ±4 | some |
+  | asleep: drift | sine | 2 | ±4 | none |
+  | asleep: glitch | square, and the speed stumbles by chance | 4 to 19 | ±4 | some |
+  | asleep: verse | heartbeat: a short beat, then flat | 6 | ±4 | none |
+
+  *Speed* is how far the wave moves on per frame, out of 256 for a whole turn. Every dreamt word gives it a
+  kick of noise for a quarter of a second. (The 1 MB version knows only the first three.)
 - **Sound.** The breathing is voice 3 of the SID: noise through a low-pass filter, one breath every five
   seconds. The song uses voice 1 for the melody and voice 2 for the bass.
 
@@ -467,7 +501,7 @@ looks at the raster first and waits if a bad line is near.
 On a real Ultimate 64, loading takes about 70 seconds. At the end the C64 reads everything back from the REU and
 makes a checksum: the bytes of each page are added up, and then the pages, with the total rotated one bit every
 time, so that swapped pages are noticed too. At the next start it only makes the checksum. If it is right,
-nothing has to be loaded. That takes about a second on an Ultimate 64, and 9 seconds at 1 MHz.
+nothing has to be loaded. That takes less than a second on an Ultimate 64, and 9 seconds at 1 MHz.
 
 ## 15. Training
 
@@ -545,10 +579,10 @@ chooses between them, a spelling help, a diary, and a sheep.
 
 ## 18. Twenty networks in 16 MB
 
-A bigger network would be smarter, but it would also be slower, because the REU hands over one byte per
-microsecond and every word piece needs every weight once (section 9). A network that fills 16 MB would need
-about seven seconds per word piece. Twenty networks of 729,088 weights each fill the same 16 MB, but only one
-of them thinks at a time, so each word piece still needs 208 KB and 0.32 seconds.
+A bigger network would be smarter, but it would also be slower, because every word piece needs almost every
+weight once: fetched from the REU and multiplied (sections 8 and 9). A network that fills 16 MB would need about
+seven seconds per word piece. Twenty networks of 729,088 weights each fill the same 16 MB, but only one of them
+thinks at a time, so each word piece still needs 208 KB and 0.13 seconds.
 
 Each network learned its own subject, with its own 512 word pieces: `machine` has pieces like `_joystick`,
 `_cartridge` and `_megahertz`, `food` has `_breakfast`, `_pineapple` and `_chocolate`. A network that only has
@@ -561,7 +595,7 @@ to know about food uses all of its weights for food.
 | `$008000` | the diary: facts, 256 bytes |
 | `$010000` | the diary: your last 256 lines, 64 bytes each |
 | `$014000` | the diary: the last 256 dreams, 128 bytes each |
-| `$020000` | the dictionary: 8192 words of 16 bytes (3551 used) |
+| `$020000` | the dictionary: 8192 words of 16 bytes (4272 used: 3551 words and 721 names) |
 | `$040000` | the network picker: 8192 rows of 32 bytes (18 used) |
 | `$080000` | the spelling help: 16384 buckets of 32 bytes |
 | `$100000` | network 1, **self**: 768 KB |
@@ -601,10 +635,10 @@ To let another network talk, the program:
 2. fetches the new network's 8.5 KB into C64 memory at `$8E00`, and its saved cells into `$B900`
 3. sets the four pointers to its slot
 4. writes its cell levels into the inner loop (`patch_all`, the same as after every word piece)
-5. prints its name at the left of the dotted line
+5. prints its name at the left of the dotted line, unless **F5** switched the names off
 
-That is 9.7 KB through the REU, about 10 milliseconds. You don't notice it: the first word piece of the answer
-takes 32 times as long.
+That is 9.7 KB through the REU, about 3 milliseconds. You don't notice it: the first word piece of the answer
+takes 40 times as long.
 
 Because every network keeps its own cells, a network that is asked again continues where it was. It makes little
 difference, because the training texts treat every question on its own (section 11), but it means that no
@@ -655,16 +689,18 @@ what to do with them (they come from a shared part of the training texts), so th
 **How it learned.** From the training texts of the seventeen day networks came 96,536 lines, each marked with
 the network it belongs to, or with "stay". A small program learned the 8192 × 18 numbers from them, the way
 the big networks learn, in 60 rounds. Then the numbers were rounded to 8 bits. On 6000 lines it had never seen,
-passed through the spelling help first, it chose right 98.3 times out of 100. With one typing mistake in one of
-the longer words of each line, it was still right 93.6 times out of 100; the spelling help had repaired the line
-completely in 86.5 of them.
+passed through the spelling help first, it chose right 98.4 times out of 100. With one typing mistake in one of
+the longer words of each line, it was still right 93.5 times out of 100; the spelling help had repaired the line
+completely in 85.6 of them. Version 2027.2.0.0 repaired 86.5, but partly by accident: `hat` and `lie` were among
+55 words missing from its spelling table (section 21), so a typed `hat` always became `what`, and `lie` became
+`like`. That repaired the test's `what` typed as `hat`, and spoiled your `hat`.
 
 On the C64 the picker costs one REU transfer of 18 bytes per word and per pair, and 18 additions each. For a
 line of six words that is 11 rows, less than a millisecond.
 
 ## 21. The spelling help
 
-Before the picker, the spelling help reads every word. If a word isn't in the dictionary of 3551 words, but one
+Before the picker, the spelling help reads every word. If a word isn't in the dictionary of 4272 words, but one
 typing mistake away from a word that is, it is replaced. One typing mistake means: a letter missing (`helo`), a
 letter too many (`helllo`), a wrong letter (`hallo`), or two letters swapped (`hlelo`).
 
@@ -681,24 +717,41 @@ which mistake it was:
 | `hallo` | letter 2 | `hello` | letter 2 | a wrong letter |
 | `hlelo` | letter 2 (`l`) | `hello` | letter 3 (`l`) | two letters swapped |
 
-The builder did the dictionary side in advance: all 3551 words and their deletions, 21,038 of them, in a table
-of 16,384 buckets in the REU (409 didn't fit in their full bucket and were left out). A bucket is chosen with the same kind of hash as in the picker, and holds up to five
+The builder did the dictionary side in advance: all 4272 words and their deletions, 25,968 of them, in a table
+of 16,384 buckets in the REU. A bucket is chosen with the same kind of hash as in the picker, and holds up to five
 entries of six bytes:
 
 | Bytes | |
 |---|---|
 | 2 | a second hash of the text, to tell entries in the same bucket apart |
 | 1 | which letter was left out, or 255: this is the word itself, or 254: a short form |
-| 1 | the letter that was left out |
+| 1 | the letter that was left out; for the word itself: 1 if it is a name |
 | 2 | the number of the word in the dictionary |
 
 The words are numbered by how often they occur in the training texts. When more than one word fits, the lowest
 number wins: `teh` could be `the` or `ten`, and `the` is more common. Short forms like `u` and `pls` are in the
 table as words of their own, with a pointer to their meaning.
 
-Some words are never changed: numbers, words of 16 letters or more, the word after `my name is`, `call me`,
-`i'm` or `i am`, and everything after `i live in`, `i am from`, `i'm from` or `i come from`. Names and places
-are rarely in the dictionary, and `sven` shouldn't become `seven`.
+640 entries didn't fit in their full bucket and were left out. Which ones is decided with care: a word itself
+always gets in, and pushes out a deletion of another word; the deletions of rare words go first. In version
+2027.2.0.0 the entries simply came in order, and whatever came last into a full bucket was left out, whole words
+too. 55 words weren't found as themselves, and were changed even when you typed them right: `close the window`
+became `closet the windows`.
+
+**Names.** A name is rarely in the training texts, so the spelling help used to change it into the nearest word:
+`fred` into `red`, `brian` into `brain`, `sven` into `seven`. Now the dictionary has 765 first names as well
+([`16mb/texts/names.txt`](16mb/texts/names.txt)): 721 new ones at its end, numbered after all the words, and
+44 that were in it already. Their own entries carry a 1, so the program can tell them from other words. Being
+last, a name never wins from a word: a typing mistake one step from `red` and from `fred` becomes `red`. A name
+may push the deletions of rare words out of a full bucket, not those of common ones. Seven names found no room:
+`chelsea`, `erica`, `janet`, `krzysztof`, `maarten`, `matthew` and `roos`. Left out on purpose are names that are
+also words (`bill`, `may`, `will`, `grace`), and short names that are one mistake away from too many words
+(`ian`, `joe`, `amy`, `eva`).
+
+Some words are never changed: numbers, words of 16 letters or more, the name in the diary wherever it stands
+(`name_keep`), the word after `my name is`, `call me`, `i'm` or `i am`, and everything after `i live in`,
+`i am from`, `i'm from` or `i come from`. `i'm happy` doesn't make you Happy: after `i'm` and `i am` a word only
+counts as a name when it isn't in the dictionary, or when it is there as a name.
 
 For a word of five letters the C64 looks in six buckets: one for the word, one for each deletion. Each look is an
 REU transfer of 30 bytes and two hashes.
@@ -737,14 +790,21 @@ really says `<name>`.
 
 ## 23. The night, and the sheep
 
-The three night networks never talk to you. They take turns, one dream each:
+The three night networks never talk to you. Before every dream the program draws lots: it takes the next number
+from the same random number generator that chooses the word pieces (section 7), and three bits of it point into
+a table of eight:
 
-| Dream | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| Bits | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
-| Network | drift | drift | glitch | drift | verse | drift | drift | verse |
+| Network | drift | drift | drift | drift | glitch | glitch | verse | verse |
 
-and then the circle starts again. The count goes on when it wakes up and falls asleep again, so a night that
-starts in the middle of the circle gets a glitch early.
+So drift dreams half of the nights' dreams, and glitch and verse a quarter each, in no fixed order: three
+nightmares in a row can happen, as in real nights. (Version 2027.2.0.0 went round a fixed circle of eight.)
+Because it is the same generator, the test build, which always starts it with the same number, still gets the
+same night every time, and the check can follow it (section 25).
+
+Each of them also has its own brainwave (section 12): drift slow, wide waves, glitch a square wave that stumbles
+forward, verse a heartbeat.
 
 - **drift** learned from the dreams of the 1 MB version, with things that come back during one night, and pieces
   of daytime talk.
@@ -805,8 +865,9 @@ is the hardest, because every sum has exactly one right answer and it is never t
 
 ## 25. Testing DREAM STATE 16
 
-The test build of DREAM STATE 16 types a script by itself: a dozen lines with typing mistakes, questions for
-different networks, questions about the diary, and then a night of five dreams. While it runs in the emulator
+The test build of DREAM STATE 16 types a script by itself: fourteen lines with typing mistakes, names, questions
+for different networks, questions about the diary, and then a night of dreams, each by a network drawn by lot. One name, `fred`, is in the
+list of names; the other, `zed`, isn't, but it is the name in the diary when it comes back. While it runs in the emulator
 VICE, it writes a log into the free end of the last network's slot:
 
 - every word piece fed to a network, and after each one a checksum over its 256 cells
@@ -814,11 +875,12 @@ VICE, it writes a log into the free end of the last network's slot:
 - every change of network, and what the picker chose for every line
 
 Afterwards [`16mb/tools/check16.py`](16mb/tools/check16.py) replays the whole session with the Python networks,
-one random number generator for all of them, just like the C64. It also passes every line of the script through
+one random number generator for all of them, just like the C64. It also draws the lots for every dream, and
+checks that the network the C64 drew is the one that dreamt. It also passes every line of the script through
 the Python version of the spelling help and the picker, and checks that the C64 fed exactly the same word pieces
 to exactly the same network. Then it reads the diary from the REU: the name, what you like, the number of lines
 and dreams.
 
-In the last run, all 372 chosen word pieces, all 372 random numbers, all 459 checksums and all 11 lines were
-right, and the diary held everything it should. Other tests check the messages without a REU, with a REU of 1 MB,
+In the last run, all 376 chosen word pieces, all 376 random numbers, all 490 checksums, all 14 lines and all five
+draws of the night were right, and the diary held everything it should. Other tests check the messages without a REU, with a REU of 1 MB,
 and with a REU that holds no image, and that a second start finds the diary of the first and says *welcome back*.

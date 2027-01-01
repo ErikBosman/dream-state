@@ -31,7 +31,7 @@ def check(reu, models, lexdir, script, verbose=False):
         if d not in P: P[d] = im.load(os.path.join(models, d, 'model'))
     for d in dirs: nets.append((P[d], im.IntModel(P[d]), Tok(P[d]['vocab'])))   # one state per slot, like the C64
     rng = im.Xorshift(12345); lines = [l for l in script if l != 1]
-    cur = None; day = 0; nl = 0; want = None; fed = None
+    cur = None; day = 0; nl = 0; want = None; fed = None; name = cand = ''   # the name in the diary, as the C64 keeps it
     ok = nfed = nsmp = 0; bad = []; text = []
     for i, v in enumerate(log):
         if v & 0x8000:                                   # a sample: replay it, then carry on with the C64's choice
@@ -42,16 +42,23 @@ def check(reu, models, lexdir, script, verbose=False):
             else: bad.append(f'log {i}: sampled {tk.vocab[t]!r}, the model says {tk.vocab[w]!r}')
             if seeds[nsmp] != rng.x: bad.append(f'log {i}: random state {seeds[nsmp]:08x}, the model says {rng.x:08x}')
             nsmp += 1; text.append(tk.vocab[t])
+            if tk.vocab[t] == '<name>' and cand: name, cand = cand, ''     # "i am x": x counts once the answer says the name
         elif v >> 8 == 0x40:
             cur = v & 0xFF; text.append(f'\n[{dirs[cur]}] ')
         elif v == 0x6000:                                # a typed line starts
-            words, cls = L.line(lines[nl]); nl += 1
+            ws = lex.normal(lines[nl]); name, cand = L.facts(ws, name)
+            words = L.spell(ws, name); cls = L.route(words); nl += 1
             want = [cls, words]; text.append(f'\n> {" ".join(words)}')
         elif v >> 8 == 0x50:
             if want is None or v & 0xFF != want[0]: bad.append(f'log {i}: picked class {v & 0xFF}, lex.py says {want and want[0]}')
             day = want[0] if want[0] < nday else day; want.append(day); fed = []
         elif v < 0x200:
-            p, m, tk = nets[cur]; m.step(v)
+            p, m, tk = nets[cur]
+            if tk.vocab[v] == '<d>':                     # a dream: its network was drawn by chance, like this
+                k = nday + mk16.NIGHT_DRAW[(rng.next() >> 24) & 7]
+                if cur != k: bad.append(f'log {i}: dream by {dirs[cur]}, the draw says {dirs[k]}')
+                text.append(f'\n[{dirs[cur]}, drawn] ')
+            m.step(v)
             if sums[nfed] != checksum(m.h): bad.append(f'log {i}: hidden state checksum differs after {tk.vocab[v]!r}')
             nfed += 1
             if fed is not None:                          # the pieces of a typed line: <u> ... <c>

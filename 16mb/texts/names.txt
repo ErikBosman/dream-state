@@ -1,0 +1,58 @@
+# First names the spelling help leaves as they are (the 16 MB version). Used by 16mb/tools/lex.py:
+# a name that is not in the dictionary yet comes after its words, so a typing mistake still goes to the
+# common word; and "i am x" / "i'm x" takes x as a name when x is one of these, even if x is a word.
+# Left out on purpose: names that are also words people say about themselves ("i'm frank", "i'm lucky"),
+# and three-letter names one typing mistake away from a word ("amy" for "any", "ned" for "need").
+aaron abigail adam adele adrian agnes agnieszka ahmed aidan aisha akira alain alan albert alberto
+alejandro alessandro alessia alex alexander alfie alfred alice alison amanda amara amelia amelie
+amir anastasia anders andrea andreas andrew andy angela angelina angus anita anja anke anna anne
+annie annika anouk anthony antoine anton antonio archie arjun arnold arthur astrid audrey aurelie
+austin barbara barry beatrice beatriz becky belinda bella ben benedikt benjamin benoit bernadette
+bernard beth bethany betty beverly billy birgit bjorn bob bobby boris brad bradley bram brandon
+brenda brendan brian bridget brigitte britt brittany bruce bryan callum calvin cameron camilla
+camille carl carla carlos carmen carol caroline carolyn cassandra catherine cecilia celine charles
+charlie charlotte chelsea cheryl chiara chloe chris christina christine christoph
+christophe christopher cindy claire clara clarence claudia colin colleen connie connor craig curtis
+cynthia daan daisy dale damian daniel danielle danny daphne darlene darren dave david dean debbie
+deborah debra declan deepak denise dennis derek diana diane diego dieter dirk dmitri dominic don
+donald donna doris dorothy douglas duncan dylan ebba eddie edgar edith edward edwin eileen elaine
+eleanor elena elias elif elijah eliza elizabeth elke ella ellen ellie elliot elliott elodie eloise
+elsa elsie emily emma emre enzo eric erica ernst esther ethan ethel eugene evan eve evelyn evie
+fatima federica felix femke fergus fernando finley finn fiona fleur florence florian floris frances
+francesca francesco francis francois fred freddie frederick freja freya frieda frits fritz gabi
+gabriel gareth gary gavin gemma geoffrey george georgia gerald geraldine gerhard gerrit gert gianni
+gilbert gillian gina giorgia giovanni gisela giulia giuseppe glen gloria goran gordon graham grant
+gregory greta guillaume gwen hannah hanneke hans harold harriet harrison harry harvey hassan hazel
+hector heidi heike heinz helen helena helga helmut henk henrik henry herbert hidde hilda hiro horst
+howard hugh hugo igor ilse imogen ines inge ingo ingrid irene irina isaac isabel isabella isabelle
+isla ivan jacob jacqueline jacques jake jakub james jamie jan jane janet janice jared jasmine jason
+jasper javier jean jeffrey jelle jennifer jenny jens jeremy jeroen jerome jerry jesse jessica jildou
+jill jimmy jo joan joanna joanne joao joel johan johanna johannes john johnny jonas jonathan joop
+joost jordan jorge jose joseph josephine joshua joyce juan judith judy julia julian julie julien
+juliet juliette justin jutta karen karim karin kasper katarzyna kate katherine kathleen kathryn
+katie katrin kayla kees keith kelly kenji kenneth kerry kerstin kevin kieran kim kimberly kirsty
+klaas klaus koen kofi kristen kristin krzysztof kurt kwame kyle lance lara larry lars lasse laura
+lauren laurent lawrence leah leila lena lenny leon leonard leonie lewis liam lieke lily linda
+lindsay linnea lisa lloyd logan lois lorenzo lorna lorraine lotte lou louis louise luca lucas lucia
+lucy luigi luis lukas luke luuk lydia lynn maarten mabel madeleine madison mads magda maggie magnus
+maja malcolm mandy manon manuel marco marcus marek margaret margaux maria marian marie marieke
+marilyn mario marion marjolein mark markus marloes marta martha martijn martin martina mary mason
+mathieu matilda matteo matthew matthias maureen maurice max megan mehmet melanie melissa merel
+michael michel michelle michiel mieke miguel mikael mike milan mildred millie miranda mitchell
+mohammed molly monica monika monique morgan moritz murray nadine nancy naomi natalie natasha
+nathalie nathan neil nicholas nick nicola nicolas nicole niels nienke nigel niklas nils nina noah
+nora norma norman olaf olga oliver olivia olivier omar ondrej oscar otto owen pablo pamela paolo
+pascal pat patricia patrick paul paula pauline pavel pawel pedro peggy penelope penny percy peter
+petra phil philip philipp philippe phoebe phyllis pierre piet pieter pilar piotr polly priscilla
+priya rachel rafael ralph randy rasmus ravi raymond rebecca reece reggie regina remco renate rex
+rhonda richard ricky rita robert roberta roberto robin robyn rodney roel roger roland ronald roos
+rory rosa rosalind rosemary rosie ross roxanne rupert russell rutger ruth ruud ryan sabine sabrina
+saga sakura sally sam samantha samir samuel sander sandra sanjay sanne sara sarah scarlett scott
+sean sebastian sebastien selina sergei sergio seth shane sharon sheila shirley sienna sigrid silke
+silvia simon sjaak sjoerd sofia solveig sonia sophia sophie spencer stanley stefan stefanie stefano
+stella stephanie stephen steve steven stijn stuart susan susanne susie suzanne sven svetlana sylvia
+sylvie tamara tanya tara tatiana terence teresa terry tessa teun theo theresa thierry thijs thomas
+tiago tiffany timothy tina tineke tobias toby todd tom tomasz tony tove tracy travis trevor tristan
+troy truus tyler ulrike ursula valentina valerie vanessa vera veronica veronique victor victoria
+vincent violet virginia vivian vladimir walter warren wayne wendy wes wesley whitney willem william
+wilma wolfgang wouter yasmin yuki yuri yusuf yvonne zach zachary zara zeynep zoran

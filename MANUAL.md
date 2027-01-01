@@ -1,6 +1,6 @@
 # DREAM STATE: manual
 
-Version **2027.2.0.0** (16 MB) and **2027.0.0.1** (1 MB)
+Version **2027.2.0.1** (16 MB) and **2027.0.0.2** (1 MB). What changed: see [versions](#versions).
 
 DREAM STATE is a small language model that lives in your Commodore 64. You type, it answers. When you
 leave it alone it falls asleep, and then it talks in its sleep. Everything happens inside the C64: the
@@ -11,7 +11,7 @@ Code, models and words were created by AI.
 
 There are two versions:
 
-| | **DREAM STATE 16** (2027.2.0.0) | **DREAM STATE** (2027.0.0.1) |
+| | **DREAM STATE 16** (2027.2.0.1) | **DREAM STATE** (2027.0.0.2) |
 |---|---|---|
 | REU | **16 MB** | 1 MB or more |
 | Networks | 20: 17 for the day, each with its own subject, and 3 for the night | 1 |
@@ -20,14 +20,14 @@ There are two versions:
 | Start | load the `.reu` file into the REU, then run the program | one disk, loads itself |
 | Extras | a sheep, now and then, while it sleeps | |
 
-Both answer at the same speed: about three word pieces per second.
+Both answer at the same speed: seven to eight word pieces per second on an Ultimate 64 with firmware 3.16.
 
 - [What you need](#what-you-need) · [Set up the Ultimate](#set-up-the-ultimate-once)
 - [Start DREAM STATE 16](#start-dream-state-16) · [Start the 1 MB version](#start-the-1-mb-version)
 - [Keys](#keys) · [Talk to it](#talk-to-it) · [The twenty networks](#the-twenty-networks-16-mb) ·
   [Typing mistakes](#typing-mistakes-16-mb) · [The diary](#the-diary-16-mb)
 - [Let it sleep](#let-it-sleep) · [When something goes wrong](#when-something-goes-wrong) ·
-  [Good to know](#good-to-know)
+  [Good to know](#good-to-know) · [Versions](#versions)
 
 ## What you need
 
@@ -89,7 +89,7 @@ switch it on.
 
 ## Keys
 
-The same in both versions.
+The same in both versions, except **F5**.
 
 | Key | What it does |
 |---|---|
@@ -97,13 +97,14 @@ The same in both versions.
 | **DEL** | rub out the last character |
 | **F1** | go to sleep now |
 | **F3** | breathing sound off or on |
+| **F5** | the name of the network at the left of the dotted line off or on (16 MB) |
 | **F7** | forget everything: your name and the talk so far (16 MB: the whole diary) |
 | any letter, SPACE or RETURN | wake it up while it sleeps |
 
 ## Talk to it
 
 Type in lower case and press RETURN. Short, simple English works best. The answer appears word by word,
-about three pieces per second.
+seven to eight pieces per second.
 
 | Say | What happens |
 |---|---|
@@ -113,7 +114,7 @@ about three pieces per second.
 | `what is my name?` | and it still knows it later |
 | `how fast are you` | the real speed it measured at the start |
 | `how much memory do you have` | the real size of your REU |
-| `what time is it` | the real time, if the Command Interface is on |
+| `what time is it` | the real time at that moment, if the Command Interface is on |
 | `tell me a story`, `tell me a joke` | it does its best |
 | `sing`, `beep`, `flash the screen` | it really does that |
 | `go to sleep`, `good night` | it falls asleep and starts to dream |
@@ -140,6 +141,7 @@ It never gives exactly the same talk twice, because every word is chosen with a 
 DREAM STATE 16 has twenty networks of the same size as the one in the 1 MB version. Seventeen are awake
 during the day, each with its own subject. Before it answers, a *network picker* reads your line and
 chooses the one that fits best. Its name appears at the left end of the dotted line, above your input.
+**F5** hides the name, and shows it again.
 
 | Network | Talks about | Try |
 |---|---|---|
@@ -172,7 +174,7 @@ The other three networks only dream: see [let it sleep](#let-it-sleep).
 
 ## Typing mistakes (16 MB)
 
-DREAM STATE 16 reads your line through a dictionary of 3551 words first. A word it doesn't know but that
+DREAM STATE 16 reads your line through a dictionary of 4272 words first. A word it doesn't know but that
 is one typing mistake away from a word it knows (a letter missing, one too many, one wrong, two swapped)
 becomes that word, the most common one if there are more. Some short forms become their words too:
 `u` is *you*, `r` is *are*, `pls` is *please*, `thx` is *thanks*, `im` is *i'm*.
@@ -184,8 +186,11 @@ When you press RETURN, your line moves up into the text window the way the netwo
 ▶ what's the capital of france
 ```
 
-Names and places stay as you typed them: the word after `my name is`, `call me`, `i'm` or `i am`, and
-everything after `i live in`, `i'm from` or `i come from`.
+Names stay as you typed them. 765 common first names are in the dictionary, from `aaron` and `anouk` to
+`zeynep` and `zoran`; the name in its diary stays wherever you type it; and so does the word after
+`my name is`, `call me`, `i'm` or `i am`. Places stay too: everything after `i live in`, `i'm from` or
+`i come from`. A name it doesn't know can still change in the middle of a line: `my friend zed` becomes
+`my friend red`.
 
 ## The diary (16 MB)
 
@@ -214,13 +219,15 @@ It falls asleep when you press **F1**, when you say good night, or when you do n
 **45 seconds**. The screen dims, it breathes softly and it starts to mumble. The dreams are made up on
 the spot, word by word, for as long as you let it sleep.
 
-In DREAM STATE 16 three networks take turns during the night, one dream each, in this order:
+In DREAM STATE 16 three networks dream during the night. Before every dream it draws lots: drift dreams half
+of the time, glitch and verse a quarter each. The brainwave, the waving line at the top, shows who is dreaming,
+also when **F5** has hidden the name:
 
-| Network | Dreams |
-|---|---|
-| **drift** | calm and slow: borders, cursors, doors in the bottom border, pieces of the day |
-| **glitch** | small nightmares and strange bugs: the reset button, a tape that won't stop |
-| **verse** | short poems, on more than one line |
+| Network | Dreams | Brainwave |
+|---|---|---|
+| **drift** | calm and slow: borders, cursors, doors in the bottom border, pieces of the day | slow, wide waves |
+| **glitch** | small nightmares and strange bugs: the reset button, a tape that won't stop | a stumbling square wave |
+| **verse** | short poems, on more than one line | a heartbeat |
 
 Every dream goes into the diary. Now and then a small sheep trots along the dotted line and jumps. It is
 counted at the top of its jump.
@@ -228,7 +235,8 @@ counted at the top of its jump.
 ![Asleep, with a sheep in mid-jump](docs/16mb-dream.png)
 
 **F3** switches the breathing off and on, also while it sleeps, without waking it. When it is off you see
-`mute` in the bottom right corner. Singing and beeping still work.
+`mute` in the bottom right corner. Singing and beeping still work. **F5** does the same for the name of the
+network on the dotted line.
 
 Press a letter to wake it up, and then ask `what did you dream`.
 
@@ -243,7 +251,7 @@ Press a letter to wake it up, and then ask `what did you dream`.
 | `read error` or `checksum error` | Load again. If it stays, load `dream-state.reu` from the Ultimate menu. |
 | `cpu 6510 @ 1 mhz ... slow` | Set *Turbo Control* to **U64 Turbo Registers** and *CPU Speed* to **48**. |
 | `no model in the reu` (1 MB version) | You started the program without its network. Start it from the disk. |
-| `unknown o'clock` | Set *Command Interface* to **Enabled** and start again. |
+| `unknown o'clock` | Set *Command Interface* to **Enabled**, then ask again. |
 | It answers about the wrong subject (16 MB) | Say it again with a clearer word in it. `why` and `tell me more` stay with the network of the last answer. |
 
 ## Good to know
@@ -254,3 +262,27 @@ Press a letter to wake it up, and then ask `what did you dream`.
 - DREAM STATE 16 uses the whole REU. The 1 MB version uses the first 750 KB. Whatever another program had
   there is overwritten.
 - Without the turbo it also runs, but very slowly: about 4 seconds for one piece of a word.
+- Asked how fast it is, DREAM STATE 16 sometimes says *three pieces of a word per second*. It learned that
+  before firmware 3.16, which made the REU faster; now it manages seven to eight.
+
+## Versions
+
+**2027.2.0.1** (16 MB)
+- **F5** hides or shows the name of the network on the dotted line.
+- Names stay as you type them: 765 first names in the dictionary, and the name in the diary wherever it
+  stands. `my friend fred` no longer becomes `my friend red`.
+- 55 words the spelling help used to change although they were right now stay: `close the window` no longer
+  becomes `closet the windows`.
+- `what time is it` asks the Ultimate at that moment. It used to give the time at which the program started.
+- A dream line starts with its first word: the small `z` in front of it is gone.
+- At night the dreaming network is drawn by lot for every dream, instead of a fixed order.
+- The brainwave has a shape of its own for each night network: slow waves, a stumbling square wave, a heartbeat.
+- It needs its own REU file: a diary saved with 2027.2.0.0 can't be loaded into it.
+
+**2027.0.0.2** (1 MB)
+- `what time is it` asks the Ultimate at that moment, not at the start.
+- A dream line starts with its first word: the small `z` in front of it is gone.
+
+**2027.2.0.0** (16 MB): the first version with twenty networks, the spelling help, the diary and the sheep.
+
+**2027.0.0.1** (1 MB): the breathing switch on F3, the `?` key, the aligned `ok` column.

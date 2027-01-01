@@ -25,23 +25,24 @@ Created by AI: code, models, training text and manual.
 
 There are two versions:
 
-- **DREAM STATE 16** (2027.2.0.0) fills a 16 MB REU with **twenty** of those networks. Seventeen are awake
+- **DREAM STATE 16** (2027.2.0.1) fills a 16 MB REU with **twenty** of those networks. Seventeen are awake
   during the day, each with its own subject: the C64, code, games, music, the demo scene, old computers,
   AI, space, nature, animals, food, feelings, daily life, sums, science, the world, and itself. A
   *network picker* reads your line and chooses who answers. A *spelling help* fixes your typing mistakes
   first. A *diary* in the REU keeps your name, what you like, your last 256 lines and its last 256 dreams.
-  At night three other networks take turns: calm dreams, small nightmares, and poems. And now and then a
+  At night three other networks dream, drawn by lot: calm dreams, small nightmares, and poems. And now and then a
   sheep jumps over the dotted line.
-- **DREAM STATE** (2027.0.0.1) is the original: one network in 1 MB, on one disk that loads itself. It
+- **DREAM STATE** (2027.0.0.2) is the original: one network in 1 MB, on one disk that loads itself. It
   knows a bit about itself, old computers and dreams.
 
-Both think equally fast: about three word pieces per second.
+Both think equally fast: seven to eight word pieces per second on an Ultimate 64 with firmware 3.16.
 
 ![Asleep, with a sheep in mid-jump](docs/16mb-dream.png)
 
 *DREAM STATE 16 asleep, in the emulator. The name at the left of the dotted line is the network that is
-talking: at night that is drift, glitch or verse. This is glitch, and the sheep it dreams about is jumping over
-the line right under its words. It is counted at the top of its jump.*
+dreaming, drawn by lot for every dream: drift, glitch or verse. This is the moment glitch takes over from drift:
+its line is still empty, and at the right end of the brainwave at the top, drift's slow waves turn into
+glitch's stumbling square wave. The sheep is counted at the top of its jump.*
 
 ## Start
 
@@ -63,8 +64,8 @@ the line right under its words. It is counted at the top of its jump.*
 **The [manual](MANUAL.md) has the details:** keys, things to say, the twenty networks, keeping the diary,
 and what to do when something goes wrong.
 
-Keys: **F1** sleep, **F3** breathing sound off/on, **F7** forget everything. Leave it alone for 45 seconds
-and it starts to dream. Any letter wakes it up.
+Keys: **F1** sleep, **F3** breathing sound off/on, **F5** network name off/on (16 MB), **F7** forget
+everything. Leave it alone for 45 seconds and it starts to dream. Any letter wakes it up.
 
 ## How it works, in plain words
 
@@ -99,13 +100,14 @@ speeds and a map of the memory.
 
 ### DREAM STATE 16: twenty networks, one at a time
 
-One network as big as 16 MB would be far too slow: every word piece would mean reading all 16 MB, about seven
-seconds. So DREAM STATE 16 keeps twenty networks of the original size, and only one of them thinks at a time.
+One network as big as 16 MB would be far too slow: every word piece would mean fetching 12 MB from the REU and
+12.6 million multiplications, about seven seconds. So DREAM STATE 16 keeps twenty networks of the original size, and only one of them thinks at a time.
 Before a network reads your line, two quick helpers read it first:
 
-1. **The spelling help** looks up every word in a dictionary of 3551 words. A word that is one typing
+1. **The spelling help** looks up every word in a dictionary of 4272 words. A word that is one typing
    mistake away from a known word becomes that word. `whats the capitl of frnace` becomes
-   `what's the capital of france`.
+   `what's the capital of france`. Names stay as they are: 765 first names are in the dictionary, and so is
+   the name you told it.
 2. **The network picker** scores the words and word pairs of the line for each of the seventeen day
    networks, and picks the highest score. Here it picks **world**. For a line like `why` it picks nobody,
    and the network that answered last goes on.
@@ -115,7 +117,7 @@ Before a network reads your line, two quick helpers read it first:
 
 ```mermaid
 flowchart LR
-    you([your line]) --> spell[spelling help:<br/>3551 words]
+    you([your line]) --> spell[spelling help:<br/>4272 words]
     spell --> pick[network picker]
     pick -- "world" --> net[one of 17<br/>day networks]
     reu[(REU 16 MB:<br/>20 networks)] --> net
@@ -130,9 +132,9 @@ flowchart LR
 | Weights | 20 × 729,088 of 8 bits | 729,088 of 8 bits |
 | Vocabulary | 512 word pieces per network | 512 word pieces |
 | Read from the REU | 208 KB for every word piece | the same |
-| Speed on an Ultimate 64 at 48 MHz | 0.32 seconds per word piece, about 3 per second | the same |
+| Speed on an Ultimate 64 at 48 MHz (firmware 3.16) | 0.13 seconds per word piece, 7 to 8 per second | the same |
 | Speed on a C64 at 1 MHz | about 4 seconds per word piece (measured in an emulator) | the same |
-| Spelling help | 3551 words, fixes one typing mistake per word | none |
+| Spelling help | 4272 words (765 of them names), fixes one typing mistake per word | none |
 | Network picker | 8192 × 18 weights of 8 bits, right on 98% of unseen test lines | none |
 | Diary | name, likes, home, 256 lines, 256 dreams, the sheep | name and the last dream |
 | Training | about 24 minutes per network on one CPU core | 12 minutes on four CPU cores |
@@ -187,12 +189,14 @@ Switch on warp mode while it loads and thinks, and switch it off to type.
 **Can I use an old Commodore REU?**
 Only if it was expanded to 1 MB or more. The network is 750 KB, and the biggest original, the 1750, has 512 KB.
 
-**48 MHz, and still only three word pieces per second?**
-Two thirds of the time goes into waiting for the REU. It hands over 1 byte per microsecond, no matter how fast
-the CPU is, and every word piece needs 208 KB. At 1 MHz, the same word piece takes 4 seconds.
+**48 MHz, and still only eight word pieces per second?**
+Every word piece needs 208 KB from the REU and 207,000 multiplications. With firmware 3.16 the REU hands over
+3.5 MB per second in turbo mode, so the fetching takes about 58 ms and the sums about 55 ms. At 1 MHz, the same
+word piece takes 4 seconds. Before the update to firmware 3.16 we measured 1 byte per microsecond from the REU,
+and 0.32 seconds per word piece.
 
 **Why does the 1 MB version use only 1 MB of the 16 MB in the REU?**
-For the same reason. A network that fills all 16 MB would need 7 seconds or more for every word piece. That's
+For the same reason. A network that fills all 16 MB would need about seven seconds for every word piece. That's
 why DREAM STATE 16 fills the 16 MB with twenty small networks instead of one big one, plus things it only has to
 look up: the dictionary, the network picker and the diary. Only one network thinks at a time, so it is just as
 fast as the 1 MB version.
@@ -234,7 +238,8 @@ something that isn't in there and it says what sounds likely.
 
 **Does it understand typing mistakes?**
 DREAM STATE 16 does, most of the time: its spelling help changes a word it doesn't know into the most common
-known word that is one typing mistake away, and it shows you the line as it read it. The 1 MB version hardly
+known word that is one typing mistake away, and it shows you the line as it read it. Names stay as you typed
+them: it knows 765 first names, and it never changes the name you told it. The 1 MB version hardly
 understands them. It cuts a word it doesn't know into parts that it has never seen together. We tried `helo`
 five times: it gave five odd answers and never once said hello.
 
@@ -274,7 +279,7 @@ No, it talks on the screen. What you do hear is the SID: it breathes, beeps and 
 
 **Are the dreams stored somewhere?**
 They are made up on the spot, word by word. In the 1 MB version by the same network that talks to you; in
-DREAM STATE 16 by three networks that only dream: drift, glitch and verse, one dream each, in turns. DREAM
+DREAM STATE 16 by three networks that only dream: drift, glitch and verse, one of them drawn by lot for every dream. DREAM
 STATE 16 writes every dream into its diary afterwards.
 
 **Does it really remember its dreams?**
@@ -300,7 +305,8 @@ You don't need a graphics card: a network takes 12 to 25 minutes on an ordinary 
 
 **Can I make the network bigger?**
 Not without changing the program, because that is written for 256 cells. And it gets slower quickly: twice as
-many cells means four times as many weights to fetch, so more than a second for every word piece.
+many cells means four times as many weights to fetch and to multiply, so about half a second for every word
+piece.
 
 **Can I change the green?**
 Yes: `C_BRIGHT` and `C_DIM` in [`src/main.asm`](src/main.asm), [`src/boot.asm`](src/boot.asm) and

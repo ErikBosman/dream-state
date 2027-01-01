@@ -19,8 +19,10 @@ from test import Vice, PRG
 
 REU = os.path.join(ROOT, 'dist', '16mb', 'dream-state-16mb.reu')
 CHAT = ['hello', 'my name is alex', 'whats the capitl of frnace', 'why', 'i like pizza', 'what is 7 plus 5',
-        'tell me about the sid chip', 'do you remember', 1, 'what did you dream', 'what do you know about me',
-        'what did we talk about']
+        'tell me about the sid chip', 'my friend fred likes cats', 'call me zed', 'zed is back', 'do you remember', 1,
+        'what did you dream', 'what do you know about me', 'what did we talk about']
+# fred: a name from texts/names.txt (the spelling help would make it "red"); zed: no name it knows (it would
+# make it "red" too), but the name in the diary by then, so it stays. check16 checks the words fed.
 SHORT = ['hello', 'my name is alex']
 
 def screen(v, rows=range(25)): return [''.join(chr(c) if 32 <= c < 127 else ' ' for c in v.ram[0xC000 + 40 * r:][:40]).rstrip() for r in rows]
@@ -35,7 +37,7 @@ def diary(img):
     s = lambda o: f[o + 1:o + 1 + f[o]].decode('latin-1')
     return dict(sig=f[:8], lines=f[8] | f[9] << 8, dreams=f[10] | f[11] << 8, name=s(20), like=s(36), home=s(60))
 
-def session(tmp, lines, dreams):
+def session(tmp, lines, dreams, name='alex'):
     v, prg = scripted(tmp, lines)
     if not v.ok: return False, 'the script did not finish', None
     reu = os.path.join(tmp, 'reu.out'); open(reu, 'wb').write(v.reu)
@@ -43,13 +45,13 @@ def session(tmp, lines, dreams):
     out = io.StringIO()
     with contextlib.redirect_stdout(out): good = check16.check(reu, build16.MODELS, build16.LEX, lines)
     d = diary(v.reu); n = sum(1 for l in lines if l != 1)
-    facts = d['sig'] == b'DIARY16!' and d['lines'] == n and d['name'] == 'alex' and d['dreams'] >= dreams
+    facts = d['sig'] == b'DIARY16!' and d['lines'] == n and d['name'] == name and d['dreams'] >= dreams
     msg = ' | '.join(out.getvalue().strip().split('\n')[:6]) + f' | diary: {d["lines"]} lines, {d["dreams"]} dreams, name {d["name"]!r}, likes {d["like"]!r}'
     open(os.path.join(ROOT, 'build16', f'screen-{len(lines)}.txt'), 'w').write('\n'.join(screen(v)) + '\n')
     return good and facts, msg, v
 
 def t_chat(tmp):
-    ok, msg, v = session(tmp, CHAT, 4)
+    ok, msg, v = session(tmp, CHAT, 4, 'zed')
     return ok and v is not None and diary(v.reu)['like'] == 'pizza', msg
 def t_short(tmp):
     ok, msg, v = session(tmp, SHORT, 0)

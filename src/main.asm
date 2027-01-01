@@ -525,11 +525,7 @@ dream_mode
         sta sdone
 _dl     lda #C_DIM
         sta pcol
-        jsr newline
-        lda #5                  ; small z
-        jsr print_char
-        lda #' '
-        jsr print_char
+        jsr newline             ; a dream line starts with its first word, nothing before it
         lda #<TOK_D
         ldx #>TOK_D
         jsr feed
@@ -987,6 +983,7 @@ print_dreamt
         rts
 
 print_time
+        jsr uci_time            ; ask the Ultimate now: the time of this moment, not of the start
         lda TIMEB+19            ; uci_time leaves a flag here: 1 = valid
         cmp #1
         beq +
