@@ -113,4 +113,4 @@ Press a letter to wake it up, and then ask `what did you dream`.
 - More questions? See the [FAQ](README.md#faq) and [how it works](HOW-IT-WORKS.md).
 - It remembers the talk only until you press F7, restart it or switch off.
 - It uses the first 750 KB of the REU. Whatever another program had there is overwritten.
-- Without the turbo it also runs, but very slowly: about 15 seconds for one piece of a word.
+- Without the turbo it also runs, but very slowly: about 4 seconds for one piece of a word.

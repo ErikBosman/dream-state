@@ -52,13 +52,13 @@ class Tok:
     def __init__(self, vocab):
         self.vocab = vocab if isinstance(vocab, list) else json.load(open(vocab))
         self.id = {s: i for i, s in enumerate(self.vocab)}
-        self.maxlen = max(len(s) for s in self.vocab[len(SPECIALS):])
+        self.maxlen = max(len(s) for s in self.vocab if s not in SPECIALS)
     def encode_text(self, s):
         out = []; i = 0
         while i < len(s):
             for L in range(min(self.maxlen, len(s) - i), 0, -1):
                 t = s[i:i + L]
-                if t in self.id and self.id[t] >= len(SPECIALS):
+                if t in self.id and t not in SPECIALS:
                     out.append(self.id[t]); i += L; break
             else:
                 i += 1          # character outside the alphabet: dropped
