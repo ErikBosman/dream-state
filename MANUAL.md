@@ -37,8 +37,8 @@ A firmware update can switch the REU off. If DREAM STATE says there is no RAM ex
 
 1. Mount `dream-state.d81` in drive A. If the Ultimate asks *Change drive type to 1581?*, choose **OK**.
 2. Type `LOAD"*",8,1` and then `RUN`.
-3. The first time, the disk moves the network into the REU. This takes about two minutes; a bar shows
-   how far it is.
+3. The first time, the disk moves the network into the REU. On an Ultimate 64 this takes about 70 seconds;
+   a bar shows how far it is.
 
 After that the network stays in the REU until you switch the machine off, so the next start takes only
 a few seconds. Hold **SPACE** at the start to load it from the disk again anyway.
@@ -110,6 +110,7 @@ Press a letter to wake it up, and then ask `what did you dream`.
 
 - It is tiny: 729,088 weights of 8 bits each. A modern chatbot has many billions. It knows small talk
   about itself, old computers and dreams. Ask about other things and it improvises, sometimes nonsense.
+- More questions? See the [FAQ](README.md#faq) and [how it works](HOW-IT-WORKS.md).
 - It remembers the talk only until you press F7, restart it or switch off.
 - It uses the first 750 KB of the REU. Whatever another program had there is overwritten.
 - Without the turbo it also runs, but very slowly: about 15 seconds for one piece of a word.
