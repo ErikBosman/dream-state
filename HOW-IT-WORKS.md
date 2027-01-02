@@ -32,7 +32,7 @@ of the network in this repository, and the code is the code that runs.
 21. [The spelling help](#21-the-spelling-help)
 22. [The diary](#22-the-diary)
 23. [The night, and the sheep](#23-the-night-and-the-sheep)
-24. [Training twenty networks](#24-training-twenty-networks)
+24. [Training twenty-one networks](#24-training-twenty-one-networks)
 25. [Testing DREAM STATE 16](#25-testing-dream-state-16)
 26. [Version 2027.3: faster, and aware of the time](#26-version-20273-faster-and-aware-of-the-time)
 
@@ -864,7 +864,7 @@ first sheep enters at the left and walks one pixel per frame, with two frames of
 middle it makes a big jump of 12 pixels, and at the top of the jump it is counted in the diary. After it leaves
 on the right, the next one comes 15 to 20 seconds later. When it wakes up, the sheep disappears.
 
-## 24. Training twenty networks
+## 24. Training twenty-one networks
 
 The training texts in [`16mb/texts/`](16mb/texts) are written in a small template language. A file has
 *intents*: questions with several wordings, answers with several wordings, and what may follow, like `why` or
@@ -901,21 +901,24 @@ but the numbers can't be compared across texts: a text that says things in fewer
 
 | Network | Surprise | `K` | | Network | Surprise | `K` |
 |---|---:|---:|---|---|---:|---:|
-| self | 0.333 | 40 | | animals | 0.285 | 40 |
-| machine | 0.246 | 40 | | food | 0.279 | 40 |
-| code | 0.284 | 40 | | heart | 0.310 | 38 |
-| games | 0.272 | 40 | | life | 0.280 | 40 |
-| music | 0.333 | 40 | | numbers | 0.412 | 56 |
-| demo | 0.296 | 40 | | science | 0.252 | 40 |
-| history | 0.233 | 40 | | world | 0.290 | 44 |
-| mind | 0.273 | 40 | | drift | 0.804 | 30 |
-| space | 0.231 | 40 | | glitch | 0.595 | 30 |
-| nature | 0.270 | 40 | | verse | 1.132 | 34 |
+| self | 0.435 | 40 | | food | 0.363 | 40 |
+| machine | 0.331 | 40 | | heart | 0.409 | 38 |
+| code | 0.370 | 40 | | life | 0.399 | 40 |
+| games | 0.384 | 40 | | numbers | 0.487 | 56 |
+| music | 0.410 | 40 | | science | 0.321 | 40 |
+| demo | 0.378 | 40 | | world | 0.384 | 44 |
+| history | 0.313 | 40 | | drift | 0.805 | 30 |
+| mind | 0.350 | 40 | | glitch | 0.631 | 30 |
+| space | 0.308 | 40 | | verse | 0.981 | 34 |
+| nature | 0.327 | 40 | | echo | 0.991 | 30 |
+| animals | 0.331 | 40 | | | | |
 
 The night networks are meant to be surprising: a dream should not be predictable. Their numbers went up in
 2027.2.1.0 (drift was 0.602, glitch 0.493, verse 0.390), because their new texts can go on in many more ways.
-That is what made them dream the same things less often (section 23). Among the day networks, numbers
-is the hardest, because every sum has exactly one right answer and it is never the same one.
+That is what made them dream the same things less often (section 23). In 2027.3.0.0 the day networks went up
+too, by about a tenth (self was 0.333, machine 0.246): their answers now come with openings, remarks and
+times of day, so there is more to guess (section 26). Among the day networks, numbers is the hardest, because
+every sum has exactly one right answer and it is never the same one.
 
 ## 25. Testing DREAM STATE 16
 

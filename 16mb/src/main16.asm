@@ -1360,6 +1360,7 @@ init_vars
         dex
         bpl -
         jsr init_v
+        lda #0
         sta ZERO
         sta TIMEB+19
         lda #$ff
@@ -3213,7 +3214,7 @@ reu_fill                        ; the same C64 byte into the whole REU range
         rts
 
 ; ---------------------------------------------------------------- networks
-; switch_net: A = network 0-19. The hidden state of the one in use goes to its slot, this one's
+; switch_net: A = network 0-20. The hidden state of the one in use goes to its slot, this one's
 ; scales, biases and vocabulary come into $8e00-$afff and its state into HL/HH.
 switch_net
         cmp curnet
@@ -3280,6 +3281,12 @@ switch_net
         lda NETPH,x
         adc #>(SLOT_X >> 8)
         sta pX+1
+        ldx #0                  ; the reset gate does not look at h: its part stays 0 (the engine skips those rows)
+        txa
+-       sta DRL,x
+        sta DRH,x
+        inx
+        bne -
         jsr patch_all
         php                     ; its name on the dotted line (F5 in the IRQ draws it too)
         sei
@@ -3351,7 +3358,7 @@ states_clear
         bpl -
         rts
 
-; forget (F7): wipe the diary and every network's state, self starts again
+; forget (F8): wipe the diary and every network's state, self starts again
 forget  lda #<ZERO
         sta rg_c64
         lda #>ZERO
