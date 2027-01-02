@@ -192,7 +192,7 @@ of the network's own or one about the time of day. So the same question gets man
 
 ## Typing mistakes (16 MB)
 
-DREAM STATE 16 reads your line through a dictionary of 4272 words first. A word it doesn't know but that
+DREAM STATE 16 reads your line through a dictionary of 4727 words first. A word it doesn't know but that
 is one typing mistake away from a word it knows (a letter missing, one too many, one wrong, two swapped)
 becomes that word, the most common one if there are more. Some short forms become their words too:
 `u` is *you*, `r` is *are*, `pls` is *please*, `thx` is *thanks*, `im` is *i'm*.
@@ -329,8 +329,9 @@ The best dream is the longest one of the night. Then ask `what did you dream`.
 ## Versions
 
 **2027.3.0.0** (16 MB)
-- Faster: about ten word pieces per second instead of seven to eight. The networks learned to do without a third
-  of their work (the reset gate no longer looks at the cells), so the C64 skips those 65,536 multiplications.
+- Faster: about ten word pieces per second instead of seven to eight (calculated; **F6** shows the real speed).
+  The networks learned to do without a third of their work (the reset gate no longer looks at the cells), so the
+  C64 skips those 65,536 multiplications.
 - The answers are typed out letter by letter.
 - It knows the time of day: other greetings, remarks and advice in the morning, the afternoon, the evening and at
   night, and `good evening, alex.` at the start.

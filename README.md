@@ -110,7 +110,7 @@ One network as big as 16 MB would be far too slow: every word piece would mean f
 12.6 million multiplications, about seven seconds. So DREAM STATE 16 keeps twenty-one networks of the original size, and only one of them thinks at a time.
 Before a network reads your line, two quick helpers read it first:
 
-1. **The spelling help** looks up every word in a dictionary of 4272 words. A word that is one typing
+1. **The spelling help** looks up every word in a dictionary of 4727 words. A word that is one typing
    mistake away from a known word becomes that word. `whats the capitl of frnace` becomes
    `what's the capital of france`. Names stay as they are: 765 first names are in the dictionary, and so is
    the name you told it.
@@ -123,7 +123,7 @@ Before a network reads your line, two quick helpers read it first:
 
 ```mermaid
 flowchart LR
-    you([your line]) --> spell[spelling help:<br/>4272 words]
+    you([your line]) --> spell[spelling help:<br/>4727 words]
     spell --> pick[network picker]
     pick -- "world" --> net[one of 17<br/>day networks]
     reu[(REU 16 MB:<br/>21 networks)] --> net
@@ -138,9 +138,9 @@ flowchart LR
 | Weights | 21 × 729,088 of 8 bits (65,536 of each always 0) | 729,088 of 8 bits |
 | Vocabulary | 512 word pieces per network | 512 word pieces |
 | Read from the REU | 144 KB for every word piece | 208 KB |
-| Speed on an Ultimate 64 at 48 MHz (firmware 3.16) | 0.13 seconds per word piece, 7 to 8 per second | the same |
-| Speed on a C64 at 1 MHz | about 4 seconds per word piece (measured in an emulator) | the same |
-| Spelling help | 4272 words (765 of them names), fixes one typing mistake per word | none |
+| Speed on an Ultimate 64 at 48 MHz (firmware 3.16) | about 0.093 seconds per word piece, about 10 per second (calculated) | 0.13 seconds, 7 to 8 per second |
+| Speed on a C64 at 1 MHz | about 3 seconds per word piece | about 4 seconds (measured in an emulator) |
+| Spelling help | 4727 words (765 of them names), fixes one typing mistake per word | none |
 | Network picker | 8192 × 18 weights of 8 bits, right on 98% of unseen test lines | none |
 | Diary | name, likes, home, 256 lines, 256 dreams, the sheep | name and the last dream |
 | Training | about 24 minutes per network on one CPU core | 12 minutes on four CPU cores |
@@ -195,11 +195,12 @@ Switch on warp mode while it loads and thinks, and switch it off to type.
 **Can I use an old Commodore REU?**
 Only if it was expanded to 1 MB or more. The network is 750 KB, and the biggest original, the 1750, has 512 KB.
 
-**48 MHz, and still only eight word pieces per second?**
-Every word piece needs 208 KB from the REU and 207,000 multiplications. With firmware 3.16 the REU hands over
+**48 MHz, and still only eight to ten word pieces per second?**
+In the 1 MB version every word piece needs 208 KB from the REU and 207,000 multiplications. With firmware 3.16 the REU hands over
 3.5 MB per second in turbo mode, so the fetching takes about 58 ms and the sums about 55 ms. At 1 MHz, the same
 word piece takes 4 seconds. Before the update to firmware 3.16 we measured 1 byte per microsecond from the REU,
-and 0.32 seconds per word piece.
+and 0.32 seconds per word piece. DREAM STATE 16 skips a third of both (its reset gate doesn't look at the cells),
+which makes about 93 ms.
 
 **Why does the 1 MB version use only 1 MB of the 16 MB in the REU?**
 For the same reason. A network that fills all 16 MB would need about seven seconds for every word piece. That's
