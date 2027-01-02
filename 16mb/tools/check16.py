@@ -41,6 +41,8 @@ def check(reu, models, lexdir, script, verbose=False):
     rng = im.Xorshift(12345); lines = [l for l in script if l != 1]
     cur = None; day = 0; nl = 0; want = None; fed = None; name = cand = ''   # the name in the diary, as the C64 keeps it
     ring = [[''] * lex.NDAYW, 0, 0]                                           # its day words
+    mood = 0; slept = False                                                   # the mood of the day, 0 again after a night
+    TOD = ['<morn>', '<noon>', '<eve>', '<late>']                             # the time of day of a test: by turns
     ok = nfed = nsmp = 0; bad = []; text = []
     for i, v in enumerate(log):
         if v & 0x8000:                                   # a sample: replay it, then carry on with the C64's choice
@@ -57,6 +59,8 @@ def check(reu, models, lexdir, script, verbose=False):
         elif v == 0x6000:                                # a typed line starts
             ws = lex.normal(lines[nl]); name, cand = L.facts(ws, name)
             words = L.spell(ws, name); cls = L.route(words); nl += 1; ring = L.day_words(ring, words)
+            if slept: mood = 0; slept = False
+            mood = L.mood(mood, words)
             want = [cls, words]; text.append(f'\n> {" ".join(words)}')
         elif v >> 8 == 0x50:
             if want is None or v & 0xFF != want[0]: bad.append(f'log {i}: picked class {v & 0xFF}, lex.py says {want and want[0]}')
@@ -64,7 +68,7 @@ def check(reu, models, lexdir, script, verbose=False):
         elif v < 0x200:
             p, m, tk = nets[cur]
             if tk.vocab[v] == '<d>':                     # a dream: its network was drawn by chance, like this
-                k = nday + mk16.NIGHT_DRAW[(rng.next() >> 24) & 7]
+                k = nday + mk16.NIGHT_DRAW[(mood + 4) >> 1][(rng.next() >> 24) & 15]; slept = True
                 if cur != k: bad.append(f'log {i}: dream by {dirs[cur]}, the draw says {dirs[k]}')
                 text.append(f'\n[{dirs[cur]}, drawn] ')
             m.step(v)
@@ -74,7 +78,7 @@ def check(reu, models, lexdir, script, verbose=False):
                 fed.append(v)
                 if tk.vocab[v] == '<c>':
                     cls, words, net = want
-                    exp = [tk.id['<u>']] + tk.encode_text(' ' + ' '.join(words)) + [tk.id['<c>']]
+                    exp = [tk.id['<u>']] + tk.encode_text(' ' + ' '.join(words)) + [tk.id[TOD[nl & 3]], tk.id['<c>']]
                     if cur != net: bad.append(f'line {" ".join(words)!r}: answered by {dirs[cur]}, expected {dirs[net]}')
                     if fed != exp: bad.append(f'line {" ".join(words)!r}: fed {tk.decode(fed)!r}, expected {tk.decode(exp)!r}')
                     fed = None; want = None
@@ -83,7 +87,7 @@ def check(reu, models, lexdir, script, verbose=False):
     got, pos = day_words(img)
     if got != ring[0][:ring[1]] or pos != ring[2]: bad.append(f'day words in the diary {got} (next {pos}), lex.py says {ring[0][:ring[1]]} (next {ring[2]})')
     print(f'{len(log)} log entries: samples matched {ok} of {nsmp}, hidden states {nfed}, lines {nl} of {len(lines)}, '
-          f'day words {" ".join(got) or "none"}; {len(bad)} differences')
+          f'day words {" ".join(got) or "none"}, mood {mood}; {len(bad)} differences')
     for b in bad[:12]: print('  ' + b)
     if verbose: print(''.join(x if x.startswith(('\n', ' ')) or not x.startswith('<') else ' ' + x for x in text))
     return not bad and nl == len(lines) and nsmp > 0

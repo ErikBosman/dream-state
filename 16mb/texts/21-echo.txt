@@ -1,0 +1,75 @@
+# The fourth network of the night: it retells the day in dream form, and now and then it babbles in words
+# that do not exist. <said> is a line you typed, <name> your name, <like> what you like, <word> a name or a thing
+# you typed, <place> and <who> the story of this night.
+net echo
+kind night
+k 30
+
+$mumble
+mmh
+hmm
+bla
+what
+yes, yes
+
+$syl
+bli
+zo
+ra
+mu
+ko
+pel
+tri
+ga
+fen
+oo
+sna
+dur
+lo
+ki
+wub
+ne
+plo
+zir
+ta
+bo
+
+$made
+$syl$syl
+$syl$syl$syl
+$syl$syl
+$syl-$syl
+
+$retell
+you said <said>
+somebody said <said>
+<name> said <said>
+the screen said <said>
+i heard <said>
+the cursor said <said>
+
+$after
+and the words grew legs
+and every letter floated away
+but the sheep said it better
+and it echoed all night
+and i answered in $made
+and the border wrote it down
+and then it said it backwards
+but in a different voice
+and it rhymed with <word>
+
+* $retell, $after
+* $retell. {i|we} {laughed|nodded|did not understand}{, and it was fine|}
+* {again|once more} $retell{, and again|. over and over|}
+* $made. $made $made. {that means|in dream language that is} <word>
+* $made, said <who>{, and pointed at <place>|. i nodded|}
+* we talked about <word> and <word>{, and then about <like>|, in $made|}
+* <name> {asked|told} me about <like>{, but in $made|, and i drew it on the screen|}
+* {the day came back|the whole day came back|yesterday came back}. $retell
+* in <place> {every word|everything} was {$made|<word>}{, even <who>|}
+* $made $made{, $made|}... {i think that was|that must have been} <word>
+* $retell. {it meant|i think it meant} $made
+* {i repeated|i practised} <word> {until it sounded like|and it turned into} $made
+*h {someone|<who>|a voice} said <word>. {in dream language|backwards} that is $made
+*h <word>, <word>... {$made|i wrote it down|i kept it}. $retell

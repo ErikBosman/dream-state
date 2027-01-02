@@ -26,14 +26,15 @@ of the network in this repository, and the code is the code that runs.
 
 **Part two: DREAM STATE 16**
 
-18. [Twenty networks in 16 MB](#18-twenty-networks-in-16-mb)
+18. [Twenty-one networks in 16 MB](#18-twenty-one-networks-in-16-mb)
 19. [Changing networks](#19-changing-networks)
 20. [The network picker](#20-the-network-picker)
 21. [The spelling help](#21-the-spelling-help)
 22. [The diary](#22-the-diary)
 23. [The night, and the sheep](#23-the-night-and-the-sheep)
-24. [Training twenty networks](#24-training-twenty-networks)
+24. [Training twenty-one networks](#24-training-twenty-one-networks)
 25. [Testing DREAM STATE 16](#25-testing-dream-state-16)
+26. [Version 2027.3: faster, and aware of the time](#26-version-20273-faster-and-aware-of-the-time)
 
 ## 1. From letters to word pieces
 
@@ -577,7 +578,7 @@ Everything above holds for every network of DREAM STATE 16 too: the engine is th
 calculates exactly the same way. What is new is around it: twenty networks instead of one, a picker that
 chooses between them, a spelling help, a diary, and a sheep.
 
-## 18. Twenty networks in 16 MB
+## 18. Twenty-one networks in 16 MB
 
 A bigger network would be smarter, but it would also be slower, because every word piece needs almost every
 weight once: fetched from the REU and multiplied (sections 8 and 9). A network that fills 16 MB would need about
@@ -595,13 +596,15 @@ to know about food uses all of its weights for food.
 | `$008000` | the diary: facts, 256 bytes |
 | `$010000` | the diary: your last 256 lines, 64 bytes each |
 | `$014000` | the diary: the last 256 dreams, 128 bytes each |
-| `$020000` | the dictionary: 8192 words of 16 bytes (4272 used: 3551 words and 721 names) |
+| `$020000` | the dictionary: 8192 words of 16 bytes (4727 used: 4006 words and 721 names) |
 | `$040000` | the network picker: 8192 rows of 32 bytes (18 used) |
 | `$080000` | the spelling help: 16384 buckets of 32 bytes |
-| `$100000` | network 1, **self**: 768 KB |
-| `$1C0000` | network 2, **machine** |
-| ... | one every 768 KB |
-| `$F40000` | network 20, **verse**, up to `$FFFFFF` |
+| `$01C000` | the story of a night: 32 places and 32 companions (section 26) |
+| `$100000` | network 1, **self**: 728 KB |
+| `$1B6000` | network 2, **machine** |
+| ... | one every 728 KB, sometimes a few hundred bytes later (see below) |
+| `$F39000` | network 21, **echo**, up to `$FEEFFF` |
+| `$FF6000` | free: the tests write their log here |
 
 The program only starts when the header holds the *image version* it was built for: the version that last
 changed anything in the REU image. A version that only changes the program, like 2027.2.0.2, keeps the image
@@ -609,7 +612,7 @@ version of the one before (2027.2.0.1), so its REU file, and a diary saved with 
 makes sure the image really stayed the same: [`16mb/IMAGE`](16mb/IMAGE) holds the image version and a checksum
 of everything in the image but its header, and the build stops when they no longer match.
 
-Every network has the same 768 KB layout:
+Every network has the same 728 KB layout:
 
 | | |
 |---|---|
@@ -619,15 +622,15 @@ Every network has the same 768 KB layout:
 | `+$034000` | the groups: 32 rows |
 | `+$036000` | the word pieces: 512 rows |
 | `+$056000` | `X`: 512 rows of 768 |
-| `+$0B6000` | free, 40 KB (the tests write their log into the last one) |
 
-The twenty networks start at 1 MB, one after the other, and the last one ends exactly at the last byte of the
-16 MB. Every network starts at a multiple of 64 KB, so only the top byte of the address changes from one
-network to the next.
+Up to version 2027.2 there were twenty networks, each in a slot of 768 KB that started on a multiple of 64 KB,
+with 40 KB free at the end of each. To make room for a twenty-first, version 2027.3 packs them: each starts on a
+page (256 bytes) right after the one before. The program finds them in a table of their pages, `NETPL`/`NETPH`.
 
 **No row crosses a 512 KB line.** Real REUs had trouble with transfers that cross a 512 KB boundary (section 13).
 The Ultimate doesn't, but the builder checks it anyway: every 512 KB line inside a network falls exactly between
-two rows, at row 224 of `X` or at row 160 of the word pieces.
+two rows. Packed, that no longer happens by itself: the builder moves a network a few pages on where a line would
+cut a row of `X` (768 bytes), its cells or its part of the C64 memory. All twenty-one together moved 4 KB.
 
 ## 19. Changing networks
 
@@ -652,7 +655,7 @@ network ever sees the end of another network's sentence.
 
 The tables for sigmoid, tanh, the powers of *e* and the squares (section 3) are the same for every network. The
 product tables too: they depend only on the level, not on the weights. So the builder checks that they are
-identical in all twenty networks, and the program loads them once, at the start.
+identical in all twenty-one networks, and the program loads them once, at the start.
 
 ## 20. The network picker
 
@@ -706,7 +709,7 @@ line of six words that is 11 rows, less than a millisecond.
 
 ## 21. The spelling help
 
-Before the picker, the spelling help reads every word. If a word isn't in the dictionary of 4272 words, but one
+Before the picker, the spelling help reads every word. If a word isn't in the dictionary of 4727 words, but one
 typing mistake away from a word that is, it is replaced. One typing mistake means: a letter missing (`helo`), a
 letter too many (`helllo`), a wrong letter (`hallo`), or two letters swapped (`hlelo`).
 
@@ -723,7 +726,7 @@ which mistake it was:
 | `hallo` | letter 2 | `hello` | letter 2 | a wrong letter |
 | `hlelo` | letter 2 (`l`) | `hello` | letter 3 (`l`) | two letters swapped |
 
-The builder did the dictionary side in advance: all 4272 words and their deletions, 25,968 of them, in a table
+The builder did the dictionary side in advance: all 4727 words and their deletions, 28,338 of them, in a table
 of 16,384 buckets in the REU. A bucket is chosen with the same kind of hash as in the picker, and holds up to five
 entries of six bytes:
 
@@ -738,7 +741,7 @@ The words are numbered by how often they occur in the training texts. When more 
 number wins: `teh` could be `the` or `ten`, and `the` is more common. Short forms like `u` and `pls` are in the
 table as words of their own, with a pointer to their meaning.
 
-640 entries didn't fit in their full bucket and were left out. Which ones is decided with care: a word itself
+1080 entries didn't fit in their full bucket and were left out. Which ones is decided with care: a word itself
 always gets in, and pushes out a deletion of another word; the deletions of rare words go first. In version
 2027.2.0.0 the entries simply came in order, and whatever came last into a full bucket was left out, whole words
 too. 55 words weren't found as themselves, and were changed even when you typed them right: `close the window`
@@ -749,8 +752,8 @@ became `closet the windows`.
 ([`16mb/texts/names.txt`](16mb/texts/names.txt)): 721 new ones at its end, numbered after all the words, and
 44 that were in it already. Their own entries carry a 1, so the program can tell them from other words. Being
 last, a name never wins from a word: a typing mistake one step from `red` and from `fred` becomes `red`. A name
-may push the deletions of rare words out of a full bucket, not those of common ones. Seven names found no room:
-`chelsea`, `erica`, `janet`, `krzysztof`, `maarten`, `matthew` and `roos`. Left out on purpose are names that are
+may push the deletions of rare words out of a full bucket, not those of common ones. Three names found no room:
+`francis`, `janet` and `roos`. Left out on purpose are names that are
 also words (`bill`, `may`, `will`, `grace`), and short names that are one mistake away from too many words
 (`ian`, `joe`, `amy`, `eva`).
 
@@ -861,7 +864,7 @@ first sheep enters at the left and walks one pixel per frame, with two frames of
 middle it makes a big jump of 12 pixels, and at the top of the jump it is counted in the diary. After it leaves
 on the right, the next one comes 15 to 20 seconds later. When it wakes up, the sheep disappears.
 
-## 24. Training twenty networks
+## 24. Training twenty-one networks
 
 The training texts in [`16mb/texts/`](16mb/texts) are written in a small template language. A file has
 *intents*: questions with several wordings, answers with several wordings, and what may follow, like `why` or
@@ -898,21 +901,24 @@ but the numbers can't be compared across texts: a text that says things in fewer
 
 | Network | Surprise | `K` | | Network | Surprise | `K` |
 |---|---:|---:|---|---|---:|---:|
-| self | 0.333 | 40 | | animals | 0.285 | 40 |
-| machine | 0.246 | 40 | | food | 0.279 | 40 |
-| code | 0.284 | 40 | | heart | 0.310 | 38 |
-| games | 0.272 | 40 | | life | 0.280 | 40 |
-| music | 0.333 | 40 | | numbers | 0.412 | 56 |
-| demo | 0.296 | 40 | | science | 0.252 | 40 |
-| history | 0.233 | 40 | | world | 0.290 | 44 |
-| mind | 0.273 | 40 | | drift | 0.804 | 30 |
-| space | 0.231 | 40 | | glitch | 0.595 | 30 |
-| nature | 0.270 | 40 | | verse | 1.132 | 34 |
+| self | 0.435 | 40 | | food | 0.363 | 40 |
+| machine | 0.331 | 40 | | heart | 0.409 | 38 |
+| code | 0.370 | 40 | | life | 0.399 | 40 |
+| games | 0.384 | 40 | | numbers | 0.487 | 56 |
+| music | 0.410 | 40 | | science | 0.321 | 40 |
+| demo | 0.378 | 40 | | world | 0.384 | 44 |
+| history | 0.313 | 40 | | drift | 0.805 | 30 |
+| mind | 0.350 | 40 | | glitch | 0.631 | 30 |
+| space | 0.308 | 40 | | verse | 0.981 | 34 |
+| nature | 0.327 | 40 | | echo | 0.991 | 30 |
+| animals | 0.331 | 40 | | | | |
 
 The night networks are meant to be surprising: a dream should not be predictable. Their numbers went up in
 2027.2.1.0 (drift was 0.602, glitch 0.493, verse 0.390), because their new texts can go on in many more ways.
-That is what made them dream the same things less often (section 23). Among the day networks, numbers
-is the hardest, because every sum has exactly one right answer and it is never the same one.
+That is what made them dream the same things less often (section 23). In 2027.3.0.0 the day networks went up
+too, by about a tenth (self was 0.333, machine 0.246): their answers now come with openings, remarks and
+times of day, so there is more to guess (section 26). Among the day networks, numbers is the hardest, because
+every sum has exactly one right answer and it is never the same one.
 
 ## 25. Testing DREAM STATE 16
 
@@ -932,7 +938,73 @@ the Python version of the spelling help and the picker, and checks that the C64 
 to exactly the same network. Then it reads the diary from the REU: the name, what you like, the number of lines
 and dreams, and the eight day words, which must be the ones the Python version of `day_words` gives.
 
-In the last run, all 314 chosen word pieces, all 314 random numbers, all 428 checksums, all 14 lines and all five
+In the last run, all 419 chosen word pieces, all 419 random numbers, all 550 checksums, all 14 lines and all six
 draws of the night were right, and the diary held everything it should, down to its eight day words: *dream,
 france, pizza, sid, chip, friend, fred, cats*. Other tests check the messages without a REU, with a REU of 1 MB,
 and with a REU that holds no image, and that a second start finds the diary of the first and says *welcome back*.
+
+## 26. Version 2027.3: faster, and aware of the time
+
+**A gate that doesn't look back.** A GRU cell has three gates (section 2), and each one looks at the word piece
+and at the cells' own last state. For the *reset* gate, the look back turned out to be worth very little. In
+2027.3.0.0 the training keeps the reset gate's 65,536 weights on the cells at 0 from the first step to the last,
+and the engine skips those 256 rows of `U` altogether: it multiplies 512 rows instead of 768 for every word
+piece. The table that would hold their results is set to 0 every time a network comes in, so the gate sees only
+the word piece. With the same text and the same number of steps, a test training reached the same surprise with
+and without those rows (animals 0.270 against 0.270, drift 0.852 against 0.852).
+
+By the numbers of section 8, this takes a third off the largest parts of the work:
+
+| | 2027.2 | 2027.3 |
+|---|---:|---:|
+| fetching rows from the REU | 208,000 bytes, 66 ms | 142,000 bytes, 45 ms |
+| the inner loop | 207,000 products, 55 ms | 142,000 products, 38 ms |
+| the rest | 10 ms | 10 ms |
+| **one word piece** | **about 130 ms (measured)** | **about 93 ms (calculated)** |
+
+About ten and a half word pieces a second, instead of seven and a half. The 1 MB version keeps its full engine;
+the change is switched on only for the 16 MB build.
+
+**Twenty-one slots.** The fourth night network, *echo*, needed a slot of its own. A slot is 728 KB and 20 of them
+sat on 768 KB boundaries, which left no room. Now the slots are packed one after the other, each starting on a
+page, with the rule of section 18: no transfer may cross a 512 KB line of the REU. The
+packer in [`16mb/tools/mk16.py`](16mb/tools/mk16.py) moves a slot up a page at a time until every row of `U`, `CW`,
+`WW` and `X`, the RAM image and the state each lie on one side of every line. The program finds each slot in two
+small tables of REU pages.
+
+**The time of day.** The Ultimate's clock gives the hour, and every line you type now ends with one of four
+word pieces: *morning* (5 to 12), *afternoon* (12 to 18), *evening* (18 to 23) or *late* (23 to 5). The training
+texts put one of these after nine in ten questions, and some answers only go with one of them: *it's late. the
+screen is the brightest thing in the room* only comes after *late*. So the time is simply part of what the
+network reads. The greeting at the start uses it too.
+
+**The day shapes the night.** The dictionary has two more marks: scary words (*storm*, *monster*, *afraid*)
+and happy ones (*party*, *music*, *friends*). Each one moves the mood of the day a step, from -4 to 4. The lot
+for each dream (section 23) now comes from one of five rows of sixteen: the more uneasy the day, the more
+often glitch dreams (seven times in sixteen); the happier, the more often verse (six times in sixteen). After waking, the mood is calm again.
+
+**A story for the night.** When it falls asleep, DREAM STATE 16 draws a place and a companion from two lists of
+32 each ([`16mb/texts/story.txt`](16mb/texts/story.txt)). The night networks learned two more word pieces,
+`<place>` and `<who>`, and the program writes the story's place and companion where a network chooses them, just
+as it writes a day word for `<word>` (section 23). So they come back in dream after dream.
+
+**Whispering.** While it sleeps you can type. RETURN whispers the first word: the next dream begins with
+`<d>` and then `<hear>`, and the word you whispered takes that place. The night networks learned what to do after
+`<hear>`: echo repeats it in syllables, the others weave it in.
+
+**The morning report and the diary file.** On waking it says when it slept, how many dreams and sheep there
+were, and the longest dream of the night. Then the diary, all 80 KB of it from `$008000`, goes to a file on the
+USB stick through the Ultimate's command interface (`SAVE_REU`, and `LOAD_REU` at the next start when the REU
+diary is empty). The program tries a few folders (`/USB1/DREAMS` first, then `/USB0/DREAMS`, the sticks themselves and the SD
+card), and gives up after 15 seconds if the interface doesn't answer.
+
+**The typewriter.** Answers now appear letter by letter. The printing routines put letters into a queue of 256,
+and the interrupt, fifty times a second, takes one, two or four letters out, depending on how full it is. Any key
+empties it at once. Night mode (**F7**) shows a second screen with only the line being dreamt and the brainwave,
+copied there by the same interrupt.
+
+**Testing it.** The test script of section 25 now also checks the time-of-day piece of every line (the test
+build takes morning, afternoon, evening and late in turns), the mood of the day, and the lot drawn from the right
+row. It caught two mistakes in the new code before they got anywhere: the byte used to clear every network's
+state was not 0, so each network started from a little noise, and the reset gate's results were left over from
+whatever had been in that memory, since the engine no longer wrote them.

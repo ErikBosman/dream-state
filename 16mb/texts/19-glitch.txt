@@ -254,3 +254,12 @@ a single bit
 * i opened $place and it was full of $bug
 * every sprite in $place {is|was} called <word> and none of them {answer|answered}
 * $scare and $scare and $scare, {all in one night|one after the other|in that order|all at once}
+
+# The story of the night: <place> and <who> stay the same all night.
+* <who> {got stuck|froze|started to flicker} in <place>{ again|, one pixel at a time|}. &bug. &bug
+* <place> {turned into|was full of|leaked} $glitch{, and <who> pressed reset|. <who> did not notice|}
+* {i ran|i scrolled|i loaded} {through|into|out of} <place>, but <who> was {upside down|in the wrong colours|made of error messages}
+* <who> typed {run|load|<word>} {in|into} <place> and the screen said $bug
+*h a voice typed <word> into me. {syntax error|i could not parse it|it came out backwards}... $bug
+*h {<word>|<word>, <word>} {blinked|flashed|scrolled} {across|over} the border{ and would not stop|. please don't|}
+*h {someone|<who>} {shouted|whispered} <word>{ and everything crashed| and i lost a byte|}. $bug

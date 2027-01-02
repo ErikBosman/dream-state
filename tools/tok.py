@@ -11,7 +11,7 @@ import numpy as np
 SPECIALS = ['<e>', '<u>', '<c>', '<d>', '<w>', '<time>', '<mhz>', '<reu>', '<name>', '<dreamt>',
             '<beep>', '<sing>', '<sleep>', '<flash>']
 # only in the 16 MB version
-SPECIALS += ['<like>', '<home>', '<said>', '<topics>', '<olddream>', '<lines>', '<dreams>', '<sheep>', '<br>', '<word>']
+SPECIALS += ['<like>', '<home>', '<said>', '<topics>', '<olddream>', '<lines>', '<dreams>', '<sheep>', '<br>', '<word>', '<morn>', '<noon>', '<eve>', '<late>', '<place>', '<who>', '<hear>']
 ALPHA = "abcdefghijklmnopqrstuvwxyz0123456789 .,?!'-:\"*+=<>"
 VOCAB = 512
 SPLIT = re.compile('(' + '|'.join(re.escape(s) for s in SPECIALS) + ')')

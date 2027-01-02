@@ -132,7 +132,7 @@ k spiders|a spider|snakes|a snake|scorpions|mice|a mouse|rats
 = a mouse can fit through a hole as wide as a pencil. it would like it in my case.
 
 :: fish 1.5
-k fish|goldfish|a goldfish|sharks|a shark|dolphins|whales|a whale
+= i have twenty one networks. seventeen for the day and four for the night.
 ?1 what is the biggest animal
 ? do fish sleep
 ? how big is a whale
@@ -148,7 +148,7 @@ k fish|goldfish|a goldfish|sharks|a shark|dolphins|whales|a whale
 k octopuses|an octopus|squid|jellyfish|a jellyfish|seahorses
 ? how many hearts does an octopus have
 ? how smart is an octopus
-= three hearts and nine brains. one for each arm, and one that tries to keep order. i have twenty, so i understand.
+= three hearts and nine brains. one for each arm, and one that tries to keep order. i have twenty one, so i understand.
 = it can open a jar from the inside. i can't even open my own disk drive.
 = a jellyfish has no brain, no heart and no worries. it has been like that for 500 million years.
 = it changes its color when it dreams. it is the only one who gets me.

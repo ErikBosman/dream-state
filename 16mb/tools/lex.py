@@ -29,6 +29,14 @@ someone alone bored way quiet late tired ill cold rich waiting minor major burni
 cheating ups god heaven religion soul blood stupidity anger fear fight loneliness sadness stress burnout headache boredom failure
 crush dating emptiness insomnia black blue red green cyan purple pink white brown yellow chinese dutch french german spanish english
 latin dividing freezing believing forth current end chatgpt""".split())   # key words that make no thing to dream of
+SCARY = set("""afraid scared scary fear fears monster monsters ghost ghosts spider spiders snake snakes dark darkness nightmare
+nightmares storm storms thunder lightning crash crashed horror death dying dead sad sadness angry anger broken lonely alone crying
+cry exam exams virus viruses sick ill hate pain hurt fight war worried worry stress panic shark sharks zombie zombies bats lost
+""".split())             # words that make the night more glitchy (4 in the spare byte)
+HAPPY = set("""happy happiness love loved lovely fun funny laugh laughing joy great nice beautiful sunshine sunny music sing song
+songs dance dancing friend friends birthday party cake chocolate rainbow rainbows flowers flower kitten kittens puppy puppies poem
+poems hug hugs smile holiday holidays beach summer kind kindness wonderful awesome cool sweet proud pizza cats dogs star stars
+""".split())             # words that make the night more poetic (8 in the spare byte)
 ALIASES = {'u': 'you', 'r': 'are', 'ur': 'your', 'pls': 'please', 'plz': 'please', 'thx': 'thanks', 'im': "i'm", 'dont': "don't",
            'cant': "can't", 'whats': "what's", 'wat': 'what', 'wut': 'what', 'y': 'why', 'luv': 'love', 'cuz': 'because', 'coz': 'because',
            'hoi': 'hello', 'hallo': 'hello', 'gday': 'hello', 'ya': 'you', 'yeh': 'yeah', 'ok': 'ok', 'k': 'ok', 'kk': 'ok', 'lol': 'lol'}
@@ -117,7 +125,17 @@ class Lex:
         return any(p == EXACT and c & 1 == 0 for p, c, i in s.lookup(w))
     def dream_word(s, w):
         """a name or a thing of the dictionary (1 or 2 in the spare byte), as the C64's day_words checks it"""
-        return 3 <= len(w) <= 15 and all('a' <= ch <= 'z' or ch == "'" for ch in w) and any(p == EXACT and c != 0 for p, c, i in s.lookup(w))
+        return 3 <= len(w) <= 15 and all('a' <= ch <= 'z' or ch == "'" for ch in w) and any(p == EXACT and c & 3 for p, c, i in s.lookup(w))
+    def mood(s, m, words):
+        """the C64's mood of the day (-4 .. 4) after a spelled line: down for every scary word, up for every happy one"""
+        for w in words:
+            if not (3 <= len(w) <= 15 and all('a' <= ch <= 'z' or ch == "'" for ch in w)): continue
+            for p, c, i in s.lookup(w):                          # in bucket order, up to the first name or thing
+                if p != EXACT: continue
+                if c & 4: m = max(m - 1, -4)
+                if c & 8: m = min(m + 1, 4)
+                if c & 3: break
+        return m
     def day_words(s, ring, words):
         """the C64's day_words: the dream words of a spelled line go into the diary's ring of the last NDAYW, once
         each. ring = [slots, number kept, next slot]; returns the new ring"""
@@ -200,7 +218,7 @@ def things(words):
 
 def tables(words, nameset, n0=None, thingset=frozenset()):
     """words.bin and spell.bin for a dictionary (the id of a word is its place in the list). The entry of a
-    whole word has 0 in its spare byte, 1 for a name, 2 for a thing to dream of: 'i am x' takes a name, but not
+    whole word has 0 in its spare byte, 1 for a name, 2 for a thing to dream of (plus 4 scary, 8 happy): 'i am x' takes a name, but not
     another known word; a name or a thing that the user types goes into the diary for the dreams (day_words)."""
     wid = {w: i for i, w in enumerate(words)}
     W = bytearray(NW * WB)
@@ -210,7 +228,7 @@ def tables(words, nameset, n0=None, thingset=frozenset()):
         k = (key, pos, c)
         if k not in ent or ent[k] > i: ent[k] = i
     for w, i in wid.items():
-        put(w, EXACT, 1 if w in nameset else 2 if w in thingset else 0, i)
+        put(w, EXACT, (1 if w in nameset else 2 if w in thingset else 0) | (4 if w in SCARY else 8 if w in HAPPY else 0), i)
         if len(w) >= 3 and all('a' <= ch <= 'z' or ch == "'" for ch in w):
             for j in range(len(w)): put(w[:j] + w[j + 1:], j, ord(w[j]), i)
     for a, t in ALIASES.items():
