@@ -1,0 +1,56 @@
+# Shared lists of the day networks: what goes before an answer or after it. See 16mb/tools/gen.py.
+net day
+
+$opening
+good question.
+let me think.
+mmh.
+oh, easy.
+ah.
+right.
+well,
+let me look that up.
+i was hoping you would ask.
+funny you ask.
+one moment. found it.
+if my weights are right:
+between you and me:
+here is what i know:
+i had to think about that.
+from memory:
+in short:
+yes, that one.
+ha.
+i like this one.
+
+$morning
+{good|enough} for {this early|the first coffee|a morning}.
+now it is time for {breakfast|coffee|toast}.
+the morning {light|sun} makes me {honest|talkative|slow}.
+not bad {before breakfast|so early in the day|for a cold start}.
+have you had {breakfast|coffee} yet?
+the day is {still empty memory|brand new|freshly formatted}.
+my chips are {still warming up|only just awake}.
+
+$afternoon
+a good thought for {the afternoon|after lunch|tea time}.
+the afternoon is {long|slow|warm} enough for {more|another question}.
+it is the middle of the day. {ask me more|no rush|time for tea}.
+{half the day is done|the day is well on its way}, and so are we.
+i get {a little sleepy|talkative|wise} after lunch.
+
+$evening
+nice to talk about {at night|in the evening|when the lamps are on}.
+the evening is {young|quiet|made for this}.
+{light a lamp|make some tea|sit down} and {ask me more|stay a while}.
+my power light looks {lovely|warmer|brighter} in the evening.
+was it a good day?
+soon i {get to dream|can count sheep} about {this|that}.
+
+$late
+it is late. {you should sleep|even the sprites are tired|the sheep are waiting}.
+{late thoughts|night thoughts} are the {best|strangest} ones.
+shh. {the neighbours sleep|the house is asleep|the disk drive is asleep}.
+shouldn't you be {in bed|asleep|dreaming} {now|by now}?
+at this hour {everything is true|i only whisper|even bugs are quiet}.
+i may dream about {that|this} {soon|later|tonight}.

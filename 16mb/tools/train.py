@@ -39,6 +39,9 @@ def main():
     d = sys.argv[1]; total = float(sys.argv[2]) * 1e6 if len(sys.argv) > 2 else 40e6
     train = np.load(d + '/train.npy'); val = np.load(d + '/val.npy'); m = T.Model(classes(train)); lr = 3e-3
     if len(sys.argv) > 3: warm(m, d, sys.argv[3])
+    w = m.gru.weight_hh_l0                      # the reset gate looks only at the word piece, not at the cells: a third
+    with torch.no_grad(): w[:T.D] = 0           # fewer rows to fetch on the C64 (PyTorch keeps the gates in the order r, z, n)
+    w.register_hook(lambda g: torch.cat([torch.zeros_like(g[:T.D]), g[T.D:]]))
     B, L = 64, 64; steps = int(total / (B * L)); opt = torch.optim.AdamW(m.parameters(), lr=lr, weight_decay=0.01); t0 = time.time(); step = 0; avg = None
     while step < steps:
         h = torch.zeros(B, T.D)

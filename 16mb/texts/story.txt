@@ -1,0 +1,69 @@
+# The story of a night: when it falls asleep, the program picks one place and one companion for the whole
+# night; the night networks say <place> and <who>, and the program prints these. At most 31 characters each,
+# 32 of each. (16mb/tools/mk16.py puts them into the REU at $01c000.)
+[place]
+the old lighthouse
+a library made of floppy disks
+the city under the screen
+a garden of blinking lights
+the border of the screen
+a train full of sleeping robots
+the basement of the sid chip
+a beach of tiny pixels
+the attic of a computer shop
+a forest of cables
+the moon's waiting room
+a tape that never ends
+an island in the blue screen
+the kitchen of the kernal
+a field of sleeping sheep
+the top floor of the ram
+a harbour at the end of a disk
+a cinema that shows raster bars
+the hallway of sector zero
+a shop that sells old sounds
+the roof of the breadbin
+a lake of green light
+the power light's lantern room
+a school for small programs
+a market of lost bytes
+the quiet side of the cursor
+a station between two frames
+the museum of forgotten games
+a hotel with 64 rooms
+the valley of the datasette
+a boat made of punch cards
+a castle of sprites
+[who]
+a sheep with a lantern
+the cursor
+an old joystick
+a tired programmer
+a cat made of pixels
+the sid chip
+a little robot
+a girl with a floppy disk
+the disk drive
+a talking raster bar
+a very polite bug
+the ghost of a reset button
+a grandfather clock
+a sprite called mo
+an owl with headphones
+the datasette
+a kind stranger
+the power supply
+a lost byte
+a lighthouse keeper
+a dog that counts in hex
+the moon
+a tiny dragon
+a postman with old letters
+the kernal
+a snail with a modem
+a friendly monitor
+a boy with a kite
+the last pixel
+a dancing floppy
+a baker of bits
+a very old keyboard

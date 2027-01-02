@@ -26,7 +26,7 @@ of the network in this repository, and the code is the code that runs.
 
 **Part two: DREAM STATE 16**
 
-18. [Twenty networks in 16 MB](#18-twenty-networks-in-16-mb)
+18. [Twenty-one networks in 16 MB](#18-twenty-one-networks-in-16-mb)
 19. [Changing networks](#19-changing-networks)
 20. [The network picker](#20-the-network-picker)
 21. [The spelling help](#21-the-spelling-help)
@@ -34,6 +34,7 @@ of the network in this repository, and the code is the code that runs.
 23. [The night, and the sheep](#23-the-night-and-the-sheep)
 24. [Training twenty networks](#24-training-twenty-networks)
 25. [Testing DREAM STATE 16](#25-testing-dream-state-16)
+26. [Version 2027.3: faster, and aware of the time](#26-version-20273-faster-and-aware-of-the-time)
 
 ## 1. From letters to word pieces
 
@@ -577,7 +578,7 @@ Everything above holds for every network of DREAM STATE 16 too: the engine is th
 calculates exactly the same way. What is new is around it: twenty networks instead of one, a picker that
 chooses between them, a spelling help, a diary, and a sheep.
 
-## 18. Twenty networks in 16 MB
+## 18. Twenty-one networks in 16 MB
 
 A bigger network would be smarter, but it would also be slower, because every word piece needs almost every
 weight once: fetched from the REU and multiplied (sections 8 and 9). A network that fills 16 MB would need about
@@ -598,10 +599,12 @@ to know about food uses all of its weights for food.
 | `$020000` | the dictionary: 8192 words of 16 bytes (4272 used: 3551 words and 721 names) |
 | `$040000` | the network picker: 8192 rows of 32 bytes (18 used) |
 | `$080000` | the spelling help: 16384 buckets of 32 bytes |
-| `$100000` | network 1, **self**: 768 KB |
-| `$1C0000` | network 2, **machine** |
-| ... | one every 768 KB |
-| `$F40000` | network 20, **verse**, up to `$FFFFFF` |
+| `$01C000` | the story of a night: 32 places and 32 companions (section 26) |
+| `$100000` | network 1, **self**: 728 KB |
+| `$1B6000` | network 2, **machine** |
+| ... | one every 728 KB, sometimes a few hundred bytes later (see below) |
+| `$F39000` | network 21, **echo**, up to `$FEEFFF` |
+| `$FF6000` | free: the tests write their log here |
 
 The program only starts when the header holds the *image version* it was built for: the version that last
 changed anything in the REU image. A version that only changes the program, like 2027.2.0.2, keeps the image
@@ -609,7 +612,7 @@ version of the one before (2027.2.0.1), so its REU file, and a diary saved with 
 makes sure the image really stayed the same: [`16mb/IMAGE`](16mb/IMAGE) holds the image version and a checksum
 of everything in the image but its header, and the build stops when they no longer match.
 
-Every network has the same 768 KB layout:
+Every network has the same 728 KB layout:
 
 | | |
 |---|---|
@@ -619,15 +622,15 @@ Every network has the same 768 KB layout:
 | `+$034000` | the groups: 32 rows |
 | `+$036000` | the word pieces: 512 rows |
 | `+$056000` | `X`: 512 rows of 768 |
-| `+$0B6000` | free, 40 KB (the tests write their log into the last one) |
 
-The twenty networks start at 1 MB, one after the other, and the last one ends exactly at the last byte of the
-16 MB. Every network starts at a multiple of 64 KB, so only the top byte of the address changes from one
-network to the next.
+Up to version 2027.2 there were twenty networks, each in a slot of 768 KB that started on a multiple of 64 KB,
+with 40 KB free at the end of each. To make room for a twenty-first, version 2027.3 packs them: each starts on a
+page (256 bytes) right after the one before. The program finds them in a table of their pages, `NETPL`/`NETPH`.
 
 **No row crosses a 512 KB line.** Real REUs had trouble with transfers that cross a 512 KB boundary (section 13).
 The Ultimate doesn't, but the builder checks it anyway: every 512 KB line inside a network falls exactly between
-two rows, at row 224 of `X` or at row 160 of the word pieces.
+two rows. Packed, that no longer happens by itself: the builder moves a network a few pages on where a line would
+cut a row of `X` (768 bytes), its cells or its part of the C64 memory. All twenty-one together moved 4 KB.
 
 ## 19. Changing networks
 
@@ -652,7 +655,7 @@ network ever sees the end of another network's sentence.
 
 The tables for sigmoid, tanh, the powers of *e* and the squares (section 3) are the same for every network. The
 product tables too: they depend only on the level, not on the weights. So the builder checks that they are
-identical in all twenty networks, and the program loads them once, at the start.
+identical in all twenty-one networks, and the program loads them once, at the start.
 
 ## 20. The network picker
 

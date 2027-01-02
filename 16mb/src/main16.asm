@@ -1,5 +1,5 @@
 ; =============================================================================================
-;  DREAM STATE, 16 MB version - twenty small 8-bit language models in the 16 MB REU of a
+;  DREAM STATE, 16 MB version - twenty one small 8-bit language models in the 16 MB REU of a
 ;  C64 Ultimate. A network picker chooses who answers each line, a spelling help mends typing
 ;  mistakes first, and a diary in the REU keeps what was said and dreamt.
 ;
@@ -31,7 +31,8 @@ MAX_REPLY = 60
 MAX_DREAM = 90
 CAP     = 46                    ; longest line after normalizing (TXT holds ' ' + 46)
 DREAMMAX = 120                  ; longest dream kept in the diary
-SCRIPT_DREAMS = 5               ; SCRIPT: dreams before the scripted wake-up (all three night networks)
+SCRIPT_DREAMS = 6               ; SCRIPT: dreams before the scripted wake-up
+SCRIPT_HEAR = 2                 ; SCRIPT: the dream that hears a whispered word
 SHEEP_Y = 216                   ; sprite y that puts the hooves on the dotted line
 SPR0    = ($cf00 - SCREEN) / 64 ; sprite block of the first sheep frame
 
@@ -49,6 +50,9 @@ F_NWORD = 84                    ; 1  day words kept (0-8): names and things the 
 F_WPOS  = 85                    ; 1  where the next day word goes (0-7)
 F_WORDS = 86                    ; 128 the day words: 8 x (length + 15 letters)
 NDAYW   = 8
+F_MOOD  = 214                   ; 1  mood of the day, -4 (scary talk) .. 4 (happy talk); 0 after waking
+F_PLACE = 215                   ; 1  the story of the night: a place (0-31)
+F_WHO   = 216                   ; 1  and somebody (0-31)
 
 ; ---------------------------------------------------------------- zero page (UI $50-$9f)
 col     = $50
@@ -160,6 +164,31 @@ WBUF    = $c7b0                 ; 16 dictionary word: length, letters
 LOGB    = $c7f0                 ; 8 script: log scratch
 ZERO    = $c7f8                 ; 1 always 0: wipes the REU
 FNAMEL  = FACTS+F_NAME
+NIGHTSCR = $c800                ; F7 night mode: a second screen with one line of thoughts and the brainwave
+QCH     = $cc00                 ; 256 typewriter queue: characters (13 = new line)
+QCOL    = $cd00                 ; 256 and their colours
+FAVB    = $ce80                 ; 128 the favourite dream of this night
+HEARB   = $ce60                 ; 16 the word whispered while asleep (length + letters)
+UCIB    = $ce40                 ; 32 UCI command
+V       = $ce00                 ; variables:
+slowf   = V+0                   ; 1 = text goes through the typewriter queue
+qhead   = V+1
+qtail   = V+2
+qrate   = V+3                   ; most characters the IRQ types per frame (0 = by the queue length)
+nightf  = V+4                   ; 1 = night mode (F7)
+hearf   = V+5                   ; 1 = a word was whispered: the next dream hears it
+hearon  = V+6                   ; 1 = this dream hears it (<word> prints it)
+slines  = V+7                   ; lines typed since the start
+favlen  = V+8
+ndream  = V+9                   ; dreams kept this night
+sheep0  = V+10                  ; 2 sheep at falling asleep
+sleept  = V+12                  ; 6 hh:mm and 1 if the clock was read
+ucis    = V+18                  ; 2 first two characters of the UCI status ("00" = ok)
+usbdir  = V+20                  ; $ff: not known yet, $fe: no place for the diary file, else the index
+filest  = V+21                  ; what happened to the diary file: 0 none, 1 loaded, 2 saved, 3 failed
+gframes = V+22                  ; 2 frames of the last answer
+gtoks   = V+24                  ; word pieces of the last answer
+ucilen  = V+25
 
         * = $0801
         .word (+), 10
@@ -366,6 +395,7 @@ boot    lda #C_DIM
         #pstr s_lex2
         jsr ok_line
         jsr facts_load
+        jsr diary_file          ; an empty diary: load the diary file from the USB stick
         jsr last_dream
         #pstr s_diary
         lda FACTS+F_LINES
@@ -377,19 +407,17 @@ boot    lda #C_DIM
         jsr print_dec16
         #pstr s_dreams
         jsr ok_line
+        #pstr s_dfile
+        ldy filest
+        lda fs_l,y
+        ldx fs_hi,y
+        jsr st_line
         jsr states_clear
         lda #0
         sta daynet
         jsr switch_net
         jsr uci_time
         jsr seed_rng
-        #pstr s_keys
-        jsr newline
-        lda #7                  ; the second line of keys under the first (print_char drops spaces at the start)
-        sta col
-        sta wstart
-        #pstr s_keys2
-        jsr newline
         lda mhz
         cmp #8
         bcs +
@@ -397,14 +425,8 @@ boot    lda #C_DIM
         #pstr s_noturbo
         jsr newline
 +       jsr newline
-        lda FNAMEL
-        beq +
-        #pstr s_welcome
-        jsr print_name
-        lda #'.'
-        jsr print_char
-        jsr newline
-+       #pstr s_wake
+        jsr greet
+        #pstr s_wake
         jsr newline
         jsr wait_frames40
         jmp wake_up
@@ -534,6 +556,7 @@ chat    jsr cur_off
         ldx #>$6000
         jsr log_put
         .endif
+        inc slines
         jsr facts_find          ; a name or a home in it: remember, and keep those words as typed
         jsr name_keep           ; the name in the diary stays as it is, wherever it stands
         jsr spell_line
@@ -565,6 +588,7 @@ chat    jsr cur_off
         ldx #K_U
         jsr feed_k
         jsr feed_toks
+        jsr feed_tod
         ldx #K_C
         jsr feed_k
         lda #C_BRIGHT
@@ -645,26 +669,57 @@ dream_mode
         lda #2
         sta scmode
         jsr snd_dream
+        jsr q_flush
         jsr dim_text
         lda #0
         sta sdone
+        jsr fall_asleep         ; the story of the night, the time, the diary file
 _dl     lda #C_DIM
         sta pcol
         jsr newline             ; a dream line starts with its first word, nothing before it
-        jsr xorshift            ; the night network of this dream, by chance (check16.py draws the same)
+        jsr xorshift            ; the night network of this dream, by chance and the mood of the day
+        lda FACTS+F_MOOD        ; (check16.py draws the same)
+        clc
+        adc #4
+        lsr
+        asl
+        asl
+        asl
+        asl
+        sta rt
         lda seed+3
-        and #7
+        and #15
+        ora rt
         tax
-        lda night,x             ; drift, glitch or verse (the table comes from mk16.NIGHT_DRAW)
+        lda night,x             ; drift, glitch, verse or echo (the table comes from mk16.NIGHT_DRAW)
         pha
         sec
-        sbc #NDAY-2             ; and its brainwave: 2 drift, 3 glitch, 4 verse
+        sbc #NDAY-2             ; and its brainwave: 2 drift, 3 glitch, 4 verse, 5 echo
         sta scmode
         pla
         jsr switch_net
+        .if SCRIPT
+        lda sdone
+        cmp #SCRIPT_HEAR
+        bne +
+        ldx #s_lighth_end-s_lighth-1
+-       lda s_lighth,x
+        sta HEARB,x
+        dex
+        bpl -
+        stx hearf
++
+        .endif
         ldx #K_D
         jsr feed_k
-        ldx curnet
+        lda hearf               ; a whispered word: this dream hears it
+        sta hearon
+        beq +
+        ldx #K_HEAR
+        jsr feed_k
+        lda #0
+        sta hearf
++       ldx curnet
         lda NET_K,x
         sta kT
         lda #1
@@ -678,23 +733,30 @@ _dl     lda #C_DIM
         php
         lda #0
         sta capt
+        sta hearon
         jsr commit_dream
         plp
         bcs _woke_mid
         inc sdone
-        ldx #200                ; pause between dreams, a key wakes
--       jsr key_waiting
-        bne _woke
+        ldx #200                ; pause between dreams: RETURN on an empty line or F1 wakes
+-       stx rt3
+        jsr dream_key
+        bcs _woke
         lda frame
 -       cmp frame
         beq -
+        ldx rt3
         dex
         bne --
         jmp _dl
 _woke_mid
         ldx #K_E
         jsr feed_k
-_woke   jsr flush_keys
+_woke   jsr q_dump
+        jsr flush_keys
+        jsr clear_in
+        lda #0
+        sta FACTS+F_MOOD        ; a new day
         jsr snd_awake
         ; fall through
 ; wake_up: self is asked "wake up" (or what it dreamt) and answers
@@ -725,9 +787,11 @@ wake_up ldx #st_waking-st_base
         ldx #K_U
         jsr feed_k
         jsr feed_toks
+        jsr feed_tod
         ldx #K_C
         jsr feed_k
-        jmp reply
+        jsr reply
+        jmp wake_report
 s_wq1   .null " wake up"
 s_wq2   .null " what did you dream"
 
@@ -735,7 +799,17 @@ commit_dream
         lda dlen
         cmp #12
         bcc +
-        sta dreamlen
+        inc ndream
+        cmp favlen              ; the longest dream of the night is the favourite
+        bcc _nf
+        sta favlen
+        tax
+-       lda DREAMW-1,x
+        sta FAVB-1,x
+        dex
+        bne -
+        lda dlen
+_nf     sta dreamlen
         sta DLENB
         tax
 -       lda DREAMW-1,x
@@ -748,10 +822,32 @@ commit_dream
 ; =============================================================================================
 ; gen_text: sample and print until <e>. mode 0 = reply, 1 = dream (a key interrupts: C=1)
 gen_text
+        lda #1
+        sta slowf
+        lda frame
+        sta gframes
+        lda frame+1
+        sta gframes+1
+        jsr gen_body
+        php
+        lda #0
+        sta slowf
+        lda ntok
+        sta gtoks
+        lda frame
+        sec
+        sbc gframes
+        sta gframes
+        lda frame+1
+        sbc gframes+1
+        sta gframes+1
+        plp
+        rts
+gen_body
         lda #0
         sta ntok
         sta sleepf
-gt_gl   jsr cur_text
+gt_gl   jsr cur_gen
         jsr next_token
         .if SCRIPT
         jsr log_sample
@@ -835,6 +931,15 @@ gt_sheep  ldx #F_SHEEP
         jsr print_dec16
         jmp gt_fed
 gt_br     jsr newline
+        jmp gt_fed
+gt_place  lda FACTS+F_PLACE
+        ldx #>(STORY_REU & $ffff)
+        bne gt_story
+gt_who    lda FACTS+F_WHO
+        ldx #>((STORY_REU + $400) & $ffff)
+gt_story  jsr story_print
+gt_tod
+gt_hear
 gt_fed    lda res
         ldx res+1
         jsr feed
@@ -842,9 +947,8 @@ gt_fed    lda res
         beq +
         lda #12                 ; a burst on the brainwave for every dreamt word
         sta burst
-        jsr key_waiting
-        beq +
-        sec
+        jsr dream_key
+        bcc +
         rts
 +       inc ntok
         lda ntok
@@ -854,10 +958,10 @@ gt_stop ldx #K_E                ; end the turn properly
         jsr feed_k
         clc
         rts
-spec_tab = [gt_stop, gt_stop, gt_stop, gt_stop, gt_stop, gt_time, gt_mhz, gt_reu, gt_name, gt_dreamt, gt_beep, gt_sing, gt_sleepf, gt_flash, gt_like, gt_home, gt_said, gt_topics, gt_old, gt_lines, gt_dreams, gt_sheep, gt_br, gt_word]
+spec_tab = [gt_stop, gt_stop, gt_stop, gt_stop, gt_stop, gt_time, gt_mhz, gt_reu, gt_name, gt_dreamt, gt_beep, gt_sing, gt_sleepf, gt_flash, gt_like, gt_home, gt_said, gt_topics, gt_old, gt_lines, gt_dreams, gt_sheep, gt_br, gt_word, gt_tod, gt_tod, gt_tod, gt_tod, gt_place, gt_who, gt_hear]
 spec_jl .byte <spec_tab
 spec_jh .byte >spec_tab
-        .cerror len(spec_tab) != NSPEC || K_TIME != 5 || K_LIKE != 14 || K_BR != 22 || K_WORD != 23, "specials out of order"
+        .cerror len(spec_tab) != NSPEC || K_TIME != 5 || K_LIKE != 14 || K_BR != 22 || K_WORD != 23 || K_MORN != 24 || K_PLACE != 28 || K_HEAR != 30, "specials out of order"
 
 ; spec_index: X = the special that 'res' is in the network in use (K_...), or $ff
 spec_index
@@ -954,10 +1058,20 @@ _hi     ldx tmp
         rts
 
 ; print_char: A = glyph (ASCII). Word wrap at 40 columns, the current word moves down whole.
+; While slowf is set the characters go into the typewriter queue and the IRQ types them.
 print_char
-        cmp #' '
+        jsr capture
+        ldx slowf
+        bne q_put
+        pha
+        jsr q_flush
+        pla
+scr_char
+        cmp #13
+        bne +
+        jmp newline_now
++       cmp #' '
         bne _ns
-        jsr _capt               ; the dream capture keeps every space
         ldx col
         beq _rts                ; no space at the start of a line
         cpx #40
@@ -984,7 +1098,8 @@ _put    ldx col
         sta COLRAM+TXT_BOT*40,x
         pla
         inc col
-_capt   ldx capt
+        rts
+capture ldx capt
         beq _rts2
         ldx dlen
         cpx #DREAMMAX
@@ -1026,7 +1141,13 @@ _plain  jsr scroll_up
         sta wstart
         rts
 
-newline lda col
+newline lda slowf
+        beq +
+        lda #13
+        jmp q_put
++       jsr q_flush
+newline_now
+        lda col
         beq +
         jsr scroll_up
         lda #0
@@ -1238,6 +1359,7 @@ init_vars
 -       sta $50,x
         dex
         bpl -
+        jsr init_v
         sta ZERO
         sta TIMEB+19
         lda #$ff
@@ -1256,7 +1378,8 @@ init_vars
         rts
 
 ; cursor: blinking block at curp (the IRQ blinks it)
-cur_off sei
+cur_off php
+        sei
         lda curvis
         beq +
         ldy #0
@@ -1266,8 +1389,13 @@ cur_off sei
 +       lda #0
         sta curvis
         sta curon
-        cli
+        plp
         rts
+; cur_gen: the cursor at the text while a network thinks, unless the typewriter is still busy
+cur_gen lda qhead
+        cmp qtail
+        beq cur_text
+        jmp cur_off
 ; cur_text: cursor at the text insertion point
 cur_text
         jsr cur_off
@@ -1312,7 +1440,13 @@ input_line
         sta inlen
         jsr flush_keys
         jsr cur_in
-_il     sei
+_il     lda curon           ; the typewriter hides the cursor while it types: show it again
+        bne +
+        lda qhead
+        cmp qtail
+        bne +
+        jsr cur_in
++       sei
         lda idle
         ldx idle+1
         cli
@@ -1328,8 +1462,12 @@ _il     sei
         beq _del
         cmp #$85                ; F1: sleep now
         beq _doze
-        cmp #$88                ; F7: forget everything
+        cmp #$8c                ; F8: forget everything
         beq _forget
+        cmp #$8b                ; F6: how everything is
+        beq _status
+        cmp #$80
+        bcs _il
         cmp #32
         bcc _il
         ldx inlen
@@ -1375,6 +1513,10 @@ _forget jsr cur_off
         jsr newline
         #pstr s_forget
         jsr newline
+        jsr diary_save
+        jmp input_line
+_status jsr cur_off
+        jsr status
         jmp input_line
 
 ; =============================================================================================
@@ -1639,6 +1781,8 @@ irq     pha
         eor #$1d
 +       sta rng8
         jsr keyscan
+        jsr q_tick
+        jsr night_tick
         jsr blink
         jsr scope
         jsr sound
@@ -1747,6 +1891,12 @@ _emit   tax
         beq _mute
         cmp #$87
         beq _names
+        cmp #$88
+        beq _night
+        cmp #$89                ; F2, F4: nothing
+        beq _out
+        cmp #$8a
+        beq _out
         ldx khead
         sta KBUF,x
         inx
@@ -1764,6 +1914,21 @@ _emit   tax
 _out    lda #$ff
         sta $dc00
         rts
+_night  lda krep                ; F7: night mode, once per key press
+        cmp #25
+        bne _out
+        lda nightf
+        eor #1
+        sta nightf
+        beq +
+        lda #$28                ; screen $c800
+        sta $d018
+        lda #0
+        sta $d015
+        beq _out
++       lda #$08
+        sta $d018
+        bne _out
 _names  lda krep                ; F5: once per key press, no repeat
         cmp #25
         bne _out
@@ -1808,7 +1973,7 @@ keytab  .byte 8, 13, 0, $88, $85, $86, $87, 0
         .byte 0
         .text "*", 0, 0, 0, "=", 0, "/"
         .text "1", 0, 0, "2 ", 0, "q", 0
-keytab_s .byte 8, 13, 0, $88, $85, $86, $87, 0
+keytab_s .byte 8, 13, 0, $8c, $89, $8a, $8b, 0     ; F8, F2, F4, F6
         .byte 0
         .text "wa", 0, "zse", 0
         .byte 0
@@ -1910,11 +2075,11 @@ _plot   tay                     ; new y in Y, previous in scprev: light every ro
         cpx itmp                ; dummy
 +       jmp scope_shift
 rowbit  .byte 1, 2, 4, 8, 16, 32, 64, 128
-sc_speed .byte 9, 23, 2, 4, 6
-sc_shift .byte 7, 5, 5, 5, 5
-sc_noise .byte 1, 3, 0, 3, 0
-sc_jit   .byte 0, 0, 0, 15, 0
-sc_wave  .byte 0, 0, 0, 1, 2
+sc_speed .byte 9, 23, 2, 4, 6, 11
+sc_shift .byte 7, 5, 5, 5, 5, 6
+sc_noise .byte 1, 3, 0, 3, 0, 1
+sc_jit   .byte 0, 0, 0, 15, 0, 7
+sc_wave  .byte 0, 0, 0, 1, 2, 0
 beat     .byte $00, $20, $a0, $80, $60, $20, $00, $00   ; (x 1/32) 0 1 -3 -4 3 1 0 0: up is minus
 
 ; scope_shift: rotate every pixel row of the strip left; bit r of ncol enters row r at the right
@@ -2102,6 +2267,846 @@ s_sheep  .null " of electric sheep"
 s_dots   .null "..."
 s_unknown .null " unknown o'clock"
 
+; =============================================================================================
+; 2027.3: the typewriter, night mode, the time of day, the story of the night, sleep-typing,
+; the report on waking, the status screen (F6) and the diary file on the USB stick
+init_v  ldx #31
+        lda #0
+-       sta V,x
+        dex
+        bpl -
+        lda #$ff
+        sta usbdir
+        ldx #0
+        lda #' '
+-       sta NIGHTSCR,x
+        sta NIGHTSCR+$100,x
+        sta NIGHTSCR+$200,x
+        sta NIGHTSCR+$2e8,x
+        inx
+        bne -
+        ldx #39
+-       lda scope_codes,x
+        sta NIGHTSCR+23*40,x
+        dex
+        bpl -
+        rts
+
+; typewriter: q_put (main) puts A with the colour pcol into the queue, the IRQ types it (q_tick)
+q_put   ldx qhead
+        inx
+-       cpx qtail               ; full: wait for the IRQ
+        beq -
+        dex
+        sta QCH,x
+        pha
+        lda pcol
+        sta QCOL,x
+        pla
+        inx
+        stx qhead
+        rts
+q_flush lda qhead               ; wait until everything is typed
+        cmp qtail
+        bne q_flush
+        rts
+q_dump  lda #255                ; type the rest at once
+        sta qrate
+        jsr q_flush
+        lda #0
+        sta qrate
+        rts
+q_tick  lda qhead
+        cmp qtail
+        beq _r
+        jsr cur_off
+        lda pcol
+        pha
+        ldx qrate
+        bne +
+        sec                     ; 1 character per frame, more when the queue grows
+        sbc qtail
+        ldx #1
+        cmp #24
+        bcc +
+        inx
+        cmp #64
+        bcc +
+        ldx #4
++       stx V+26
+_l      ldy qtail
+        cpy qhead
+        beq _d
+        lda QCOL,y
+        sta pcol
+        lda QCH,y
+        inc qtail
+        jsr scr_char
+        dec V+26
+        bne _l
+_d      pla
+        sta pcol
+_r      rts
+; night_tick: in night mode the line of thoughts and the input line go to the night screen
+night_tick
+        lda nightf
+        beq _r
+        ldx #39
+-       lda SCREEN+TXT_BOT*40,x
+        sta NIGHTSCR+TXT_BOT*40,x
+        lda SCREEN+INROW*40,x
+        sta NIGHTSCR+INROW*40,x
+        dex
+        bpl -
+_r      rts
+
+; tod_k: X = the special of the time of day (K_MORN .. K_LATE), $ff without a clock
+tod_k
+        .if SCRIPT
+        lda slines              ; tests: morning, afternoon, evening, late by turns (check16.py)
+        and #3
+        clc
+        adc #K_MORN
+        tax
+        rts
+        .endif
+        jsr uci_time
+        ldx #$ff
+        lda TIMEB+19
+        beq _r
+        lda TIMEB+11
+        and #15
+        asl
+        sta rt3
+        asl
+        asl
+        adc rt3
+        sta rt3
+        lda TIMEB+12
+        and #15
+        adc rt3                 ; the hour
+        ldx #K_LATE
+        cmp #5
+        bcc _r
+        ldx #K_MORN
+        cmp #12
+        bcc _r
+        ldx #K_NOON
+        cmp #18
+        bcc _r
+        ldx #K_EVE
+        cmp #23
+        bcc _r
+        ldx #K_LATE
+_r      rts
+feed_tod
+        jsr tod_k
+        inx
+        beq +
+        dex
+        jmp feed_k
++       rts
+; greet: "good evening, <name>." at the start
+greet   jsr tod_k
+        inx
+        beq _nc
+        txa
+        sec
+        sbc #K_MORN+1
+        tay
+        lda gr_l,y
+        ldx gr_h,y
+        jsr print_str
+        lda FNAMEL
+        beq _dot
+        lda #','
+        jsr print_char
+        jsr print_name
+_dot    lda #'.'
+        jsr print_char
+        jmp newline
+_nc     lda FNAMEL
+        beq _r
+        #pstr s_welcome
+        lda #','
+        jsr print_char
+        jsr print_name
+        jmp _dot
+_r      rts
+gr      = [s_gm, s_ga, s_ge, s_gl]
+gr_l    .byte <gr
+gr_h    .byte >gr
+
+; story_print: A = entry (0-31), X = REU page (bits 8-15) of its table -> ' ' + the text
+story_print
+        pha
+        asl
+        asl
+        asl
+        asl
+        asl
+        sta rg_reu
+        pla
+        lsr
+        lsr
+        lsr
+        stx rt3
+        clc
+        adc rt3
+        sta rg_reu+1
+        lda #STORY_REU >> 16
+        sta rg_reu+2
+        lda #<LINEB
+        sta rg_c64
+        lda #>LINEB
+        sta rg_c64+1
+        lda #32
+        sta rg_len
+        lda #0
+        sta rg_len+1
+        jsr reu_get
+        lda LINEB
+        beq _r
+        cmp #32
+        bcs _r
+        lda #' '
+        jsr print_char
+        ldx #0
+-       stx rt3
+        lda LINEB+1,x
+        jsr print_char
+        ldx rt3
+        inx
+        cpx LINEB
+        bne -
+_r      rts
+; print_hear: ' ' + the whispered word
+print_hear
+        lda #' '
+        jsr print_char
+        ldx #0
+-       cpx HEARB
+        beq +
+        stx rt3
+        lda HEARB+1,x
+        jsr print_char
+        ldx rt3
+        inx
+        bne -
++       rts
+
+; mood_adj: A = spare byte of a whole word (kept): 4 scary, 8 happy move the mood of the day
+mood_adj
+        pha
+        and #4
+        beq +
+        lda FACTS+F_MOOD
+        cmp #$fc
+        beq +
+        dec FACTS+F_MOOD
++       pla
+        pha
+        and #8
+        beq +
+        lda FACTS+F_MOOD
+        cmp #4
+        beq +
+        inc FACTS+F_MOOD
++       pla
+        rts
+
+; fall_asleep: the story of this night, the time and the sheep so far; the diary file is saved
+fall_asleep
+        lda rng8
+        and #31
+        sta FACTS+F_PLACE
+        lda frame
+        eor $d012
+        eor rng8
+        lsr
+        lsr
+        and #31
+        sta FACTS+F_WHO
+        jsr uci_time
+        ldx #4
+-       lda TIMEB+11,x
+        sta sleept,x
+        dex
+        bpl -
+        lda TIMEB+19
+        sta sleept+5
+        lda FACTS+F_SHEEP
+        sta sheep0
+        lda FACTS+F_SHEEP+1
+        sta sheep0+1
+        lda #0
+        sta ndream
+        sta favlen
+        sta hearf
+        jsr clear_in
+        jsr facts_save
+        jmp diary_save
+
+; clear_in: an empty input line
+clear_in
+        ldx #37
+        lda #' '
+-       sta SCREEN+INROW*40+2,x
+        dex
+        bpl -
+        lda #0
+        sta inlen
+        rts
+
+; dream_key: C=1 = wake up (RETURN on an empty line, or F1). Letters typed while asleep gather on the
+; input line; RETURN whispers the first word into the next dream.
+dream_key
+        .if SCRIPT
+        lda sdone               ; scripted wake-up after SCRIPT_DREAMS dreams
+        cmp #SCRIPT_DREAMS
+        rts
+        .endif
+_k      jsr getkey
+        beq _no
+        cmp #13
+        beq _ret
+        cmp #$85
+        beq _wake
+        cmp #8
+        beq _del
+        cmp #' '
+        bcc _k
+        cmp #$80
+        bcs _k
+        ldx inlen
+        cpx #37
+        bcs _k
+        sta INBUF,x
+        sta SCREEN+INROW*40+2,x
+        lda #C_BRIGHT
+        sta COLRAM+INROW*40+2,x
+        inc inlen
+        bne _k
+_del    ldx inlen
+        beq _k
+        dec inlen
+        lda #' '
+        sta SCREEN+INROW*40+1,x
+        jmp _k
+_ret    lda inlen
+        beq _wake
+        ldx #0                  ; the first word, letters only
+        ldy #0
+-       cpx inlen
+        beq _w
+        lda INBUF,x
+        inx
+        cmp #'a'
+        bcc +
+        cmp #'z'+1
+        bcs +
+        sta HEARB+1,y
+        iny
+        cpy #15
+        bne -
+        beq _w
++       cpy #0
+        beq -
+_w      sty HEARB
+        tya
+        beq +
+        lda #1
+        sta hearf
+        lda #12                 ; it reaches the brainwave
+        sta burst
++       jsr clear_in
+        jmp _k
+_wake   sec
+        rts
+_no     clc
+        rts
+
+; wake_report: after waking up, the program's own report of the night
+wake_report
+        lda ndream
+        bne +
+        rts
++       lda #C_DIM
+        sta pcol
+        jsr newline
+        lda sleept+5
+        beq _nt
+        jsr uci_time
+        lda TIMEB+19
+        beq _nt
+        #pstr s_slept
+        ldx #0
+-       stx rt3
+        lda sleept,x
+        jsr print_char
+        ldx rt3
+        inx
+        cpx #5
+        bne -
+        #pstr s_to
+        ldx #0
+-       stx rt3
+        lda TIMEB+11,x
+        jsr print_char
+        ldx rt3
+        inx
+        cpx #5
+        bne -
+        lda #'.'
+        jsr print_char
+        jsr newline
+_nt     lda ndream
+        jsr print_dec
+        lda ndream
+        cmp #1
+        bne +
+        #pstr s_rdream1
+        jmp ++
++       #pstr s_rdreams
++       lda #' '
+        jsr print_char
+        lda FACTS+F_SHEEP
+        sec
+        sbc sheep0
+        pha
+        lda FACTS+F_SHEEP+1
+        sbc sheep0+1
+        tax
+        pla
+        jsr print_dec16
+        #pstr s_rsheep
+        jsr newline
+        lda favlen
+        beq +
+        #pstr s_fav
+        lda #70
+        sta cutn
+        lda #1
+        sta cutd
+        lda #<FAVB
+        ldx #>FAVB
+        ldy favlen
+        jsr print_cut
+        jsr newline
++       lda #0
+        sta ndream
+        sta favlen
+        jsr facts_save
+        jmp diary_save
+
+; status (F6): how everything is
+status  lda #C_DIM
+        sta pcol
+        jsr newline
+        lda #<s_st0
+        ldx #>s_st0
+        jsr stat_lab
+        lda mhz
+        jsr print_dec
+        #pstr s_mhzl
+        lda #<s_st1
+        ldx #>s_st1
+        jsr stat_lab
+        lda reusz
+        jsr print_dec
+        #pstr s_mbl
+        lda #<s_st2
+        ldx #>s_st2
+        jsr stat_lab
+        lda curnet
+        jsr print_netname
+        lda #<s_st3
+        ldx #>s_st3
+        jsr stat_lab
+        jsr print_speed
+        lda #<s_st4
+        ldx #>s_st4
+        jsr stat_lab
+        lda FACTS+F_LINES
+        ldx FACTS+F_LINES+1
+        jsr print_dec16
+        #pstr s_lines
+        lda FACTS+F_DREAMS
+        ldx FACTS+F_DREAMS+1
+        jsr print_dec16
+        #pstr s_dreams
+        lda #<s_st5
+        ldx #>s_st5
+        jsr stat_lab
+        lda FACTS+F_SHEEP
+        ldx FACTS+F_SHEEP+1
+        jsr print_dec16
+        lda #<s_st6
+        ldx #>s_st6
+        jsr stat_lab
+        jsr uci_time
+        lda TIMEB+19
+        bne +
+        #pstr s_unknown
+        jmp ++
++       ldx #0
+-       stx rt3
+        lda TIMEB,x
+        jsr print_char
+        ldx rt3
+        inx
+        cpx #16
+        bne -
++       lda #<s_st7
+        ldx #>s_st7
+        jsr stat_lab
+        ldx #0
+        lda FACTS+F_MOOD
+        bpl +
+        cmp #$ff
+        beq ++
+        ldx #2
+        bne ++
++       cmp #2
+        bcc +
+        ldx #1
++       lda md_l,x
+        ldy md_h,x
+        tax
+        tya
+        jsr print_str_ax
+        lda #<s_st8
+        ldx #>s_st8
+        jsr stat_lab
+        ldx filest
+        lda fw_l,x
+        ldy fw_h,x
+        tax
+        tya
+        jsr print_str_ax
+        jmp newline
+print_str_ax                    ; X = low, A = high
+        pha
+        txa
+        tay
+        pla
+        tax
+        tya
+        jmp print_str
+stat_lab                        ; a new line, the label at A/X, dots up to column 13
+        pha
+        txa
+        pha
+        jsr newline
+        pla
+        tax
+        pla
+        jsr print_str
+-       lda col
+        cmp #13
+        bcs +
+        lda #'.'
+        jsr print_char
+        jmp -
++       lda #' '
+        jmp print_char
+; print_speed: word pieces per second of the last answer, with one decimal
+print_speed
+        lda gframes
+        ora gframes+1
+        bne +
+        lda #'-'
+        jmp print_char
++       lda #0                  ; gtoks * 500
+        sta tmp
+        sta tmp+1
+        ldx gtoks
+        beq _d
+-       lda tmp
+        clc
+        adc #<500
+        sta tmp
+        lda tmp+1
+        adc #>500
+        sta tmp+1
+        dex
+        bne -
+_d      ldy #0                  ; / gframes -> Y = tenths (at most 255)
+-       lda tmp
+        sec
+        sbc gframes
+        tax
+        lda tmp+1
+        sbc gframes+1
+        bcc +
+        stx tmp
+        sta tmp+1
+        iny
+        bne -
+        dey
++       tya
+        ldx #0
+-       cmp #10
+        bcc +
+        sbc #10
+        inx
+        bne -
++       pha
+        txa
+        jsr print_dec
+        lda #'.'
+        jsr print_char
+        pla
+        jsr print_dec
+        #pstr s_pps
+        rts
+
+; ---------------------------------------------------------------- the diary file (UCI DOS)
+; diary_file (boot): an empty diary in the REU is loaded from the file, if there is one
+diary_file
+        lda #4                  ; kept: the REU has a diary
+        sta filest
+        lda FACTS+F_LINES
+        ora FACTS+F_LINES+1
+        ora FACTS+F_DREAMS
+        ora FACTS+F_DREAMS+1
+        bne _r
+        lda #0
+        sta filest
+        jsr usb_dir
+        bcs _r
+        ldy #0
+        jsr uci_open
+        bcs _r
+        lda #$21                ; LOAD_REU
+        jsr uci_reu
+        php
+        jsr uci_close
+        plp
+        bcs _r
+        lda #1
+        sta filest
+        jmp facts_load
+_r      rts
+; diary_save: the diary to the file (after falling asleep, waking up and forgetting)
+diary_save
+        jsr usb_dir
+        bcs _r
+        ldy #1
+        jsr uci_open
+        bcs _f
+        lda #$22                ; SAVE_REU
+        jsr uci_reu
+        php
+        jsr uci_close
+        plp
+        bcs _f
+        lda #2
+        sta filest
+        rts
+_f      lda #3
+        sta filest
+_r      rts
+; usb_dir: change to the folder of the diary file: the first of df_dirs that exists. C=1: none
+usb_dir lda usbdir
+        cmp #$fe
+        beq _no
+        cmp #$ff
+        bne _cd
+        lda #0
+-       sta usbdir
+        jsr _cd
+        bcc _r
+        lda usbdir
+        clc
+        adc #1
+        cmp #5
+        bne -
+        lda #$fe
+        sta usbdir
+_no     sec
+_r      rts
+_cd     ldx usbdir
+        lda df_l,x
+        sta sp
+        lda df_h,x
+        sta sp+1
+        lda #$11                ; CHANGE_DIR
+        sta UCIB+1
+        ldx #2
+        ldy #0
+-       lda (sp),y
+        sta UCIB,x
+        beq +
+        inx
+        iny
+        bne -
++       stx ucilen
+        jmp uci_cmd
+; uci_open: Y = 0 read, 1 write (create or replace)
+uci_open
+        lda #$02                ; OPEN_FILE
+        sta UCIB+1
+        lda of_flags,y
+        sta UCIB+2
+        ldx #0
+-       lda s_dfname,x
+        sta UCIB+3,x
+        inx
+        cpx #s_dfname_end-s_dfname
+        bne -
+        txa
+        clc
+        adc #3
+        sta ucilen
+        jmp uci_cmd
+of_flags .byte $01, $0a         ; FA_READ, FA_WRITE | FA_CREATE_ALWAYS
+; uci_reu: A = LOAD_REU or SAVE_REU of the diary (facts, lines and dreams)
+uci_reu sta UCIB+1
+        ldx #7
+-       lda ur_args,x
+        sta UCIB+2,x
+        dex
+        bpl -
+        lda #10
+        sta ucilen
+        jmp uci_cmd
+ur_args .byte <FACTS_REU, >FACTS_REU, FACTS_REU >> 16, 0
+        .byte <(DIARY_END - FACTS_REU), >(DIARY_END - FACTS_REU), (DIARY_END - FACTS_REU) >> 16, 0
+uci_close
+        lda #$03
+        sta UCIB+1
+        lda #2
+        sta ucilen
+        ; fall through
+; uci_cmd: send UCIB (ucilen bytes, target DOS 1) and wait up to 15 s. C=0: the status says "00"
+uci_cmd lda #$01
+        sta UCIB
+        lda $df1d
+        cmp #$c9
+        bne _f
+        lda #2
+        sta $df1c
+        lda #8
+        sta $df1c
+        ldx #0
+-       lda UCIB,x
+        sta $df1d
+        inx
+        cpx ucilen
+        bne -
+        lda #1
+        sta $df1c
+        lda frame
+        sta V+27
+        lda frame+1
+        sta V+28
+_w      lda $df1c
+        and #$30
+        cmp #$20
+        bcs _rd
+        lda frame
+        sec
+        sbc V+27
+        lda frame+1
+        sbc V+28
+        cmp #3                  ; 768 frames
+        bcc _w
+_f      sec
+        rts
+_rd     lda $df1c               ; the data: not needed
+        bpl +
+        lda $df1e
+        jmp _rd
++       ldy #0
+        lda #'x'
+        sta ucis
+-       lda $df1c
+        and #$40
+        beq +
+        lda $df1f
+        cpy #2
+        bcs -
+        sta ucis,y
+        iny
+        bne -
++       lda #2
+        sta $df1c
+        ldx #0
+-       lda $df1c               ; wait until it is idle again
+        and #$30
+        beq +
+        inx
+        bne -
++       cpy #2
+        bcc _f
+        lda ucis
+        cmp #'0'
+        bne _f
+        lda ucis+1
+        cmp #'0'
+        bne _f
+        clc
+        rts
+df      = [s_df0, s_df1, s_df2, s_df3, s_df4]
+df_l    .byte <df
+df_h    .byte >df
+s_df0   .null "/USB1/DREAMS"
+s_df1   .null "/USB0/DREAMS"
+s_df2   .null "/USB1"
+s_df3   .null "/USB0"
+s_df4   .null "/SD"
+s_dfname .text "dream-diary.dat"
+s_dfname_end
+fs      = [s_none, s_ok, s_ok, s_fail, s_kept]      ; the status word of the diary file at the start
+fs_l    .byte <fs
+fs_hi   .byte >fs
+fw      = [s_w0, s_w1, s_w2, s_w3, s_w4]
+fw_l    .byte <fw
+fw_h    .byte >fw
+md      = [s_calm, s_happy, s_uneasy]
+md_l    .byte <md
+md_h    .byte >md
+s_gm    .null "good morning"
+s_ga    .null "good afternoon"
+s_ge    .null "good evening"
+s_gl    .null "still awake"
+s_welcome .null "welcome back"
+s_slept .null "slept from "
+s_to    .null " to "
+s_rdream1 .null " dream and"
+s_rdreams .null " dreams and"
+s_rsheep .null " sheep."
+s_fav   .null "the best one:"
+s_st0   .null "cpu"
+s_st1   .null "reu"
+s_st2   .null "network"
+s_st3   .null "speed"
+s_st4   .null "diary"
+s_st5   .null "sheep"
+s_st6   .null "clock"
+s_st7   .null "mood"
+s_st8   .null "diary file"
+s_mhzl  .null " mhz"
+s_pps   .null " pieces/s"
+s_calm  .null "calm"
+s_happy .null "cheerful"
+s_uneasy .null "uneasy"
+s_w0    .null "none"
+s_w1    .null "loaded"
+s_w2    .null "saved"
+s_w3    .null "not saved"
+s_w4    .null "in the reu"
+s_none  .null "none"
+s_fail  .null "fail"
+s_kept  .null "kept"
+s_dfile .null "diary file"
+        .if SCRIPT
+s_lighth .byte 10
+        .text "lighthouse"
+s_lighth_end
+        .endif
+
         .include "engine.asm"
         .include "tables.inc"
         .cerror * > $4000, "runtime code reaches into the product tables: ", *
@@ -2230,8 +3235,9 @@ switch_net
         ldx curnet
         lda #0
         sta rg_reu
+        lda NETPL,x
         sta rg_reu+1
-        lda NETB,x
+        lda NETPH,x
         sta rg_reu+2
         lda #<NET_RAM
         sta rg_c64
@@ -2246,28 +3252,32 @@ switch_net
         jsr state_addr
         jsr reu_get
         ldx curnet              ; REU pages of its rows
-        lda #<(SLOT_U >> 8)
-        sta pU
-        lda NETB,x
+        lda NETPL,x
         clc
+        adc #<(SLOT_U >> 8)
+        sta pU
+        lda NETPH,x
         adc #>(SLOT_U >> 8)
         sta pU+1
-        lda #<(SLOT_CW >> 8)
-        sta pCW
-        lda NETB,x
+        lda NETPL,x
         clc
+        adc #<(SLOT_CW >> 8)
+        sta pCW
+        lda NETPH,x
         adc #>(SLOT_CW >> 8)
         sta pCW+1
-        lda #<(SLOT_WW >> 8)
-        sta pWW
-        lda NETB,x
+        lda NETPL,x
         clc
+        adc #<(SLOT_WW >> 8)
+        sta pWW
+        lda NETPH,x
         adc #>(SLOT_WW >> 8)
         sta pWW+1
-        lda #<(SLOT_X >> 8)
-        sta pX
-        lda NETB,x
+        lda NETPL,x
         clc
+        adc #<(SLOT_X >> 8)
+        sta pX
+        lda NETPH,x
         adc #>(SLOT_X >> 8)
         sta pX+1
         jsr patch_all
@@ -2308,9 +3318,12 @@ _r      rts
 state_addr
         lda #<SLOT_STATE
         sta rg_reu
-        lda #>SLOT_STATE
+        lda NETPL,x
+        clc
+        adc #>SLOT_STATE
         sta rg_reu+1
-        lda NETB,x
+        lda NETPH,x
+        adc #0
         sta rg_reu+2
         lda #<HL
         sta rg_c64
@@ -2321,8 +3334,6 @@ state_addr
         lda #2
         sta rg_len+1
         rts
-NETB    .byte (SLOT0 + range(NNETS) * SLOT) >> 16       ; REU bank of each slot (slots start on a bank)
-        .cerror (SLOT0 | SLOT) & $ffff, "slots must start on a bank"
         .cerror HH != HL + 256, "HL/HH must follow each other"
 
 ; states_clear: every network starts from silence
@@ -2358,6 +3369,9 @@ forget  lda #<ZERO
         jsr reu_fill
         jsr facts_clear
         jsr states_clear
+        lda #0
+        sta ndream
+        sta favlen
         lda #$ff
         sta curnet
         lda #0
@@ -2743,7 +3757,11 @@ print_name
         jmp print_fact
 ; print_word: <word> in a dream: one of the day words of the diary, by chance; none yet: one of four
 print_word
-        lda FACTS+F_NWORD
+        lda hearon
+        beq +
+        ldx #0
+        jmp print_hear
++       lda FACTS+F_NWORD
         beq _fb
         sta rt+1
         lda rng8
@@ -2805,6 +3823,8 @@ _w      lda wk
         cmp #255
         bne +
         lda SPB+3,x
+        jsr mood_adj
+        and #3
         bne _take
 +       txa
         clc
@@ -3766,7 +4786,8 @@ _y      eor #$ff
         and #1
         ora #SPR0
         sta SCREEN+$3f8
-        lda #1
+        lda nightf              ; no sheep in night mode
+        eor #1
         sta $d015
         lda shx+1               ; counted at the top of the jump
         bne +
@@ -3788,7 +4809,7 @@ dry_l   .byte <s_dry0, <s_dry1, <s_dry2, <s_dry3, <s_dry4, <s_dry5, <s_dry6, <s_
 dry_h   .byte >s_dry0, >s_dry1, >s_dry2, >s_dry3, >s_dry4, >s_dry5, >s_dry6, >s_dry7
 s_dry0  .null "now with twenty opinions at once."
 s_dry1  .null "sixteen megabytes of daydreams."
-s_dry2  .null "twenty brains. still no hands."
+s_dry2  .null "twenty one brains. still no hands."
 s_dry3  .null "no cloud was harmed in this boot."
 s_dry4  .null "it counts sheep in binary."
 s_dry5  .null "more memory, same old bugs."
@@ -3802,15 +4823,13 @@ s_lex2   .null " words, 512 pieces "
 s_diary  .null "diary  "
 s_lines  .null " lines, "
 s_dreams .null " dreams "
-s_keys   .null "keys   f1 sleep   f3 breath"
-s_keys2  .null "f5 names   f7 forget"
 s_nomodel .null "the reu does not hold the dream image of this version. load dream-state-16mb.reu into the reu (ultimate menu: load into reu) and start this again."
 s_forget .null "memory and diary cleared. who are you?"
-s_welcome .null "welcome back,"
 s_mystery .null " a mystery"
 s_nothing .null " nothing yet"
 s_topics0 .null " nothing much yet"
 s_and    .null " and"
+
 
 ; ---------------------------------------------------------------- scripted session (SCRIPT=1)
 ; lines to type, $01 = fall asleep (wake after SCRIPT_DREAMS dreams), 0 = end. The log goes to
@@ -3846,6 +4865,7 @@ script_line
 +       clc
         rts
 script_end
+        jsr q_flush
         lda #$aa
         sta $cff4
         jmp done

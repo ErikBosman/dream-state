@@ -20,6 +20,13 @@ A text file has lists, intents (things you can talk about) and, for the night, d
   sum + | - | * | big    makes two numbers %a and %b and their result %s for this intent
   pairs                  a list of a|b lines up to an empty line; one of them becomes %a and %b
   * sentence             (night) a dream sentence
+  *h sentence            (night) a dream that begins with a word whispered to the sleeper: the program feeds <hear> first
+  = @me good ...         an answer for some times of the day only: m morning, n afternoon, e evening, l late at night
+
+Answers of the day are put together: now and then an opening from texts/day.txt goes before one, and one of the
+network's own $side remarks or a remark about the time of day after it. texts/more.txt adds answers with gaps to the
+intents of all day networks ("net x", then ":: intent" again). The program feeds the time of day (<morn>, <noon>, <eve>
+or <late>) before <c>, or nothing when it has no clock.
 
 {a|b} picks one, [x] is there half of the time, $list takes an item, %list takes one and keeps it: in the
 question, the answer and everything that follows (at night: the whole night). &list takes one and keeps it in
@@ -31,7 +38,11 @@ import random, re, sys, os, glob
 
 ALPHA = set("abcdefghijklmnopqrstuvwxyz0123456789 .,?!'-:\"*+=<>")
 SPECIALS = ['<e>', '<u>', '<c>', '<d>', '<w>', '<name>', '<like>', '<home>', '<time>', '<mhz>', '<reu>', '<said>', '<topics>',
-            '<dreamt>', '<olddream>', '<lines>', '<dreams>', '<sheep>', '<beep>', '<sing>', '<flash>', '<sleep>', '<br>', '<word>']
+            '<dreamt>', '<olddream>', '<lines>', '<dreams>', '<sheep>', '<beep>', '<sing>', '<flash>', '<sleep>', '<br>', '<word>',
+            '<morn>', '<noon>', '<eve>', '<late>', '<place>', '<who>', '<hear>']
+TOD = dict(m='<morn>', n='<noon>', e='<eve>', l='<late>')      # the time of day: 5-12, 12-18, 18-23, 23-5 o'clock
+QWORDS = set('what whats what\'s who how why where when which do does did can could is are tell will would should have has give'.split())
+MAXANSWER = 150            # an answer with an opening or a tail stays shorter than this (MAX_REPLY on the C64: 60 pieces)
 ABOUT = "{|||{tell me|say something|talk|tell me something} about|what about|what do you {know|think} about|do you know|do you like|do you like|what do you think of}"
 CONTRACT = [("what is", "what's"), ("who is", "who's"), ("where is", "where's"), ("it is", "it's"), ("that is", "that's"), ("i am", "i'm"),
             ("you are", "you're"), ("do not", "don't"), ("can not", "can't"), ("i have", "i've"), ("how is", "how's")]
@@ -39,11 +50,25 @@ MAXLINE = 37
 NIGHTMAX = 150             # longest dream of the night texts, about 83 word pieces
 WORDS = 'zero one two three four five six seven eight nine ten eleven twelve'.split()
 
+def answer(digit, w):
+    """[answer, after yes, after no, digits, times of day]"""
+    tod = re.match(r'@([mnel]+) ', w)
+    return ([x.strip() for x in w[tod.end() if tod else 0:].split('//')] + [None, None])[:3] + [digit, tod[1] if tod else '']
+
+def more(path):
+    """the lines of texts/more.txt for the day network in this file"""
+    f = os.path.join(os.path.dirname(path), 'more.txt'); nm = os.path.basename(path)[3:-4]; out = []; on = False
+    if not re.match(r'\d\d-', os.path.basename(path)) or not os.path.exists(f): return []
+    for l in open(f).read().split('\n'):
+        if l.startswith('net '): on = l[4:].strip() == nm; out.append(''); continue
+        if on: out.append(l)
+    return out
+
 class Net:
-    def __init__(s, path):
-        s.path = path; s.lists = {}; s.intents = []; s.dreams = []; s.react = []; s.name = ''; s.kind = 'day'; s.k = 40; s.weights = []
+    def __init__(s, path, text=None):
+        s.path = path; s.lists = {}; s.intents = []; s.dreams = []; s.heard = []; s.react = []; s.name = ''; s.kind = 'day'; s.k = 40; s.weights = []
         cur = None; lst = None; prs = False
-        for no, raw in enumerate(open(path), 1):
+        for no, raw in enumerate(open(path).read().split('\n') + more(path) if text is None else text, 1):
             l = raw.rstrip('\n'); t = l.strip()
             if lst is not None:
                 if not t: lst = None
@@ -55,7 +80,8 @@ class Net:
                 continue
             if not t or t[0] == '#': continue
             if t == 'pairs': prs = True; continue
-            if t.startswith('::'):
+            if t.startswith('::') and (old := [i for i in s.intents if i['name'] == t[2:].split()[0]]): cur = old[0]
+            elif t.startswith('::'):
                 p = t[2:].split(); cur = dict(name=p[0], w=float(p[1]) if len(p) > 1 else 1.0, q=[], a=[], more=[], why=[], keys=[], sum=None, pairs=[]); s.intents.append(cur)
             elif t[0] == '$': lst = t[1:].strip(); s.lists[lst] = []
             elif t.startswith('net '): s.name = t[4:].strip()
@@ -63,10 +89,11 @@ class Net:
             elif t.startswith('k ') and cur is None: s.k = int(t[2:])
             elif (m := re.match(r'k(\d*) (.*)', t)): cur['keys'] += [(m[1], x) for x in m[2].split('|')]
             elif t.startswith('sum '): cur['sum'] = t[4:].strip()
+            elif t.startswith('*h '): s.heard.append(t[3:].strip())
             elif t[0] == '*': s.dreams.append(t[1:].strip())
             elif t[0] == '~': s.react.append(t[1:].strip())
             elif t[0] == '?': m = re.match(r'\?(\d*)(.*)', t); cur['q'].append((m[1], m[2].strip()))
-            elif t[0] == '=': m = re.match(r'=(\d*)(.*)', t); cur['a'].append(([x.strip() for x in m[2].split('//')] + [None, None])[:3] + [m[1]])
+            elif t[0] == '=': m = re.match(r'=(\d*)(.*)', t); cur['a'].append(answer(m[1], m[2].strip()))
             elif t[0] == '+': cur['more'].append(t[1:].strip())
             elif t[0] == '!': cur['why'].append(t[1:].strip())
             else: sys.exit(f'{path}:{no}: what is this? {t}')
@@ -113,7 +140,7 @@ class Links:
 class Gen:
     def __init__(s, net, common, seed):
         s.n = net; s.c = common; s.r = random.Random(seed); s.lists = dict(common.lists); s.asked = []
-        if net.kind == 'night': s.lists.update(night_common().lists)
+        s.tod = None; s.lists.update(night_common().lists if net.kind == 'night' else day_common().lists)
         s.lists.update(net.lists)
         for i in net.intents: i['cum'] = None
         s.keys = [k for i in net.intents for d, k in i['keys'] if len(k) < 20] or ['it']; s.lists['key'] = s.keys
@@ -146,7 +173,7 @@ class Gen:
             if s.r.random() < 0.03: u = s.pick(('hey', 'ok', 'so', 'and', 'well', 'please', 'hmm')) + ' ' + u
             if len(u) <= MAXLINE: bind.update(b); return normal(u)
         raise ValueError(f'{s.n.path}: too long for the input line: {pats}')
-    def turn(s, out, u, a, label): out.append(f'<u> {u} <c> {a} <e>'); s.asked.append((label, u))
+    def turn(s, out, u, a, label): out.append(f'<u> {u} {TOD[s.tod] + " " if s.tod else ""}<c> {a} <e>'); s.asked.append((label, u))
     def ask(s, i, bind):
         """a question of an intent and an answer that fits"""
         if 'links' not in i: i['links'] = Links(i)
@@ -155,7 +182,22 @@ class Gen:
             d, q, key = s.pick(Q) if Q and (not K or s.r.random() < 0.5) else s.pick(Q + K)
             try: u = s.user([ABOUT + ' ' + q if key else q], bind)
             except ValueError: continue
-            best, free = i['links'].fit(d, u); n = s.pick(best) if best and (not free or s.r.random() < 0.85) else s.pick(free); return u, i['a'][n]
+            best, free = i['links'].fit(d, u); now = [n for n, a in enumerate(i['a']) if a[4] and s.tod and s.tod in a[4] and (not d or n in best)]
+            if now and s.r.random() < 0.6: return u, i['a'][s.pick(now)]
+            ok = lambda ns: [n for n in ns if not i['a'][n][4]] or [n for n in range(len(i['a'])) if not i['a'][n][4]]
+            best, free = best and ok(best), free and ok(free)
+            n = s.pick(best) if best and (not free or s.r.random() < 0.85) else s.pick(free); return u, i['a'][n]
+    def dress(s, a, sums=False, q=True):
+        """an answer, now and then with an opening before it or a remark after it"""
+        r = s.r; L = s.lists; last = '?' in a or '<' in a; first = a
+        if q and r.random() < 0.3 and '<' not in a[:12]: a = s.ex('$opening', {}) + ' ' + a
+        g = r.random()
+        if not last and not sums:
+            if s.tod and g < 0.12: t = s.ex('$' + dict(m='morning', n='afternoon', e='evening', l='late')[s.tod], {})
+            elif g < 0.38 and 'side' in L: t = s.ex('$side', {})
+            else: t = ''
+            if t and len(a) + len(t) < MAXANSWER: a = a + ' ' + t
+        return a if len(a) < MAXANSWER else first
     def numbers(s, op):
         r = s.r
         if op == 'big': n = [str(r.randint(13, r.choice((30, 99, 999, 9999)))), str(r.randint(2, r.choice((20, 99, 999))))]; r.shuffle(n); return dict(a=n[0], b=n[1])
@@ -167,20 +209,20 @@ class Gen:
         """one intent with what may follow"""
         r = s.r; C = {i['name']: i for i in s.c.intents}; n = s.n
         i = r.choices(n.intents, weights=[x['w'] for x in n.intents])[0]; bind = s.numbers(i['sum']) if i['sum'] else dict(zip('ab', s.pick(i['pairs']))) if i['pairs'] else {}
-        u, ans = s.ask(i, bind); s.turn(out, u, s.ex(ans[0], bind), n.name); used = set()
+        u, ans = s.ask(i, bind); a = s.ex(ans[0], bind); s.turn(out, u, a if ans[1] else s.dress(a, bool(i['sum']), u.split()[0] in QWORDS), n.name); used = set()
         if ans[1] and r.random() < 0.7:
             y = r.random() < 0.5; s.turn(out, s.user(s.cq('yes' if y else 'no'), {}), s.ex(ans[1 if y else 2], bind), 'stay'); return
         for _ in range(3):
             g = r.random()
             if g < 0.17:
                 m = [x for x in i['more'] if x not in used]
-                if m: x = s.pick(m); used.add(x); s.turn(out, s.user(s.cq('more'), {}), s.ex(x, bind), 'stay')
+                if m: x = s.pick(m); used.add(x); s.turn(out, s.user(s.cq('more'), {}), s.dress(s.ex(x, bind)), 'stay')
                 else: s.turn(out, s.user(s.cq('more'), {}), s.ex(s.pick(C['more']['a'])[0], bind), 'stay'); return
             elif g < 0.30: s.turn(out, s.user(s.cq('why'), {}), s.ex(s.pick(i['why']) if i['why'] else s.pick(C['why']['a'])[0], bind), 'stay'); return
             elif g < 0.40: s.turn(out, s.user(s.cq('react'), {}), s.ex(s.pick(n.react) if n.react and r.random() < 0.6 else s.pick(C['react']['a'])[0], bind), 'stay'); return
             else: return
     def day(s):
-        out = []; C = {i['name']: i for i in s.c.intents}; r = s.r
+        out = []; C = {i['name']: i for i in s.c.intents}; r = s.r; s.tod = s.pick('mnel') if r.random() < 0.9 else None
         if r.random() < 0.06: x = s.pick(('why', 'more', 'react', 'yes', 'no')); s.turn(out, s.user(s.cq(x), {}), s.ex(s.pick(C['lost']['a'])[0], {}), 'stay')
         for _ in range(r.randint(3, 9)):
             g = r.random()
@@ -194,18 +236,18 @@ class Gen:
         it gets longer than NIGHTMAX characters, so that it fits in the C64's MAX_DREAM word pieces"""
         bind = {}; r = s.r; out = []; verse = s.n.name == 'verse'
         for _ in range(r.randint(3, 8)):
-            k = r.randint(1, 2) if verse else r.randint(1, 4); parts = []; last = None; n = 0
+            k = r.randint(1, 2) if verse else r.randint(1, 4); parts = []; last = None; n = 0; hear = bool(s.n.heard) and r.random() < 0.15
             for _ in range(k):
-                t = s.pick(s.n.dreams)
+                t = s.pick(s.n.heard if hear and not parts else s.n.dreams)
                 if t == last: continue
                 x = s.ex(t, bind)
                 if parts and n + len(x) > NIGHTMAX: break
                 last = t; parts.append(x); n += len(x) + 4
                 if not verse and r.random() < 0.2: m = s.pick(s.lists['mumble']); parts.append(m); n += len(m) + 4
-            if not verse and r.random() < 0.12: parts.insert(0, s.pick(s.lists['mumble']))
+            if not verse and not hear and r.random() < 0.12: parts.insert(0, s.pick(s.lists['mumble']))
             if verse: t = ' <br> '.join(parts)
-            else: t = ''.join((s.pick(('... ', '... ', '. ', ', ', '. mmh. ')) if j else s.pick(('', '', '', '', '... ', '... ', 'mmh... '))) + x for j, x in enumerate(parts)) + s.pick(('...', '.', '...', '.', '...', '. zzz'))
-            out.append('<d> ' + t.replace('zzz...', 'zzz').replace('.. zzz', '.. zzz') + ' <e>')
+            else: t = ''.join((s.pick(('... ', '... ', '. ', ', ', '. mmh. ')) if j else s.pick(('', '', '', '', '... ', '... ', 'mmh... ') if not hear else ('', '... '))) + x for j, x in enumerate(parts)) + s.pick(('...', '.', '...', '.', '...', '. zzz'))
+            out.append('<d> ' + ('<hear> ' if hear else '') + t.replace('zzz...', 'zzz').replace('.. zzz', '.. zzz') + ' <e>')
         return ' '.join(out)
     def text(s, chars):
         out = []; n = 0
@@ -216,6 +258,7 @@ class Gen:
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def common(): return Net(os.path.join(HERE, 'texts', 'common.txt'))
 def night_common(): return Net(os.path.join(HERE, 'texts', 'night.txt'))
+def day_common(): return Net(os.path.join(HERE, 'texts', 'day.txt'))
 def files(): return sorted(glob.glob(os.path.join(HERE, 'texts', '[0-9]*.txt')))
 
 if __name__ == '__main__':

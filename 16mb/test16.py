@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Tests of the 16 MB version in the VICE emulator:  python3 16mb/test16.py [name ...]
 
-  chat     a scripted session with typing mistakes, several networks and a night of five dreams:
+  chat     a scripted session with typing mistakes, several networks and a night of six dreams (one hears a whispered word):
            every sampled token, random number and hidden state checksum must equal the Python
            reference, and so must the network picked and the word pieces fed for every line;
            then the diary in the REU must hold the name, the liked thing, the lines and the dreams
   short    the same with two lines and no night (quick)
-  again    a second start with the diary of 'short' in the REU: "welcome back"
+  again    a second start with the diary of 'short' in the REU: "good morning, alex."
   errors   no REU, a 1 MB REU, a 16 MB REU without the image: the right message
 
 Needs x64sc (VICE 3.x), 64tass, numpy, and a build (16mb/build16.py). VICE runs the C64 at 1 MHz,
@@ -62,7 +62,7 @@ def t_again(tmp):
     if not os.path.exists(img): return False, 'run short first'
     v, prg = scripted(tmp, ['hello'], open(img, 'rb').read())
     if not v.ok: return False, 'did not finish'
-    s = '\n'.join(screen(v)); return 'welcome back, alex.' in s and 'diary  2 lines' in s, 'welcome back seen' if 'welcome back' in s else 'no welcome back'
+    s = '\n'.join(screen(v)); return 'good morning, alex.' in s and 'diary  2 lines' in s, 'greeting seen' if 'good morning, alex.' in s else 'no greeting'
 def t_errors(tmp):
     prg = os.path.join(tmp, 'e.prg'); build16.tass(prg); halt = build.labels(prg)['halt']
     cases = [('no REU', None, 'no ram expansion'), ('1 MB REU', bytes(1 << 20), '16 mb reu'), ('no image', bytes(1 << 24), 'does not hold')]

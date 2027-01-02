@@ -306,3 +306,11 @@ good night, <word>, good night, screen <br> good night, the $adj $noun in betwee
 * good night, <name>, $ight <br> $lineb $ight
 * <name> and i $pverb $oon <br> $lineb $oon
 * $classic
+
+# The story of the night: <place> and <who> stay the same all night.
+* in <place> $ight <br> $lineb $ight
+* <who> waits in <place> $ay <br> $lineb $ay
+* <who> and i in <place> $oon <br> $lineb $oon
+* far away in <place> $een <br> $lineb $een
+*h i heard <word> $ight <br> $lineb $ight
+*h <word>, they whispered $ow <br> $lineb $ow

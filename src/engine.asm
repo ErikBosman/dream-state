@@ -95,6 +95,10 @@ engine_init
         txa
 -       sta HL,x
         sta HH,x
+        .if BIG
+        sta DRL,x
+        sta DRH,x
+        .endif
         inx
         bne -
         lda REU_STATUS          ; clear a stale end-of-block flag
@@ -307,12 +311,33 @@ step
         lda #>(REU_U >> 8)
         .endif
         sta reum+1
+        .if BIG                 ; the reset gate does not look at h: only the z rows and the n rows (DR stays 0)
+        lda #0
+        sta rows+1
+        sta rows
+        inc rows+1
+        #mv_set UMT, DZL, DZH
+        jsr matvec
+        lda pU
+        sta reum
+        lda pU+1
+        clc
+        adc #2
+        sta reum+1
+        lda #0
+        sta rows
+        lda #1
+        sta rows+1
+        #mv_set UMT+512, DNL, DNH
+        jsr matvec
+        .else
         lda #<768
         sta rows
         lda #>768
         sta rows+1
         #mv_set UMT, DZL, DZH
         jsr matvec
+        .endif
         ; fall through into gates
 
 ; gates: z, r, n, new h for the 256 units; patch the kernel with the new levels

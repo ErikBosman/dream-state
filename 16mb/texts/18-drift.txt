@@ -177,3 +177,15 @@ the border turned black and the letters turned green and it was me
 * somebody typed <word> and $place {lit up|turned $color|started to sing}
 * $classic
 * $classic
+
+# The story of the night: <place> and <who> stay the same all night (the program picks them when it falls asleep).
+* i was back in <place>. <who> was there too, {waiting|humming|reading a manual|counting the stars}
+* <who> {took my hand|showed me the way|walked ahead of me} {through|out of|all around} <place>
+* {again|still} <place>. {the same door|the same light|the same quiet}, and <who> {smiled|waved|said nothing}
+* <who> said {we have to find|let us look for|i lost} <word> {in|somewhere in} <place>
+* in <place> <who> {gave me|showed me|hid} $thing {and said|and whispered} {keep it|later|<word>}
+* <who> and i {sat|waited|walked} {in|through} <place> {until the sky turned $color|and nobody spoke|for a long time}
+# heard: a word whispered to the sleeper (the program prints it for <word>)
+*h {someone|a voice|<who>} whispered <word>{ through the wall| in my ear| from far away|}. {i followed it|i wrote it on the sky|it smelled of $smell}
+*h <word>... {i heard|somebody said} <word>{, and $event|. it echoed through <place>|, and i smiled in my sleep}
+*h {the wind|the radio|a sheep} said <word>{ three times|, softly|}. $event

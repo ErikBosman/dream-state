@@ -1,6 +1,6 @@
 # DREAM STATE: manual
 
-Version **2027.2.1.0** (16 MB) and **2027.0.0.2** (1 MB). What changed: see [versions](#versions).
+Version **2027.3.0.0** (16 MB) and **2027.0.0.2** (1 MB). What changed: see [versions](#versions).
 
 DREAM STATE is a small language model that lives in your Commodore 64. You type, it answers. When you
 leave it alone it falls asleep, and then it talks in its sleep. Everything happens inside the C64: the
@@ -11,20 +11,21 @@ Code, models and words were created by AI.
 
 There are two versions:
 
-| | **DREAM STATE 16** (2027.2.1.0) | **DREAM STATE** (2027.0.0.2) |
+| | **DREAM STATE 16** (2027.3.0.0) | **DREAM STATE** (2027.0.0.2) |
 |---|---|---|
 | REU | **16 MB** | 1 MB or more |
-| Networks | 20: 17 for the day, each with its own subject, and 3 for the night | 1 |
+| Networks | 21: 17 for the day, each with its own subject, and 4 for the night | 1 |
 | Typing mistakes | mostly fixed before it reads your line | not understood |
-| Memory | a diary in the REU: your name, what you like, where you live, 256 lines, 256 dreams | your name and the last dream |
+| Memory | a diary in the REU: your name, what you like, where you live, 256 lines, 256 dreams; also saved to a file on the USB stick | your name and the last dream |
 | Start | load the `.reu` file into the REU, then run the program | one disk, loads itself |
-| Extras | a sheep, now and then, while it sleeps | |
+| Extras | a sheep while it sleeps, the time of day, a report in the morning, night mode, a status screen | |
 
-Both answer at the same speed: seven to eight word pieces per second on an Ultimate 64 with firmware 3.16.
+On an Ultimate 64 with firmware 3.16 the 1 MB version says seven to eight word pieces per second, DREAM STATE 16 about ten: its
+networks skip a third of the work (see [how it works](HOW-IT-WORKS.md)). DREAM STATE 16 types its answers out letter by letter.
 
 - [What you need](#what-you-need) · [Set up the Ultimate](#set-up-the-ultimate-once)
 - [Start DREAM STATE 16](#start-dream-state-16) · [Start the 1 MB version](#start-the-1-mb-version)
-- [Keys](#keys) · [Talk to it](#talk-to-it) · [The twenty networks](#the-twenty-networks-16-mb) ·
+- [Keys](#keys) · [Talk to it](#talk-to-it) · [The twenty-one networks](#the-twenty-one-networks-16-mb) ·
   [Typing mistakes](#typing-mistakes-16-mb) · [The diary](#the-diary-16-mb)
 - [Let it sleep](#let-it-sleep) · [When something goes wrong](#when-something-goes-wrong) ·
   [Good to know](#good-to-know) · [Versions](#versions)
@@ -55,10 +56,11 @@ A firmware update can switch the REU off. If DREAM STATE says there is no RAM ex
 ## Start DREAM STATE 16
 
 1. In the Ultimate menu, go to **`dream-state-16mb.reu`** on your USB stick, press RETURN and choose
-   **Load into REU**. This puts the twenty networks, the dictionary and an empty diary into the REU.
+   **Load into REU**. This puts the twenty-one networks, the dictionary and an empty diary into the REU.
 2. Go to **`dream-state-16mb.prg`** and choose **Run**. Or mount `dream-state-16mb.d81` and type
    `LOAD"*",8,1` and `RUN`.
-3. It checks the REU, tells you how many lines and dreams are in its diary, and wakes up.
+3. It checks the REU, tells you how many lines and dreams are in its diary, and wakes up. If the diary in the REU
+   is empty and there is a diary file on the USB stick, it loads that one first (see [the diary](#the-diary-16-mb)).
 
 ![DREAM STATE 16 talking](docs/16mb-chat.png)
 
@@ -67,8 +69,8 @@ The REU keeps everything until you switch the machine off. After a reset, start 
 
 **Every time you switch on:** choose **Preload on Startup** on the `.reu` file (step 1) and set
 *C64 and Cartridge Settings > REU Preload* to **Enabled**. The Ultimate then loads the file by itself at
-power-on. Note that this loads the file as it is on the stick, with its diary (an empty one, unless you
-saved your own: see [the diary](#the-diary-16-mb)).
+power-on. The file on the stick holds an empty diary, but the program then loads your diary from its own
+file on the stick: see [the diary](#the-diary-16-mb).
 
 ## Start the 1 MB version
 
@@ -89,22 +91,28 @@ switch it on.
 
 ## Keys
 
-The same in both versions, except **F5**.
+The start screen no longer lists them; here they are. **F2**, **F4**, **F6** and **F8** are SHIFT with **F1**,
+**F3**, **F5** and **F7**.
 
-| Key | What it does |
-|---|---|
-| **RETURN** | send your line |
-| **DEL** | rub out the last character |
-| **F1** | go to sleep now |
-| **F3** | breathing sound off or on |
-| **F5** | the name of the network at the left of the dotted line off or on (16 MB) |
-| **F7** | forget everything: your name and the talk so far (16 MB: the whole diary) |
-| any letter, SPACE or RETURN | wake it up while it sleeps |
+| Key | DREAM STATE 16 | 1 MB version |
+|---|---|---|
+| **RETURN** | send your line | send your line |
+| **DEL** | rub out the last character | rub out the last character |
+| **F1** | go to sleep now; while it sleeps: wake it up | go to sleep now |
+| **F3** | breathing sound off or on | breathing sound off or on |
+| **F5** | the name of the network at the left of the dotted line off or on | |
+| **F6** | status: speed, REU, network, diary, clock, mood | |
+| **F7** | night mode on or off: a dark screen with only one line of thoughts and the brainwave | forget everything |
+| **F8** | forget everything: the whole diary | |
+
+While DREAM STATE 16 sleeps, the letters you type gather on the input line without waking it. RETURN
+*whispers* the first word into its next dream; RETURN on an empty line, or **F1**, wakes it up. The 1 MB version
+wakes up at any letter, SPACE or RETURN.
 
 ## Talk to it
 
-Type in lower case and press RETURN. Short, simple English works best. The answer appears word by word,
-seven to eight pieces per second.
+Type in lower case and press RETURN. Short, simple English works best. The answer is typed out letter by
+letter as the network thinks of it, word piece by word piece.
 
 | Say | What happens |
 |---|---|
@@ -134,11 +142,12 @@ It never gives exactly the same talk twice, because every word is chosen with a 
 | `what did i say` | one of your last sixteen lines, word for word |
 | `tell me an old dream` | one of its last 32 dreams, from the diary |
 | `how many sheep did you count` | the real number |
-| `how many networks do you have` | it explains its twenty brains |
+| `how many networks do you have` | it explains its twenty-one brains |
+| `hello`, `how are you`, `good night` in the morning or late at night | DREAM STATE 16 knows the time of day and says different things (with the Command Interface on) |
 
-## The twenty networks (16 MB)
+## The twenty-one networks (16 MB)
 
-DREAM STATE 16 has twenty networks of the same size as the one in the 1 MB version. Seventeen are awake
+DREAM STATE 16 has twenty-one networks of the same size as the one in the 1 MB version. Seventeen are awake
 during the day, each with its own subject. Before it answers, a *network picker* reads your line and
 chooses the one that fits best. Its name appears at the left end of the dotted line, above your input.
 **F5** hides the name, and shows it again.
@@ -170,7 +179,16 @@ the answer is usually still polite nonsense about the wrong subject: say it agai
 The numbers network gets sums with numbers up to 12 right about 99 times out of 100. Bigger sums it
 declines. It learned the answers, it does not calculate them.
 
-The other three networks only dream: see [let it sleep](#let-it-sleep).
+The other four networks only dream: see [let it sleep](#let-it-sleep).
+
+**The time of day.** Before every answer the program tells the network whether it is morning (5 to 12 o'clock),
+afternoon (12 to 18), evening (18 to 23) or night, from the Ultimate's clock. The networks learned different
+greetings, remarks and advice for each: coffee in the morning, the stars in the evening, *it is late, you should
+sleep* at night. It greets you that way at the start too: `good evening, alex.` Without the Command Interface it
+doesn't know the time, and talks as before.
+
+**Less repetition.** Answers are now put together from parts: an opening, the answer, and now and then a remark
+of the network's own or one about the time of day. So the same question gets many more different answers.
 
 ## Typing mistakes (16 MB)
 
@@ -202,18 +220,26 @@ DREAM STATE 16 keeps a diary in the REU:
 - the last 256 dreams
 - the subjects you talked about, and how many sheep it counted
 - the last eight names and things you typed, such as `fred` or `pizza`, which turn up in its dreams
+- the mood of the day: scary words (`monster`, `storm`, `afraid` ...) make it uneasy, happy ones (`party`,
+  `music`, `friends` ...) cheerful. **F6** shows it. The mood shapes the night, and is calm again after waking.
 
 Some networks know how to read from it: ask `what do you know about me`, `what did we talk about`,
 `what did i say`, `tell me an old dream` or `how many sheep did you count`. When you start the program
 again, it says how many lines and dreams it has, and welcomes you back by name.
 
-The diary lives as long as the REU keeps its contents: a reset is fine, switching off is not.
+**The diary file.** The REU forgets everything when you switch off. So DREAM STATE 16 also writes its diary to a
+file, **`dream-diary.dat`** (80 KB), on the USB stick: every time it falls asleep, every time it wakes up, and after
+**F8**. It goes into the first of these folders that exists: `/USB1/DREAMS`, `/USB0/DREAMS`, `/USB1`, `/USB0`, `/SD`.
+When the program starts with an empty diary in the REU (after switching on and loading the `.reu` file), it loads
+that file. The start screen says what happened: `diary file ... ok` (loaded), `kept` (the REU already had a diary),
+`none` (no file, or no USB stick). **F6** shows it too. This needs *Command Interface: Enabled* (see *Set up*).
 
-**To keep the diary:** before you switch off, open the Ultimate menu and choose **C64 Machine > Save REU
-Memory**. This writes the whole REU, all 16 MB, to a file on your USB stick. Next time, choose **Load into
-REU** on that file instead of on `dream-state-16mb.reu`. To start afresh, load the original file again,
-or press **F7**. A saved diary also works with a newer program, as long as that uses the same REU image: the
-[versions](#versions) say when the image changes.
+To start afresh, press **F8**: that also empties the diary file.
+
+**The old way still works:** the Ultimate menu's **C64 Machine > Save REU Memory** writes the whole REU, all 16 MB,
+with the diary in it, to a file you can load next time instead of `dream-state-16mb.reu`. That file only works with
+a program that uses the same REU image: the [versions](#versions) say when the image changes. The diary file
+doesn't have that problem: it works with newer versions as long as the diary itself stays the same.
 
 **To take the diary to a version with a new REU image:** copy the saved file to a PC with Python, and run
 
@@ -230,15 +256,27 @@ It falls asleep when you press **F1**, when you say good night, or when you do n
 **45 seconds**. The screen dims, it breathes softly and it starts to mumble. The dreams are made up on
 the spot, word by word, for as long as you let it sleep.
 
-In DREAM STATE 16 three networks dream during the night. Before every dream it draws lots: drift dreams half
-of the time, glitch and verse a quarter each. The brainwave, the waving line at the top, shows who is dreaming,
-also when **F5** has hidden the name:
+In DREAM STATE 16 four networks dream during the night. Before every dream it draws lots. On a calm day drift
+dreams about seven times in sixteen, glitch, verse and echo three times each; scary talk that day makes
+glitch more likely, happy talk verse. The brainwave, the waving line at the top, shows who is dreaming, also when
+**F5** has hidden the name:
 
 | Network | Dreams | Brainwave |
 |---|---|---|
 | **drift** | calm and slow: strange places, things that turn into other things, pieces of the day | slow, wide waves |
 | **glitch** | small nightmares and strange bugs: error messages, the reset button, letters falling off the screen | a stumbling square wave |
 | **verse** | short rhyming poems, on more than one line | a heartbeat |
+| **echo** | retells your day in dream form, and babbles in words that don't exist | fast, jittery waves |
+
+**A story for the night.** When it falls asleep it picks a place (*the old lighthouse*, *a library made of floppy
+disks* ...) and a companion (*a sheep with a lantern*, *the cursor* ...) for the whole night. They come back in
+dream after dream, a loose story.
+
+**Whisper.** Type a word while it sleeps and press RETURN: the next dream hears it, and the word turns up in it.
+It doesn't wake up.
+
+**Night mode.** **F7** turns the screen dark except for one line of thoughts and the brainwave under it. Nice to
+leave on at night. **F7** again brings the full screen back; it works awake and asleep.
 
 The dreams are made up from pieces: hundreds of places, things, animals and colours, put together in new ways.
 They also borrow from your day: the names and things you typed (the last eight), lines you typed, your name and
@@ -253,7 +291,16 @@ counted at the top of its jump.
 `mute` in the bottom right corner. Singing and beeping still work. **F5** does the same for the name of the
 network on the dotted line.
 
-Press a letter to wake it up, and then ask `what did you dream`.
+Press RETURN (or **F1**) to wake it up. It tells you in its own words, and then the program adds a short report
+of the night:
+
+```
+slept from 23:12 to 07:05.
+14 dreams and 52 sheep.
+the best one: i was back in the old lighthouse. the cursor was there too...
+```
+
+The best dream is the longest one of the night. Then ask `what did you dream`.
 
 ## When something goes wrong
 
@@ -277,10 +324,29 @@ Press a letter to wake it up, and then ask `what did you dream`.
 - DREAM STATE 16 uses the whole REU. The 1 MB version uses the first 750 KB. Whatever another program had
   there is overwritten.
 - Without the turbo it also runs, but very slowly: about 4 seconds for one piece of a word.
-- Asked how fast it is, DREAM STATE 16 sometimes says *three pieces of a word per second*. It learned that
-  before firmware 3.16, which made the REU faster; now it manages seven to eight.
+- **F6** shows the real speed of its last answer, in word pieces per second.
 
 ## Versions
+
+**2027.3.0.0** (16 MB)
+- Faster: about ten word pieces per second instead of seven to eight. The networks learned to do without a third
+  of their work (the reset gate no longer looks at the cells), so the C64 skips those 65,536 multiplications.
+- The answers are typed out letter by letter.
+- It knows the time of day: other greetings, remarks and advice in the morning, the afternoon, the evening and at
+  night, and `good evening, alex.` at the start.
+- Answers repeat much less: they are put together from parts, with openings and remarks.
+- A fourth night network, **echo**, retells your day and babbles in made-up words.
+- A story for the night: a place and a companion that come back in dream after dream.
+- The day shapes the night: scary talk makes glitch more likely, happy talk verse.
+- Whisper a word while it sleeps: type it and press RETURN, and the next dream hears it. RETURN on an empty line or
+  **F1** wakes it; letters no longer do.
+- A report on waking: how long it slept, how many dreams and sheep, and its favourite dream.
+- The diary is also saved to a file on the USB stick, and loaded from there after switching on.
+- New keys: **F6** status, **F7** night mode, **F8** forget (was **F7**). The start screen no longer lists the keys.
+- [`16mb/tools/upgrade.py`](16mb/tools/upgrade.py) brings a running Ultimate to a new version over the network: it
+  writes only the parts of the REU that changed, and keeps the diary.
+- It needs its own REU file: the networks changed. An old diary comes along with
+  [`16mb/tools/diary.py`](16mb/tools/diary.py) or with the upgrade tool.
 
 **2027.2.1.0** (16 MB)
 - New dreams. The three night networks learned from new texts, built from parts: hundreds of places, things,
